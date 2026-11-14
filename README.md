@@ -1,3 +1,13 @@
+## Your Team
+
+- Amogh Rao
+- John Aradan
+- Max Henein
+- Isaiah Dietrich
+- Jelly Tu
+
+---
+
 # Final Project — Full-Stack Smart Application
 
 This repository is the starting point for your team's final project. It is

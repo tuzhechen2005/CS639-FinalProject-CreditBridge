@@ -1,6 +1,5 @@
 ## Your Team
 
-- Amogh Rao
 - John Aradan
 - Max Henein
 - Isaiah Dietrich

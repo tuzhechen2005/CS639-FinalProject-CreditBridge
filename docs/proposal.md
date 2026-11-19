@@ -13,8 +13,8 @@ information before merging. Do NOT invent the user interview.
 
 | Name | NetID | Main area of responsibility |
 |---|---|---|
-| John Aradan | aradan | AI pipeline: catalog RAG, structured matching, guardrails, evaluation script |
-| Max Henein | henein | Backend: FastAPI endpoints, data model, access control, tests |
+| John Aradan | aradan | AI matching module (`backend/app/matching/`): catalog collection and embedding script, retrieval, structured comparison, output guardrails and their unit tests; evaluation set, evaluation script and `docs/evaluation.md` |
+| Max Henein | henein | Backend: FastAPI endpoints, data model, access control, tests; connects the matching module to the request workflow |
 | Isaiah Dietrich | ijdietrich | Frontend: React + TypeScript screens for all three roles |
 | Jelly Tu | ztu29 | DevOps and quality: Docker Compose, CI/CD, GCP deployment, threat model, fairness test |
 
@@ -163,6 +163,24 @@ flowchart LR
 The browser never talks to Vertex AI. The VM's attached service account
 holds the model access, so there is no key file anywhere.
 
+**AI matching module.** All model work lives in one self-contained Python
+package inside the backend, `backend/app/matching/`, with a single entry
+point:
+
+```python
+def match_course(syllabus_text: str, department: str) -> MatchResult: ...
+```
+
+`MatchResult` is the Pydantic schema described in "Why AI is the core"
+and is fixed in the specification. The package owns its own catalog
+loader (a script that reads the catalog file, embeds it and writes the
+`catalog_chunks` table), retrieval, prompt, output checks and guardrails.
+The rest of the backend only calls `match_course` and stores the result;
+its unit tests replace it with a fake `MatchResult`. Because of this clear
+boundary, the matching module can be built, tested and evaluated from the
+command line while the API and screens are built, and the evaluation
+script calls the same function the application uses.
+
 ## Data
 
 - **What data does the application use, and where does it come from?**
@@ -255,9 +273,11 @@ holds the model access, so there is no key file anywhere.
 | By | Milestone | Owner(s) |
 |---|---|---|
 | Nov 18 | Proposal and mock-ups merged; "hello world" stack deployed | All (proposal); Jelly Tu (deploy) |
-| Nov 22 | CS catalog collected and loaded; 10 TIS ground-truth pairs collected | John Aradan, Max Henein |
+| Nov 22 | `MatchResult` schema and `match_course` interface agreed and committed; CS catalog collected; 10 TIS ground-truth pairs collected | John Aradan |
 | Nov 25 | Optional first version of docs/spec.md; data model and auth endpoints done | Max Henein (spec lead), all review |
-| Dec 1 | Core workflow works end to end: submit → AI match → staff decision → student sees result; proposal feedback changes merged | All; John Aradan (AI), Isaiah Dietrich (UI) |
+| Nov 28 | Matching module works from the command line on the 10 ground-truth cases, with unit tests (model mocked) in CI | John Aradan |
+| Dec 1 | Core workflow works end to end: submit → AI match → staff decision → student sees result; proposal feedback changes merged | Max Henein (integration), Isaiah Dietrich (UI), all (feedback) |
+| Dec 3 | Full evaluation set (20+ cases, 3+ security) and scoring script committed; first run done | John Aradan |
 | Dec 4 | Department approval, audit log, admin catalog screen | Max Henein, Isaiah Dietrich |
-| Dec 6 | Evaluation run and results committed; threat model; fairness test | John Aradan (eval), Jelly Tu (threat model, fairness) |
+| Dec 6 | Guardrail fixes from evaluation failures; final evaluation results and `docs/evaluation.md`; threat model; fairness test | John Aradan (evaluation, guardrails), Jelly Tu (threat model, fairness) |
 | Dec 8 | Final submission: spec updated, docs, member documents, video | All; Isaiah Dietrich (video) |

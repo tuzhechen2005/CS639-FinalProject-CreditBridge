@@ -34,7 +34,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | P3 | Real user interview, filled into the proposal (TODO lines) | Isaiah | Dec 1 | ⬜ | | | Required to earn back proposal points |
 | P4 | Show the mock-ups to a potential user; record what changed | Isaiah | Dec 1 | ⬜ | | | Proposal TODO |
 | P5 | Address every item in the **Proposal feedback** issue | All | **Dec 1** | ⬜ | | | Do not close the issue ourselves |
-| P6 | Proposal data source: replace "TIS" with Transferology / public databases | John | Dec 1 | ⬜ | | | TIS was retired in 2020 |
+| P6 | Proposal data source: replace "TIS" with Transferology / public databases | John | Dec 1 | 🔄 | | MR !3 | TIS was retired in 2020; all 6 mentions updated |
 
 ## Build
 
@@ -45,7 +45,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | B3 | Ground-truth equivalency pairs (target 10; have 21) | John | Nov 22 | 🔄 | | MR !3 | Sources cited per pair |
 | B4 | First version of `docs/spec.md` (optional, for feedback) | Max (lead), all review | Nov 25 | ⬜ | | | |
 | B5 | Data model (7+ tables) and auth / role endpoints | Max | Nov 25 | ⬜ | | | |
-| B6 | Matching module works from the command line on the ground-truth cases; unit tests (model mocked) pass in CI | John | Nov 28 | ⬜ | | | Needs Vertex AI access from Jelly |
+| B6 | Matching module works from the command line on the ground-truth cases; unit tests (model mocked) pass in CI | John | Nov 28 | 🚧 | | branch `matching-pipeline` | Pipeline, output checks and tests done; real-model run waits on B7 (Vertex AI access) |
 | B7 | Vertex AI access for the team (IAM on the GCP project) | Jelly | Nov 25 | ⬜ | | | Blocks B6 |
 | B8 | Docker Compose: nginx + FastAPI + MySQL start with `docker compose up` | Jelly | Nov 28 | ⬜ | | | |
 | B9 | React + TypeScript screens: student dashboard, submit, results | Isaiah | Dec 1 | ⬜ | | | |
@@ -60,8 +60,8 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 
 | # | Task | Owner | Due | Status | Done on | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| E1 | Evaluation set `eval/cases.jsonl`: 20+ cases, 3+ tagged `security` | John | Dec 3 | ⬜ | | | Built from B3 |
-| E2 | Scoring script `eval/run_eval.py` and first run against the real model | John | Dec 3 | ⬜ | | | |
+| E1 | Evaluation set `eval/cases.jsonl`: 20+ cases, 3+ tagged `security` | John | Dec 3 | 🚧 | | branch `evaluation` | 31 cases written (21 equivalencies, 3 no-equivalent, 2 thin, 5 security); MR after B6 |
+| E2 | Scoring script `eval/run_eval.py` and first run against the real model | John | Dec 3 | 🚧 | | branch `evaluation` | Script and tests done; first real run waits on B7 |
 | E3 | Guardrail fixes from evaluation failures; final `eval/results.json` | John | Dec 6 | ⬜ | | | |
 | E4 | `docs/evaluation.md`: scores, failures, what we changed | John | Dec 6 | ⬜ | | | |
 | E5 | Fairness test (institution prestige and student name) reported in `docs/evaluation.md` | Jelly | Dec 6 | ⬜ | | | Covers both the institution-prestige and the student-name tests |

@@ -48,3 +48,16 @@ The script writes **`eval/results.json`**:
 Each case in `cases.jsonl` has one entry, by `id`. `score` is optional;
 `passed` is required. Report what you found in `docs/evaluation.md`,
 including failures: an attack that got through is worth reporting.
+
+## CreditBridge evaluation (this project)
+
+| File | What it is |
+|---|---|
+| `cases.jsonl` | 31 cases: 21 published equivalencies (`ground_truth`), 3 courses with no equivalent, 2 thin syllabi, 5 `security` attacks. Each has machine-checkable `expected` values and human-readable `criteria`. |
+| `run_eval.py` | Runs every case through the real `match_course` and scores it (scoring rules in its docstring). |
+| `results.json` | Written by a full real run: `python eval/run_eval.py` from the repo root. Commit it. |
+| `ground_truth/` | The equivalency pairs, their cited sources, and the outside-course text (`syllabi/`). |
+
+`python eval/run_eval.py --dry-run` checks the plumbing with the mocked model and
+never writes `results.json`. The real run needs Vertex AI access and a built
+catalog index (see `backend/app/matching/config.py`).

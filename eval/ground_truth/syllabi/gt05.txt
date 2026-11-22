@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 317 Discrete Information Structures
+4 cr. Undergraduate.
+Introductory discussion of logic, proof techniques, sets, functions, relations, combinatorics, probability, and graphs.
+Prerequisites: Math Placement Level of 35 or higher, or a grade of C or better in MATH 115 (P), MATH 116 (P) or MATH 211 (P); and a grade of C or better in COMPSCI 250 (P) or COMPSCI 202 (P).
+Last Taught: Spring 2026, Fall 2025, Spring 2025, Fall 2024.

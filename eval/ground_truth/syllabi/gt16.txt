@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 459 Fundamentals of Computer Graphics
+3 cr. Undergraduate/Graduate.
+Scan-line algorithms, object representation, homogeneous coordinates, geometric transformations, viewing curves, illumination models, interactive input methods, texture mapping.
+Prerequisites: junior standing and COMPSCI 251 (P); and MATH 211 (P), MATH 213 (P), MATH 221 (P), or MATH 231 (P).
+Last Taught: Spring 2025, Fall 2024.

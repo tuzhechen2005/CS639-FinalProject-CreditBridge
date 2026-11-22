@@ -1,9 +1,9 @@
 {
-  "about": "Outside courses with a published UW-Madison COMP SCI equivalency. Ground truth for the evaluation (eval/cases.jsonl is built from these). Since July 2020, TIS/TED equivalencies are published in Transferology (https://www.transferology.com), which needs a free sign-in; confirm each pair there and set verified_in_transferology to true with the date.",
-  "target": 10,
+  "about": "Outside courses with a published equivalency to a UW-Madison COMP SCI course: ground truth for the evaluation (eval/cases.jsonl is built from these). Sources: Madison College -> UW-Madison (2024 STEP2UW checklist); UW-Milwaukee's and Ole Miss's public transfer databases, which record how they credit UW-Madison courses (direction noted per pair). UW-Madison's own equivalencies are in Transferology (sign-in required); set verified_in_transferology to true when a pair is confirmed there.",
+  "target": 20,
   "pairs": [
     {
-      "id": "tis01",
+      "id": "gt01",
       "sending_school": "Madison College",
       "sending_course_code": "20-804-215",
       "sending_course_title": "Computer Science 1",
@@ -20,7 +20,7 @@
       "verified_in_transferology": false
     },
     {
-      "id": "tis02",
+      "id": "gt02",
       "sending_school": "Madison College",
       "sending_course_code": "20-804-216",
       "sending_course_title": "Computer Science 2",
@@ -37,7 +37,7 @@
       "verified_in_transferology": false
     },
     {
-      "id": "tis03",
+      "id": "gt03",
       "sending_school": "Madison College",
       "sending_course_code": "20-804-217",
       "sending_course_title": "Introduction to Programming in Python",
@@ -50,6 +50,348 @@
         "url": "https://engineering.wisc.edu/wp-content/uploads/2024/05/4.19.24-Final-2024-STEP2UW-Agreement-Checklist.pdf",
         "quote": "804-217 (Python programming) -> COMP SCI 220 (Data Science Programming), 3 credits",
         "note": "Paraphrased in a search-engine summary on 2026-11-22, not a verbatim row; confirm in Transferology before relying on it."
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt04",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 250",
+      "sending_course_title": "Intro Computer Programming",
+      "credits": 4,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 250",
+      "expected_uw_course": "COMP SCI 200",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 200 Programming I -> COMPSCI 250 Intro Computer Programming, 4 cr, effective 2017-09-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt05",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 317",
+      "sending_course_title": "Discrete Information Structure",
+      "credits": 4,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 317",
+      "expected_uw_course": "COMP SCI 240",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 240 Intro to Discrete Mathematics -> COMPSCI 317 Discrete Information Structure, 4 cr, effective 2002-01-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt06",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 251",
+      "sending_course_title": "Intermed Computer Programming",
+      "credits": 4,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 251",
+      "expected_uw_course": "COMP SCI 300",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 300 Programming II -> COMPSCI 251 Intermed Computer Programming, 4 cr, effective 2017-09-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt07",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "ELECENG 354",
+      "sending_course_title": "Digital Logic",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/eleceng/",
+      "catalog_code": "ELECENG 354",
+      "expected_uw_course": "COMP SCI 352",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 352 Digital System Fundamentals -> ELECENG 354 Digital Logic, 3 cr, effective 1990-09-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt08",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 315",
+      "sending_course_title": "Intro Computr Org/Assmbly Lang",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 315",
+      "expected_uw_course": "COMP SCI 354",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 354 Machine Organization/Programm -> COMPSCI 315 Intro Computr Org/Assmbly Lang, 3 cr, effective 1990-09-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt09",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 417",
+      "sending_course_title": "Intro to Theory of Computation",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 417",
+      "expected_uw_course": "COMP SCI 520",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 520 Intro to Theoretical Cmptr Sci -> COMPSCI 417 Intro to Theory of Computation, 3 cr, effective 1900-01-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt10",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "MATH 313",
+      "sending_course_title": "Linear Progrmming/Optmztn",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/math/",
+      "catalog_code": "MATH 313",
+      "expected_uw_course": "COMP SCI 525",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 525 Linear Programming Methods -> MATH 313 Linear Progrmming/Optmztn, 3 cr, effective 1900-01-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt11",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 654",
+      "sending_course_title": "Introduction to Compilers",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 654",
+      "expected_uw_course": "COMP SCI 536",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 536 Intro Programm Lang/Compilers -> COMPSCI 654 Introduction to Compilers, 3 cr, effective 1900-01-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt12",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 537",
+      "sending_course_title": "Intro to Operating Systems",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 537",
+      "expected_uw_course": "COMP SCI 537",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 537 Intro to Operating Systems -> COMPSCI 537 Intro to Operating Systems, 3 cr, effective 1990-09-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt13",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 431",
+      "sending_course_title": "Programming Languages Concepts",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 431",
+      "expected_uw_course": "COMP SCI 538",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 538 Intro Theory/Dsgn Program Lang -> COMPSCI 431 Programming Languages Concepts, 3 cr, effective 1990-01-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt14",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 422",
+      "sending_course_title": "Intro Artificial Intelligence",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 422",
+      "expected_uw_course": "COMP SCI 540",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 540 Intro Artificial Intelligence -> COMPSCI 422 Intro Artificial Intelligence, 3 cr, effective 1900-01-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt15",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 458",
+      "sending_course_title": "Computer Architecture",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 458",
+      "expected_uw_course": "COMP SCI 552",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 552 Intro to Computer Architecture -> COMPSCI 458 Computer Architecture, 3 cr, effective 1990-09-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt16",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 459",
+      "sending_course_title": "Fundamentals-Computer Graphics",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 459",
+      "expected_uw_course": "COMP SCI 559",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 559 Computer Graphics -> COMPSCI 459 Fundamentals-Computer Graphics, 3 cr, effective 1900-01-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt17",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 557",
+      "sending_course_title": "Intro to Database Systems",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 557",
+      "expected_uw_course": "COMP SCI 564",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 564 Database Mngmnt Sys: Dsgn/Impl -> COMPSCI 557 Intro to Database Systems, 3 cr, effective 1990-09-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt18",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "sending_course_code": "COMPSCI 520",
+      "sending_course_title": "Computer Networks",
+      "credits": 3,
+      "catalog_url": "https://catalog.uwm.edu/courses/compsci/",
+      "catalog_code": "COMPSCI 520",
+      "expected_uw_course": "COMP SCI 640",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Milwaukee Transfer Equivalency Database (TED), current rule for UW Madison courses",
+        "url": "https://web.uwm.edu/registrar/tools/ted/submitform/get/0004979/COMP%20SCI",
+        "quote": "UW Madison COMP SCI 640 Intro to Computer Networks -> COMPSCI 520 Computer Networks, 3 cr, effective 1991-01-01 to 9999-12-31",
+        "direction": "UWM's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt19",
+      "sending_school": "University of Mississippi",
+      "sending_course_code": "CSCI 1011",
+      "sending_course_title": "Computer Science I",
+      "credits": 3,
+      "catalog_url": "https://catalog.olemiss.edu/courses/csci/",
+      "catalog_code": "CSCI 1011",
+      "expected_uw_course": "COMP SCI 200",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "University of Mississippi Office of the Registrar, Transfer Equivalencies: University of Wisconsin-Madison",
+        "url": "https://olemiss.edu/registrar/transfer-equivalencies/schools/university_of_wisconsin-madison",
+        "quote": "COMP SCI 200 - Programming I | CSCI 1011 - Computer Science I | 3.00",
+        "direction": "Ole Miss's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt20",
+      "sending_school": "University of Mississippi",
+      "sending_course_code": "CSCI 2023",
+      "sending_course_title": "Comp. Org. & Assembly Lang.",
+      "credits": 3,
+      "catalog_url": "https://catalog.olemiss.edu/courses/csci/",
+      "catalog_code": "CSCI 2023",
+      "expected_uw_course": "COMP SCI 252",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "University of Mississippi Office of the Registrar, Transfer Equivalencies: University of Wisconsin-Madison",
+        "url": "https://olemiss.edu/registrar/transfer-equivalencies/schools/university_of_wisconsin-madison",
+        "quote": "COMP SCI 252 - Intro to Computer Engineering | CSCI 2023 - Comp. Org. & Assembly Lang. | 3.00",
+        "direction": "Ole Miss's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "gt21",
+      "sending_school": "University of Mississippi",
+      "sending_course_code": "CSCI 1012",
+      "sending_course_title": "Computer Science II",
+      "credits": 3,
+      "catalog_url": "https://catalog.olemiss.edu/courses/csci/",
+      "catalog_code": "CSCI 1012",
+      "expected_uw_course": "COMP SCI 300",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "University of Mississippi Office of the Registrar, Transfer Equivalencies: University of Wisconsin-Madison",
+        "url": "https://olemiss.edu/registrar/transfer-equivalencies/schools/university_of_wisconsin-madison",
+        "quote": "COMP SCI 300 - Programming II | CSCI 1012 - Computer Science II | 3.00",
+        "direction": "Ole Miss's evaluation of the UW-Madison course; we assume the equivalency holds in both directions",
+        "retrieved": "2026-11-22"
       },
       "verified_in_transferology": false
     }

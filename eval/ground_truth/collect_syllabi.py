@@ -3,13 +3,17 @@
     python eval/ground_truth/collect_syllabi.py            # fetch missing ones
     python eval/ground_truth/collect_syllabi.py --refresh  # fetch all again
 
-For each pair with an `outline_url`, writes `syllabi/<id>.txt`: the course's
-public description and its competencies with their criteria, as plain text.
-That text is the `input` of the evaluation case. Pairs without a URL need the
-syllabus text saved to `syllabi/<id>.txt` by hand.
+For each pair, writes `syllabi/<id>.txt`: the outside course's public text,
+which is the `input` of its evaluation case. Two kinds of source:
 
-Supports Madison College outlines (outline.madisoncollege.edu). Standard
-library only.
+- `outline_url`: a Madison College outline (outline.madisoncollege.edu):
+  description plus competencies with their criteria.
+- `catalog_url` + `catalog_code`: a CourseLeaf course catalog page (used by
+  many US universities, e.g. catalog.uwm.edu, catalog.olemiss.edu): the
+  course's catalog entry (title, credits, description, prerequisites).
+
+Pairs with neither need the text saved to `syllabi/<id>.txt` by hand.
+Standard library only.
 """
 
 from __future__ import annotations
@@ -72,10 +76,67 @@ def render(pair: dict, outline: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+_COURSELEAF_SKIP = re.compile(
+    r"^(Current Offerings:?|https?://\S+|Course Fees:?|\$[\d.,]+|Potentially offered with the following Instruction Type\(s\):?|"
+    r"Lecture|Lab|Laboratory|Discussion|Seminar)$"
+)
+
+
+def parse_courseleaf(page: str, code: str) -> list[str]:
+    """CourseLeaf catalog page -> the plain-text lines of one course's entry."""
+    page = page.replace("\xa0", " ").replace("&#160;", " ")
+    pattern = r'<div class="courseblock"(?:(?!<div class="courseblock").)*?(?:data-coursecode="{0}"|<strong>\s*{0}\b)'.format(
+        re.escape(code)
+    )
+    start = re.search(pattern, page, re.DOTALL)
+    if not start:
+        raise ValueError(f"course {code} not found on the catalog page")
+    end = page.find('<div class="courseblock"', start.start() + 10)
+    block = page[start.start() : end if end > 0 else None]
+    block = re.sub(r"(?s)<(script|style|button[^>]*aria-hidden)[^>]*>.*?</\1>", "", block)
+    text = re.sub(r"<br\s*/?>|</(p|div|span|strong|button)>", "\n", block)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    lines, seen = [], set()
+    for line in text.split("\n"):
+        line = re.sub(r"\s+", " ", line).strip()
+        if not line or _COURSELEAF_SKIP.match(line) or line in seen:
+            continue
+        seen.add(line)
+        lines.append(line)
+    # Re-join "Prerequisites:" style labels with the value on the next line.
+    merged: list[str] = []
+    for line in lines:
+        if merged and merged[-1].endswith(":") and not line.endswith(":"):
+            merged[-1] = f"{merged[-1]} {line}"
+        else:
+            merged.append(line)
+    if len(merged) < 2:
+        raise ValueError(f"course {code}: catalog entry has no description")
+    return merged
+
+
+def render_catalog(pair: dict, lines: list[str]) -> str:
+    header = f"{pair['sending_school']} — course catalog entry"
+    return "\n".join([header, "", *lines]) + "\n"
+
+
+_page_cache: dict[str, str] = {}
+
+
 def fetch(url: str) -> str:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read().decode("utf-8")
+    if url not in _page_cache:
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            _page_cache[url] = response.read().decode("utf-8")
+    return _page_cache[url]
+
+
+def collect(pair: dict) -> str:
+    if pair.get("outline_url"):
+        if "outline.madisoncollege.edu" not in pair["outline_url"]:
+            raise ValueError(f"unsupported outline site {pair['outline_url']}")
+        return render(pair, parse_madison_college(fetch(pair["outline_url"])))
+    return render_catalog(pair, parse_courseleaf(fetch(pair["catalog_url"]), pair["catalog_code"]))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -91,16 +152,11 @@ def main(argv: list[str] | None = None) -> int:
         if out.exists() and not args.refresh:
             print(f"{pair['id']}: exists, skipped")
             continue
-        url = pair.get("outline_url")
-        if not url:
-            print(f"{pair['id']}: no outline_url; save the syllabus text to {out.name} by hand")
-            continue
-        if "outline.madisoncollege.edu" not in url:
-            print(f"{pair['id']}: unsupported site {url}; save the text by hand", file=sys.stderr)
-            failures += 1
+        if not pair.get("outline_url") and not (pair.get("catalog_url") and pair.get("catalog_code")):
+            print(f"{pair['id']}: no source URL; save the syllabus text to {out.name} by hand")
             continue
         try:
-            out.write_text(render(pair, parse_madison_college(fetch(url))), encoding="utf-8")
+            out.write_text(collect(pair), encoding="utf-8")
             print(f"{pair['id']}: wrote {out.relative_to(HERE)}")
         except (OSError, ValueError) as error:  # network/HTTP errors are OSError; layout changes are ValueError
             print(f"{pair['id']}: FAILED {error}", file=sys.stderr)

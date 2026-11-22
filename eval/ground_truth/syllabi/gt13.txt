@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 431 Programming Languages Concepts
+3 cr. Undergraduate/Graduate.
+Examination of abstract features of languages. Study of syntactic and semantic models; design and programming in procedural, object-oriented, functional and logical languages. Implementation methods.
+Prerequisites: junior standing and a grade of C or better in COMPSCI 351 (P).
+Last Taught: Spring 2026.

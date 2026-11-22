@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+MATH 313 Linear Programming and Optimization
+3 cr. Undergraduate/Graduate.
+Primal and dual formulations of linear programming problems; simplex and related methods of solution; algorithms for transportation; optimization.
+Prerequisites: junior standing or consent of instructor; a grade of C or better in MATH 234 (P), ELECENG 234 (P), or MATH 240 (P); or graduate standing.
+Last Taught: Fall 2025.

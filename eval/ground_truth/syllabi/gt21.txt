@@ -1,0 +1,8 @@
+University of Mississippi — course catalog entry
+
+CSCI 1012: Computer Science II
+Computer Information Science
+Continuation of CSCI 111 with emphasis on computer programming as a systematic discipline. The topics include data structures, abstract data types, algorithm design and analysis, and programming methods and standards.
+3 credits
+Prerequisites
+Min grade of C- in CSCI 1011 or CISE 1011 or CSCI 1013 or CISE 1013 .

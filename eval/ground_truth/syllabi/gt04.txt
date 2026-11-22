@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 250 Introductory Computer Programming
+4 cr. Undergraduate.
+Problem solving with structured programming techniques using an object-oriented programming language, including control structures, functions, arrays, vectors, and pre-defined objects.
+Prerequisites: Math Placement level 30.
+Last Taught: Spring 2026, Fall 2025, Spring 2025, Fall 2024.

@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+ELECENG 354 Digital Logic
+3 cr. Undergraduate.
+Number systems and binary codes; Boolean Algebra and basic results; switching functions; minimization techniques; analysis and design of combinational and sequential logic circuits.
+Prerequisites: COMPSCI 240 (P) or COMPSCI 250 (P).
+Last Taught: Fall 2022, Spring 2022, Fall 2021, Spring 2021.

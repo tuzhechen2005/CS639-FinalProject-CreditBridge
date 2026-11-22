@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 520 Computer Networks
+3 cr. Undergraduate/Graduate.
+Layered network architecture, protocols, data transmission, local area networks, multiplexing and switching, routing flow and congestion control, internetworking, wireless networking, network reliability and security.
+Prerequisites: junior standing; COMPSCI 537 (P) or ELECENG 440 (P).
+Last Taught: Spring 2025.

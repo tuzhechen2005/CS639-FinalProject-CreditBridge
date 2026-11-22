@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 422 Introduction to Artificial Intelligence
+3 cr. Undergraduate/Graduate.
+Introduction to core techniques and broad survey of AI. Topics include: Lisp, heuristic search, knowledge representation, planning, vision, learning.
+Prerequisites: junior standing, COMPSCI 351 (P) or COMPSCI 402 (P), and a grade of C or better in COMPSCI 317 (P) or both MATH 341 (P) and MTHSTAT 361 (P); or graduate standing.
+Last Taught: Spring 2026.

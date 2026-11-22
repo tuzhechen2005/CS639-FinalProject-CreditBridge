@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 251 Intermediate Computer Programming
+4 cr. Undergraduate.
+Problem solving with objects. Writing classes. Use of standard data structures. Basic software development skills including text analysis tools, debugging, and configuration management.
+Prerequisites: Math Placement Level 40 or 45; or MATH 115 (P), MATH 116 (P), MATH 211 (P), MATH 221 (P), or MATH 231 (P); and a grade of C or better in COMPSCI 250 (P).
+Last Taught: Spring 2026, Fall 2025, Spring 2025, Fall 2024.

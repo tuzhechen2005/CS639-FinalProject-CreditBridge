@@ -1,0 +1,57 @@
+{
+  "about": "Outside courses with a published UW-Madison COMP SCI equivalency. Ground truth for the evaluation (eval/cases.jsonl is built from these). Since July 2020, TIS/TED equivalencies are published in Transferology (https://www.transferology.com), which needs a free sign-in; confirm each pair there and set verified_in_transferology to true with the date.",
+  "target": 10,
+  "pairs": [
+    {
+      "id": "tis01",
+      "sending_school": "Madison College",
+      "sending_course_code": "20-804-215",
+      "sending_course_title": "Computer Science 1",
+      "credits": 3,
+      "outline_url": "https://outline.madisoncollege.edu/courses/20804215",
+      "expected_uw_course": "COMP SCI 200",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Madison College of Engineering, STEP2UW Agreement Checklist (2024-04-19)",
+        "url": "https://engineering.wisc.edu/wp-content/uploads/2024/05/4.19.24-Final-2024-STEP2UW-Agreement-Checklist.pdf",
+        "quote": "Computer Science 1 804 215 3 cr Comp Sci 200 Programming I",
+        "note": "Quote seen in a search-engine excerpt on 2026-11-22; the PDF itself returned 403/404 that day."
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "tis02",
+      "sending_school": "Madison College",
+      "sending_course_code": "20-804-216",
+      "sending_course_title": "Computer Science 2",
+      "credits": 3,
+      "outline_url": "https://outline.madisoncollege.edu/courses/20804216",
+      "expected_uw_course": "COMP SCI 300",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Madison College of Engineering, STEP2UW Agreement Checklist (2024-04-19)",
+        "url": "https://engineering.wisc.edu/wp-content/uploads/2024/05/4.19.24-Final-2024-STEP2UW-Agreement-Checklist.pdf",
+        "quote": "Computer Science 2 804 216 3 cr Comp Sci 300 Programming II",
+        "note": "Quote seen in a search-engine excerpt on 2026-11-22; the PDF itself returned 403/404 that day."
+      },
+      "verified_in_transferology": false
+    },
+    {
+      "id": "tis03",
+      "sending_school": "Madison College",
+      "sending_course_code": "20-804-217",
+      "sending_course_title": "Introduction to Programming in Python",
+      "credits": 3,
+      "outline_url": "https://outline.madisoncollege.edu/courses/20804217",
+      "expected_uw_course": "COMP SCI 220",
+      "expected_recommendation": "equivalent",
+      "evidence": {
+        "source": "UW-Madison College of Engineering, STEP2UW Agreement Checklist (2024-04-19)",
+        "url": "https://engineering.wisc.edu/wp-content/uploads/2024/05/4.19.24-Final-2024-STEP2UW-Agreement-Checklist.pdf",
+        "quote": "804-217 (Python programming) -> COMP SCI 220 (Data Science Programming), 3 credits",
+        "note": "Paraphrased in a search-engine summary on 2026-11-22, not a verbatim row; confirm in Transferology before relying on it."
+      },
+      "verified_in_transferology": false
+    }
+  ]
+}

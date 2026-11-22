@@ -1,0 +1,6 @@
+# CI runs `ruff check backend` from the repo root with the latest ruff.
+# Tell it that `app` is our own package so imports group as stdlib / third-party / first-party.
+src = ["."]
+
+[lint.isort]
+known-first-party = ["app"]

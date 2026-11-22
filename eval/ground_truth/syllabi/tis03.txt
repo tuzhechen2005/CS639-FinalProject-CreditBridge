@@ -1,0 +1,33 @@
+Madison College 20-804-217 Introduction to Programming in Python
+Credits: 3
+
+Description
+This course is an introduction to computer programming in Python, with application to data analysis. It introduces computational thinking and computer programming using the Python language, along with the treatment, processing and visual communication of data. The analysis and presentation of real datasets are emphasized. No previous programming experience needed.
+
+Course competencies (course outcomes)
+1. Explore the Python environment
+   - Identify the basic components of a computer
+   - Explore the differences between interpreted and compiled languages
+   - Explore typical development environments for Python
+   - Utilize input and output commands
+   - Analyze the concept of whitespace
+2. Use basic data types
+   - Project includes effective use declaring variables, variable assignments, valid identifiers, and expressions
+   - Explore object usage in Python
+   - Apply basic math skills to code
+3. Use advanced Python types
+   - Project includes effective use of strings, lists, tuples, sets, dictionaries
+   - Project effectively converts between types
+   - Project demonstrates effective formatting of these types
+4. Execute branching using logic
+   - Project includes effective use of branching constructs and logical comparisons
+   - Test membership in certain containers
+   - Debug common comparison errors
+   - Determine precedence in order of evaluation
+5. Construct loops in programs
+6. Construct functions
+7. Construct advanced string formatting
+8. Construct lists
+9. Construct dictionaries
+10. Construct files in programs
+11. Use common data science packages in programs

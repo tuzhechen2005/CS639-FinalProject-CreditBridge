@@ -75,7 +75,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | D1 | CI: lint and test jobs run real checks on every MR | Jelly | Dec 1 | 🔄 | | MR !2, !3 | Template jobs work; frontend job needed once `frontend/` exists |
 | D2 | CI deploy job from `main` with Workload Identity Federation (no stored secret) | Jelly | Dec 6 | ⬜ | | | |
 | D3 | Deployed URL works, and it is in `README.md` | Jelly | Dec 8 | ⬜ | | | Must stay up through the Dec 11 expo |
-| D4 | `README.md` rewritten: what, for whom, URL, how to run, diagram, data sources, credits | Unassigned: needs a volunteer | Dec 8 | ⬜ | | | |
+| D4 | `README.md` rewritten: what, for whom, URL, how to run, diagram, data sources, credits | Max | Dec 8 | ⬜ | | | Reuses the architecture, run steps and data sources from the spec (D5) |
 | D5 | Final `docs/spec.md`, incl. "changes since first version" | Max (lead), all | Dec 8 | ⬜ | | | |
 | D6 | 2-minute video `docs/video/demo.mp4` (≤ 50 MB, captions) | Isaiah | Dec 8 | ⬜ | | | |
 | D7 | Pipeline green on `main` at the deadline | All | Dec 8 | ⬜ | | | |

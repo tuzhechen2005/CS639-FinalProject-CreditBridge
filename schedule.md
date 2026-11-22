@@ -31,8 +31,8 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 |---|---|---|---|---|---|---|---|
 | P1 | Proposal (`docs/proposal.md`) and HTML mock-ups merged | John (all reviewed) | Nov 18 | ✅ | 2026-11-19 | merge `0069fc9` | |
 | P2 | "Hello world" stack deployed to GCP | Jelly | Nov 18 | ⬜ | | | Proposal milestone; no deploy job on `main` yet |
-| P3 | Real user interview, filled into the proposal (TODO lines) | Unassigned: needs a volunteer | Dec 1 | ⬜ | | | Required to earn back proposal points |
-| P4 | Show the mock-ups to a potential user; record what changed | Unassigned: needs a volunteer | Dec 1 | ⬜ | | | Proposal TODO |
+| P3 | Real user interview, filled into the proposal (TODO lines) | Isaiah | Dec 1 | ⬜ | | | Required to earn back proposal points |
+| P4 | Show the mock-ups to a potential user; record what changed | Isaiah | Dec 1 | ⬜ | | | Proposal TODO |
 | P5 | Address every item in the **Proposal feedback** issue | All | **Dec 1** | ⬜ | | | Do not close the issue ourselves |
 | P6 | Proposal data source: replace "TIS" with Transferology / public databases | John | Dec 1 | ⬜ | | | TIS was retired in 2020 |
 

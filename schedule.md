@@ -80,30 +80,3 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | D6 | 2-minute video `docs/video/demo.mp4` (≤ 50 MB, captions) | Isaiah | Dec 8 | ⬜ | | | |
 | D7 | Pipeline green on `main` at the deadline | All | Dec 8 | ⬜ | | | |
 | D8 | No secrets anywhere in the repo or its history | All | Dec 8 | ⬜ | | | |
-
-## Per-member items (each person is graded on their own)
-
-| # | Task | John | Max | Isaiah | Jelly | Due |
-|---|---|---|---|---|---|---|
-| M1 | T0: Claude Code logging verified (a log file in `ai_log/` on GitLab) | 🔄 MR !2 | ⬜ | ⬜ | ⬜ | ASAP |
-| M2 | Claude Code logs on **2+ different days** (R10, 3 pts) | 🔄 MR !2 | ⬜ | ⬜ | ⬜ | Dec 8 |
-| M3 | Member document `docs/<netid>.md` (R12, 2 pts) | ⬜ | ⬜ | ⬜ | ⬜ | Dec 8 |
-| M4 | Review MRs within 48 h when named (R9, -1 pt per miss) | ongoing | ongoing | ongoing | ongoing | always |
-| M5 | `git config user.email <netid>@wisc.edu` before first commit | ✅ | ⬜ | ⬜ | ⬜ | ASAP |
-
-## Expo (Fri Dec 11, 5:05–7:05 PM, attendance required)
-
-| # | Task | Owner | Status | Notes |
-|---|---|---|---|---|
-| X1 | Presenter for block 1 | TBD | ⬜ | Two different members must present |
-| X2 | Presenter for block 2 | TBD | ⬜ | |
-| X3 | Every member attends | All | ⬜ | Missing it means 0 on R28 |
-| X4 | Evaluations in Showcase: 2 if you presented, 5 if not (ratings **and** written feedback) | All | ⬜ | R29, 7 pts each |
-
-## Open merge requests waiting for review
-
-| MR | What | Author | Reviewer | Opened |
-|---|---|---|---|---|
-| !2 | Matching module: `MatchResult` schema and `match_course` interface | John | needs a reviewer | 2026-11-22 |
-| !3 | Catalog scraper, COMP SCI catalog, 21 ground-truth pairs | John | needs a reviewer | 2026-11-22 |
-| (this) | `schedule.md` team task tracker | John | needs a reviewer | 2026-11-22 |

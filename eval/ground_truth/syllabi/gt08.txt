@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 315 Introduction to Computer Organization and Assembly Language Programming
+3 cr. Undergraduate.
+Introduction to number systems, arithmetic and Boolean operations. Digital computer organization. A specific computer system, assembly and machine language programming.
+Prerequisites: Math Placement Level 40 or MATH 116 (P) or MATH 211 (P); COMPSCI 250 (P).
+Last Taught: Spring 2022, Fall 2021, Spring 2021, Fall 2020.

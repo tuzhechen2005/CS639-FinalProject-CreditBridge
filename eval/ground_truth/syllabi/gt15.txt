@@ -1,0 +1,8 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 458 Computer Architecture
+3 cr. Undergraduate/Graduate.
+Processor organization, memory hierarchy, pipelining, computer architectures exploiting instruction/data/thread level parallelism, warehouse scale computers.
+Prerequisites: sophomore standing and a grade of C or better in COMPSCI 337 (P) or ELECENG 240 (P); and a grade of C or better in COMPSCI 351 (P).
+Course Rules: COMPSCI 458 and ELECENG 458 are jointly offered and count as repeats of one another.
+Last Taught: Spring 2026.

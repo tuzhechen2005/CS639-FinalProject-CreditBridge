@@ -1,0 +1,9 @@
+University of Mississippi — course catalog entry
+
+CSCI 1011: Computer Science I
+Computer Information Science
+Introduction to computer science with emphasis on problem solving and algorithm development. Using high-level, block-structured programming language, students design, implement, debug, test, and document computer programs for various applications.
+3 credits
+Prerequisites
+MATH 1210 or above.
+Lecture/Lab

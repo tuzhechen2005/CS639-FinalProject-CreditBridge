@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 557 Introduction to Database Systems
+3 cr. Undergraduate/Graduate.
+General database system concepts. Physical data organization. Data models and database systems. Database design theory. Query optimization. Transaction management. Logic and database.
+Prerequisites: junior standing and COMPSCI 251 (P) or equivalent.
+Last Taught: Spring 2026.

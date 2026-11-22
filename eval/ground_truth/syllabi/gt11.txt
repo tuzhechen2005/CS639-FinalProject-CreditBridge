@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 654 Introduction to Compilers
+3 cr. Undergraduate.
+Fundamentals of compiler construction for modern programming languages. Syntax analysis, table organization, storage administration, semantic routines and code generation
+Prerequisites: junior standing, COMPSCI 431 (P), and COMPSCI 655 (C).
+Last Taught: Spring 2026, Spring 2024, Spring 2022, Spring 2020.

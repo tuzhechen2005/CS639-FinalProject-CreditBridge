@@ -57,7 +57,37 @@ Every screen, in the order of the main workflow, linked to its mock-up.
 - Prompts (or a summary of each): ...
 - Tools the model can call, if any, and what each may do: ...
 - Output schema, and how the application checks the output before acting
-  on it: ...
+  on it: *(draft, proposed by John Aradan; needs agreement from backend and frontend owners)*
+
+  The module's only entry point is
+  `match_course(syllabus_text: str, department: str) -> MatchResult`
+  in `backend/app/matching/` (code: `schema.py`, `errors.py`, `service.py`).
+
+  | `MatchResult` field | Type | Meaning |
+  |---|---|---|
+  | `extracted_outcomes` | `list[str]` | Learning outcomes found in the outside syllabus. |
+  | `candidates` | list of at most 3 `Candidate` | Suggested UW equivalents, best first. |
+  | `candidates[].uw_course_id` | `str` | e.g. `COMP SCI 300`; must be in the retrieved set. |
+  | `candidates[].confidence` | `float` 0–1 | Used to sort the staff queue; never approves anything. |
+  | `candidates[].matched_outcomes` | `list[str]` | Quoted from the syllabus; each is checked to appear in it. |
+  | `candidates[].missing_outcomes` | `list[str]` | UW outcomes the syllabus does not cover. |
+  | `candidates[].rationale` | `str` | Short reason shown to staff. |
+  | `recommendation` | `equivalent` \| `elective_credit` \| `no_match` \| `insufficient_info` | Suggested decision for staff. |
+  | `missing_information` | `list[str]` | For `insufficient_info`: what the student should add. |
+  | `needs_manual_review` | `bool` | True when an output check failed. |
+  | `review_reasons` | `list[str]` | Which checks failed, in plain words. |
+  | `retrieved_course_ids` | `list[str]` | What retrieval gave the model (for the audit log). |
+  | `model` | `str` | Model id, or `mock` in tests. |
+
+  The model's JSON is validated against the same schema (unknown fields,
+  unknown recommendations and confidence outside 0–1 are rejected) before
+  the output checks run.
+
+  Errors: `InvalidMatchInput` (empty, shorter than 20 or longer than
+  50,000 characters, unsupported department) → HTTP 422 with the message.
+  `MatchingUnavailable` (timeout or failure after one retry) → the request
+  is saved as `ai_pending`. With `MODEL_PROVIDER=mock`, `match_course`
+  returns a fixed fake result and makes no network calls (CI uses this).
 - Guardrails against prompt injection through each input path: ...
 - Behavior when the model is slow, wrong or unavailable: ...
 - Where a person can see why the AI decided something, and override it: ...

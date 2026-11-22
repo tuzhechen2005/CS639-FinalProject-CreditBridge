@@ -64,7 +64,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | E2 | Scoring script `eval/run_eval.py` and first run against the real model | John | Dec 3 | ⬜ | | | |
 | E3 | Guardrail fixes from evaluation failures; final `eval/results.json` | John | Dec 6 | ⬜ | | | |
 | E4 | `docs/evaluation.md`: scores, failures, what we changed | John | Dec 6 | ⬜ | | | |
-| E5 | Fairness test (institution prestige and student name) reported in `docs/evaluation.md` | Jelly (student name), John (institution pairs in eval) | Dec 6 | ⬜ | | | Split agreed? Confirm in chat |
+| E5 | Fairness test (institution prestige and student name) reported in `docs/evaluation.md` | Jelly | Dec 6 | ⬜ | | | Covers both the institution-prestige and the student-name tests |
 | E6 | `docs/threat-model.md`: data flow, trust boundaries, prompt-injection paths | Jelly | Dec 6 | ⬜ | | | |
 | E7 | SAST / secret-detection findings rated high or critical fixed or explained | Jelly | Dec 6 | ⬜ | | | |
 

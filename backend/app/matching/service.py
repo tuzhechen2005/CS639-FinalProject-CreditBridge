@@ -2,9 +2,15 @@
 
 from __future__ import annotations
 
-import os
+import importlib.util
+from functools import lru_cache
 
+from .config import Settings, index_path
+from .embeddings import VertexEmbedder
 from .errors import InvalidMatchInput, MatchingUnavailable
+from .llm import VertexChatModel
+from .pipeline import MatchingPipeline
+from .retrieval import CatalogIndex
 from .schema import MatchResult
 from .testing import fake_match_result
 
@@ -52,12 +58,39 @@ def match_course(syllabus_text: str, department: str) -> MatchResult:
     With the environment variable ``MODEL_PROVIDER=mock`` (as in CI) it returns
     a fixed fake result and makes no network calls.
     """
-    validate_input(syllabus_text, department)
-
-    if os.environ.get("MODEL_PROVIDER", "").lower() == "mock":
+    text, dept = validate_input(syllabus_text, department)
+    settings = Settings.from_env()
+    if settings.provider == "mock":
         return fake_match_result()
+    return get_pipeline(dept, settings).run(text)
 
-    # Real pipeline (retrieval -> Gemini comparison -> output checks) lands in
-    # the next merge request. Until then the backend sees the same failure it
-    # will see when Vertex AI is down, so the `ai_pending` path can be built now.
-    raise MatchingUnavailable("AI matching is not available yet.")
+
+def _google_genai_installed() -> bool:
+    try:
+        return importlib.util.find_spec("google.genai") is not None
+    except ModuleNotFoundError:
+        return False
+
+
+@lru_cache(maxsize=4)
+def get_pipeline(department: str, settings: Settings) -> MatchingPipeline:
+    """Build (once per department and settings) the real Vertex AI pipeline.
+
+    Every setup problem becomes `MatchingUnavailable`, so the backend saves the
+    request as `ai_pending` instead of crashing.
+    """
+    if settings.provider != "vertex":
+        raise MatchingUnavailable(f"Unknown MODEL_PROVIDER {settings.provider!r} (use 'vertex' or 'mock').")
+    if not settings.project:
+        raise MatchingUnavailable("GOOGLE_CLOUD_PROJECT is not set.")
+    if not _google_genai_installed():
+        raise MatchingUnavailable("The google-genai package is not installed.")
+    path = index_path(department)
+    if not path.exists():
+        raise MatchingUnavailable(f"Catalog index {path.name} is missing; run app.matching.catalog.load_catalog.")
+    index = CatalogIndex.load(path)
+    embedder = VertexEmbedder(settings.embedding_model, settings.project, settings.location, settings.timeout_seconds)
+    if index.embedder_name != embedder.name:
+        raise MatchingUnavailable(f"Catalog index was built with {index.embedder_name}, not {embedder.name}; rebuild it.")
+    chat = VertexChatModel(settings.chat_model, settings.project, settings.location, settings.timeout_seconds)
+    return MatchingPipeline(index, embedder, chat, top_k=settings.top_k)

@@ -38,6 +38,7 @@ htmlcov/
 
 # Local data
 mysql_data/
+backend/app/matching/catalog/data/*.index.json
 *.db
 
 # Editors / OS

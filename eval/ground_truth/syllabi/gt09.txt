@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 417 Introduction to the Theory of Computation
+3 cr. Undergraduate/Graduate.
+Introduction to formal languages, grammars and automata. Finite state automata, pushdown automata, turing machines. Regular, context-free recursive and recursively enumerable languages. Decidability.
+Prerequisites: junior standing and a grade of C or better in COMPSCI 317 (P) or MATH 341 (P).
+Last Taught: Spring 2021, Fall 2020.

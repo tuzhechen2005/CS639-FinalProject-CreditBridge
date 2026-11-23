@@ -1,0 +1,7 @@
+University of Wisconsin-Milwaukee — course catalog entry
+
+COMPSCI 537 Introduction to Operating Systems
+3 cr. Undergraduate/Graduate.
+Process management including process creation, switching, multithreading, scheduling, communication and concurrency control; memory management including paging, segmentation and virtual memory; systems programming.
+Prerequisites: junior standing; COMPSCI 337 (P); and COMPSCI 458 (C) or ELECENG 458 (C).
+Last Taught: Spring 2026.

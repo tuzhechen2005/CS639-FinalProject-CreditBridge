@@ -1,0 +1,9 @@
+University of Mississippi — course catalog entry
+
+CSCI 2023: Comp. Org. & Assembly Lang.
+Computer Information Science
+Introduction to the architecture of computer systems. The topics include processor and external device structures and operation, machine operation, machine operations and instructions, assembly language concepts, and assembly language programming.
+3 credits
+Prerequisites
+(Min grade C- in Csci 1012 or CISE 1012 or CSCI 1051 or CISE 1051 ) or (Min B- in CSCI 1013 or CISE 1013 ).
+Lecture/Lab

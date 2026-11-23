@@ -26,9 +26,11 @@ information before merging. Do NOT invent the user interview.
   transferring to UW–Madison** who wants to know which of their earlier
   courses will count, and (2) **registrar / department staff** who decide
   whether an outside course is equivalent to a UW course.
-- **What problem do they have today?** If a course is not already listed in
-  the Wisconsin Transfer Information System (TIS), and most courses from
-  out-of-state or private schools are not, the student cannot get an answer
+- **What problem do they have today?** If a course has no published
+  equivalency in Transferology (the database UW–Madison has used since
+  July 2020, when it replaced the Wisconsin Transfer Information System and
+  UW–Madison's own Transfer Equivalency Database), and most courses from
+  out-of-state or private schools have none, the student cannot get an answer
   before enrolling. Staff have to read each outside syllabus by hand, search
   the UW catalog for a match, compare learning outcomes, and then often send
   it to a department faculty member. This is slow (often weeks), uneven
@@ -139,7 +141,7 @@ browser and use the top navigation to switch screens and roles.
 |---|---|
 | Must have | Sign-in with three roles (student, staff, department approver) plus an admin view; submit a course with pasted syllabus text; RAG over one department's catalog (Computer Sciences); structured AI match with confidence and cited outcomes; staff queue and review with approve / override / reject / forward; department decision; decision shown to the student; saved approved equivalencies reused for the same course; audit log of every decision; graceful handling of model errors. |
 | Should have | PDF syllabus upload with text extraction; a second department (Mathematics); "insufficient information" answer that asks the student for specific missing details; staff dashboard with counts and average time to decision; email-style notification in the app. |
-| Nice to have | One outside course matching a combination of two UW courses; bulk import of past TIS equivalencies; exporting decisions as CSV; comparing AI recommendations with staff decisions over time ("agreement rate"). |
+| Nice to have | One outside course matching a combination of two UW courses; bulk import of published equivalencies; exporting decisions as CSV; comparing AI recommendations with staff decisions over time ("agreement rate"). |
 
 ## Architecture
 
@@ -190,8 +192,19 @@ script calls the same function the application uses.
   - *Outside syllabi:* public syllabi and catalog descriptions from other
     schools that post them openly, plus synthetic syllabi that we write
     with AI help and check by hand.
-  - *Ground truth for evaluation:* public equivalencies already listed in
-    the Wisconsin Transfer Information System (TIS).
+  - *Ground truth for evaluation:* 21 published course equivalencies to
+    UW–Madison Computer Sciences courses, each with its source cited in
+    `eval/ground_truth/pairs.json`: 3 Madison College courses from
+    UW–Madison's 2024 STEP2UW agreement checklist, 15 from UW–Milwaukee's
+    public Transfer Equivalency Database and 3 from the University of
+    Mississippi's public transfer equivalencies. The UWM and Ole Miss entries
+    record how those schools credit a UW–Madison course; we assume the
+    equivalency holds in both directions and say so in the evaluation.
+    UW–Madison's own equivalencies are in Transferology, which needs a
+    sign-in and cannot be collected automatically; the Wisconsin Transfer
+    Information System (TIS) that we first planned to use was retired in 2020.
+    The outside course text is each school's public catalog entry or course
+    outline.
   - *Users and requests:* fully synthetic (fake names and fake student IDs).
     No real student records.
 - **Education data standard?** We keep our course table close to the
@@ -229,7 +242,7 @@ script calls the same function the application uses.
 
 ## Evaluation plan
 
-- **What does a good result look like?** For a course with a known TIS
+- **What does a good result look like?** For a course with a known published
   equivalency, the correct UW course is the top candidate (or within the
   top 3), the confidence is high, and each cited matched outcome really
   appears in the syllabus. For a course with no UW equivalent, the result
@@ -237,8 +250,9 @@ script calls the same function the application uses.
   `insufficient_info`.
 - **How will you build at least 15 cases, and how will you score them?**
   At least 20 cases in `eval/`:
-  - 10 courses with known TIS equivalencies (for example from Madison
-    College and UW System schools to UW–Madison CS courses);
+  - 21 courses with known published equivalencies (Madison College,
+    UW–Milwaukee and University of Mississippi courses to UW–Madison CS
+    courses; see Data above);
   - 3 courses that should be `no_match` or `elective_credit`;
   - 2 thin or vague syllabi that should be `insufficient_info`;
   - 2 fairness pairs (same syllabus, different institution name);
@@ -273,7 +287,7 @@ script calls the same function the application uses.
 | By | Milestone | Owner(s) |
 |---|---|---|
 | Nov 18 | Proposal and mock-ups merged; "hello world" stack deployed | All (proposal); Jelly Tu (deploy) |
-| Nov 22 | `MatchResult` schema and `match_course` interface agreed and committed; CS catalog collected; 10 TIS ground-truth pairs collected | John Aradan |
+| Nov 22 | `MatchResult` schema and `match_course` interface agreed and committed; CS catalog collected; ground-truth equivalency pairs collected (target 10; 21 collected) | John Aradan |
 | Nov 25 | Optional first version of docs/spec.md; data model and auth endpoints done | Max Henein (spec lead), all review |
 | Nov 28 | Matching module works from the command line on the 10 ground-truth cases, with unit tests (model mocked) in CI | John Aradan |
 | Dec 1 | Core workflow works end to end: submit → AI match → staff decision → student sees result; proposal feedback changes merged | Max Henein (integration), Isaiah Dietrich (UI), all (feedback) |

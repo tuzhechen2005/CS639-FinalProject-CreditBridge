@@ -4,6 +4,26 @@ from __future__ import annotations
 
 from typing import Protocol
 
+from .schema import ModelOutput
+
+
+def model_facing_schema() -> dict:
+    """`ModelOutput`'s JSON schema with every field required.
+
+    In the Pydantic schema, fields with defaults are optional; under constrained
+    decoding Gemini then sometimes omits `candidates` or answers with the verdict
+    before the evidence (found in evaluation run 2). Requiring every field, in the
+    declared order (outcomes, candidates, recommendation, missing information), fixes both.
+    """
+    schema = ModelOutput.model_json_schema()
+    for node in [schema, *schema.get("$defs", {}).values()]:
+        if "properties" in node:
+            node["required"] = list(node["properties"])
+    return schema
+
+
+RESPONSE_SCHEMA = model_facing_schema()
+
 
 class ModelCallFailed(Exception):
     """The model call timed out or errored (network, quota, server). Retried once by the pipeline."""
@@ -18,7 +38,11 @@ class ChatModel(Protocol):
 
 
 class VertexChatModel:
-    """Gemini on Vertex AI through the Google Gen AI SDK, in JSON mode at temperature 0.
+    """Gemini on Vertex AI through the Google Gen AI SDK, at temperature 0.
+
+    Gemini is given the `ModelOutput` JSON schema (`response_json_schema`), so its answer
+    is constrained to our fields while it is generated. The pipeline still validates
+    the answer with Pydantic before using it: the model's promise is not a guardrail.
 
     Not exercised by CI (no credentials there); `run_pairs` exercises it.
     """
@@ -53,6 +77,7 @@ class VertexChatModel:
                 config=types.GenerateContentConfig(
                     system_instruction=system,
                     response_mime_type="application/json",
+                    response_json_schema=RESPONSE_SCHEMA,
                     temperature=0.0,
                 ),
             )

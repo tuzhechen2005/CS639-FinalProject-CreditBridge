@@ -92,5 +92,5 @@ def get_pipeline(department: str, settings: Settings) -> MatchingPipeline:
     embedder = VertexEmbedder(settings.embedding_model, settings.project, settings.location, settings.timeout_seconds)
     if index.embedder_name != embedder.name:
         raise MatchingUnavailable(f"Catalog index was built with {index.embedder_name}, not {embedder.name}; rebuild it.")
-    chat = VertexChatModel(settings.chat_model, settings.project, settings.location, settings.timeout_seconds)
+    chat = VertexChatModel(settings.chat_model, settings.project, settings.chat_location, settings.timeout_seconds)
     return MatchingPipeline(index, embedder, chat, top_k=settings.top_k)

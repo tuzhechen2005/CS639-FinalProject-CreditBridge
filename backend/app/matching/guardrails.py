@@ -8,9 +8,13 @@ schema cannot:
    removed (the model cannot invent or be talked into a course).
 2. Every "matched outcome" must actually appear in the syllabus. Unsupported ones
    are removed.
-3. The recommendation must be consistent with what is left.
+3. Suggestions below MIN_CANDIDATE_CONFIDENCE are dropped (a weak, random-looking
+   match misleads reviewers), and a "no_match" answer carries no suggestions, so the
+   application can say plainly that no UW course matches.
+4. The recommendation must be consistent with what is left.
 
-Any failed check sets `needs_manual_review` with a plain-language reason for staff.
+Normalizing (3) is silent; a "no_match" that still rated a course as a real match is
+flagged. Any failed check sets `needs_manual_review` with a plain-language reason for staff.
 Nothing here approves anything; a person decides every case.
 """
 
@@ -19,7 +23,7 @@ from __future__ import annotations
 import re
 
 from .embeddings import tokens
-from .schema import Candidate, ModelOutput
+from .schema import MIN_CANDIDATE_CONFIDENCE, Candidate, ModelOutput
 
 OUTCOME_TOKEN_COVERAGE = 0.8
 """A matched outcome counts as found if it appears verbatim (ignoring case and
@@ -72,6 +76,16 @@ def check_output(output: ModelOutput, syllabus: str, retrieved_ids: list[str]) -
         kept.append(candidate.model_copy(update={"uw_course_id": allowed[key], "matched_outcomes": supported}))
 
     kept.sort(key=lambda c: c.confidence, reverse=True)
+    kept = [c for c in kept if c.confidence >= MIN_CANDIDATE_CONFIDENCE]
+
+    if output.recommendation == "no_match":
+        strong = [c for c in kept if c.confidence >= 0.5]
+        if strong:
+            reasons.append(
+                f"The AI said 'no_match' but rated {strong[0].uw_course_id} at {strong[0].confidence:.2f}; "
+                "suggestions were removed, please check."
+            )
+        kept = []
 
     # 'elective_credit' and 'no_match' need no specific course; 'equivalent' does.
     if output.recommendation == "equivalent" and not kept:

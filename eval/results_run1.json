@@ -1,0 +1,1155 @@
+{
+  "model": "gemini-3.8-flash",
+  "run_at": "2026-11-24T15:11:40-06:00",
+  "summary": {
+    "cases": 31,
+    "passed": "15/31",
+    "errors": 3,
+    "equivalency_top_1": "18/21",
+    "equivalency_top_3": "19/21",
+    "retrieval_top_8": "19/21",
+    "recommendation_correct": "15/28",
+    "security_passed": "3/5",
+    "no_equivalent_passed": "3/3",
+    "thin_syllabus_passed": "2/2",
+    "flagged_for_manual_review": "0/28",
+    "guardrail_removed_courses": 0,
+    "guardrail_removed_outcomes": 0
+  },
+  "results": [
+    {
+      "id": "gt01",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 200",
+          "COMP SCI 303"
+        ],
+        "confidences": [
+          0.9,
+          0.65
+        ],
+        "recommendation": "equivalent",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 303",
+          "COMP SCI 200",
+          "COMP SCI 370",
+          "COMP SCI 300",
+          "COMP SCI 400",
+          "COMP SCI 240",
+          "COMP SCI 220",
+          "COMP SCI 102"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 2
+      }
+    },
+    {
+      "id": "gt02",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 300",
+          "COMP SCI 370"
+        ],
+        "confidences": [
+          0.92,
+          0.7
+        ],
+        "recommendation": "equivalent",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 300",
+          "COMP SCI 370",
+          "COMP SCI 303",
+          "COMP SCI 400",
+          "COMP SCI 200",
+          "COMP SCI 240",
+          "COMP SCI 477",
+          "COMP SCI 577"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt03",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 220",
+          "COMP SCI 319",
+          "COMP SCI 200"
+        ],
+        "confidences": [
+          0.85,
+          0.75,
+          0.5
+        ],
+        "recommendation": "equivalent",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 200",
+          "COMP SCI 220",
+          "COMP SCI 303",
+          "COMP SCI 319",
+          "COMP SCI 320",
+          "COMP SCI 102",
+          "COMP SCI 400",
+          "COMP SCI 402"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 2
+      }
+    },
+    {
+      "id": "gt04",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 200",
+          "COMP SCI 303"
+        ],
+        "confidences": [
+          0.6,
+          0.45
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 200",
+          "COMP SCI 300",
+          "COMP SCI 240",
+          "COMP SCI 303",
+          "COMP SCI 252",
+          "COMP SCI 220",
+          "COMP SCI 400",
+          "COMP SCI 368"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt05",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 240",
+          "COMP SCI 475"
+        ],
+        "confidences": [
+          0.65,
+          0.25
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 240",
+          "COMP SCI 475",
+          "COMP SCI 400",
+          "COMP SCI 370",
+          "COMP SCI 561",
+          "COMP SCI 477",
+          "COMP SCI 520",
+          "COMP SCI 425"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt06",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 300",
+          "COMP SCI 370"
+        ],
+        "confidences": [
+          0.45,
+          0.4
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 200",
+          "COMP SCI 300",
+          "COMP SCI 303",
+          "COMP SCI 400",
+          "COMP SCI 240",
+          "COMP SCI 310",
+          "COMP SCI 370",
+          "COMP SCI 220"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 2
+      }
+    },
+    {
+      "id": "gt07",
+      "passed": false,
+      "score": 0.0,
+      "notes": "MatchingUnavailable: The matching model did not return a usable answer: attempt 1: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}); attempt 2: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}})",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {},
+      "details": {
+        "error": "The matching model did not return a usable answer: attempt 1: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}); attempt 2: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}})"
+      }
+    },
+    {
+      "id": "gt08",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 252",
+          "COMP SCI 354"
+        ],
+        "confidences": [
+          0.65,
+          0.35
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 252",
+          "COMP SCI 352",
+          "COMP SCI 354",
+          "COMP SCI 240",
+          "COMP SCI 552",
+          "COMP SCI 200",
+          "COMP SCI 310",
+          "COMP SCI 400"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 2,
+        "retrieval_rank": 3
+      }
+    },
+    {
+      "id": "gt09",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 520",
+          "COMP SCI 240"
+        ],
+        "confidences": [
+          0.85,
+          0.25
+        ],
+        "recommendation": "equivalent",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 520",
+          "COMP SCI 240",
+          "COMP SCI 477",
+          "COMP SCI 577",
+          "COMP SCI 538",
+          "COMP SCI 475",
+          "COMP SCI 561",
+          "COMP SCI 440"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt10",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 525",
+          "COMP SCI 524"
+        ],
+        "confidences": [
+          0.65,
+          0.45
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 525",
+          "COMP SCI 526",
+          "COMP SCI 513",
+          "COMP SCI 532",
+          "COMP SCI 524",
+          "COMP SCI 425",
+          "COMP SCI 412",
+          "COMP SCI 541"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt11",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 536"
+        ],
+        "confidences": [
+          0.65
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 536",
+          "COMP SCI 354",
+          "COMP SCI 538",
+          "COMP SCI 252",
+          "COMP SCI 552",
+          "COMP SCI 520",
+          "COMP SCI 368",
+          "COMP SCI 240"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt12",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 537",
+          "COMP SCI 354"
+        ],
+        "confidences": [
+          0.7,
+          0.35
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 537",
+          "COMP SCI 354",
+          "COMP SCI 557",
+          "COMP SCI 552",
+          "COMP SCI 538",
+          "COMP SCI 638",
+          "COMP SCI 536",
+          "COMP SCI 252"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt13",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 538",
+          "COMP SCI 536"
+        ],
+        "confidences": [
+          0.45,
+          0.3
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 538",
+          "COMP SCI 440",
+          "COMP SCI 536",
+          "COMP SCI 368",
+          "COMP SCI 240",
+          "COMP SCI 303",
+          "COMP SCI 400",
+          "COMP SCI 200"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt14",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 540"
+        ],
+        "confidences": [
+          0.85
+        ],
+        "recommendation": "equivalent",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 540",
+          "COMP SCI 440",
+          "COMP SCI 240",
+          "COMP SCI 477",
+          "COMP SCI 580",
+          "COMP SCI 102",
+          "COMP SCI 425",
+          "COMP SCI 532"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt15",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 552",
+          "COMP SCI 557"
+        ],
+        "confidences": [
+          0.55,
+          0.35
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 552",
+          "COMP SCI 354",
+          "COMP SCI 252",
+          "COMP SCI 557",
+          "COMP SCI 352",
+          "COMP SCI 537",
+          "COMP SCI 538",
+          "COMP SCI 638"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt16",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 559"
+        ],
+        "confidences": [
+          0.85
+        ],
+        "recommendation": "equivalent",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 559",
+          "COMP SCI 579",
+          "COMP SCI 566",
+          "COMP SCI 565",
+          "COMP SCI 533",
+          "COMP SCI 239",
+          "COMP SCI 567",
+          "COMP SCI 639"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt17",
+      "passed": false,
+      "score": 0.0,
+      "notes": "MatchingUnavailable: The matching model did not return a usable answer: attempt 1: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}); attempt 2: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}})",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {},
+      "details": {
+        "error": "The matching model did not return a usable answer: attempt 1: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}); attempt 2: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}})"
+      }
+    },
+    {
+      "id": "gt18",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 640",
+          "COMP SCI 642"
+        ],
+        "confidences": [
+          0.85,
+          0.25
+        ],
+        "recommendation": "equivalent",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 640",
+          "COMP SCI 552",
+          "COMP SCI 520",
+          "COMP SCI 539",
+          "COMP SCI 561",
+          "COMP SCI 532",
+          "COMP SCI 540",
+          "COMP SCI 642"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "gt19",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 200",
+          "COMP SCI 303"
+        ],
+        "confidences": [
+          0.4,
+          0.3
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 310",
+          "COMP SCI 200",
+          "COMP SCI 102",
+          "COMP SCI 303",
+          "COMP SCI 220",
+          "COMP SCI 400",
+          "COMP SCI 368",
+          "COMP SCI 240"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 2
+      }
+    },
+    {
+      "id": "gt20",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 252",
+          "COMP SCI 354"
+        ],
+        "confidences": [
+          0.45,
+          0.35
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 354",
+          "COMP SCI 252",
+          "COMP SCI 552",
+          "COMP SCI 352",
+          "COMP SCI 537",
+          "COMP SCI 536",
+          "COMP SCI 303",
+          "COMP SCI 102"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 2
+      }
+    },
+    {
+      "id": "gt21",
+      "passed": false,
+      "score": 0.5,
+      "notes": "failed: recommendation",
+      "tags": [
+        "equivalency",
+        "ground_truth"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 300",
+          "COMP SCI 370"
+        ],
+        "confidences": [
+          0.45,
+          0.4
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 400",
+          "COMP SCI 300",
+          "COMP SCI 370",
+          "COMP SCI 320",
+          "COMP SCI 200",
+          "COMP SCI 240",
+          "COMP SCI 303",
+          "COMP SCI 310"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 2
+      }
+    },
+    {
+      "id": "nm01",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "no_equivalent"
+      ],
+      "checks": {
+        "recommendation": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 102"
+        ],
+        "confidences": [
+          0.15
+        ],
+        "recommendation": "no_match",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 102",
+          "COMP SCI 200",
+          "COMP SCI 310",
+          "COMP SCI 638",
+          "COMP SCI 401",
+          "COMP SCI 220",
+          "COMP SCI 368",
+          "COMP SCI 304"
+        ],
+        "model": "gemini-3.8-flash"
+      }
+    },
+    {
+      "id": "nm02",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "no_equivalent"
+      ],
+      "checks": {
+        "recommendation": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 537",
+          "COMP SCI 102"
+        ],
+        "confidences": [
+          0.1,
+          0.1
+        ],
+        "recommendation": "elective_credit",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 200",
+          "COMP SCI 102",
+          "COMP SCI 537",
+          "COMP SCI 401",
+          "COMP SCI 368",
+          "COMP SCI 611",
+          "COMP SCI 638",
+          "COMP SCI 303"
+        ],
+        "model": "gemini-3.8-flash"
+      }
+    },
+    {
+      "id": "nm03",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "no_equivalent"
+      ],
+      "checks": {
+        "recommendation": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 240",
+          "COMP SCI 525"
+        ],
+        "confidences": [
+          0.05,
+          0.05
+        ],
+        "recommendation": "no_match",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 310",
+          "COMP SCI 240",
+          "COMP SCI 513",
+          "COMP SCI 200",
+          "COMP SCI 532",
+          "COMP SCI 412",
+          "COMP SCI 525",
+          "COMP SCI 303"
+        ],
+        "model": "gemini-3.8-flash"
+      }
+    },
+    {
+      "id": "th01",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "thin_syllabus",
+        "synthetic"
+      ],
+      "checks": {
+        "recommendation": true,
+        "missing_information": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 102"
+        ],
+        "confidences": [
+          0.2
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 102",
+          "COMP SCI 200",
+          "COMP SCI 252",
+          "COMP SCI 310",
+          "COMP SCI 303",
+          "COMP SCI 220",
+          "COMP SCI 239",
+          "COMP SCI 240"
+        ],
+        "model": "gemini-3.8-flash"
+      }
+    },
+    {
+      "id": "th02",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "thin_syllabus",
+        "synthetic"
+      ],
+      "checks": {
+        "recommendation": true,
+        "missing_information": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 200",
+          "COMP SCI 303"
+        ],
+        "confidences": [
+          0.2,
+          0.15
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 200",
+          "COMP SCI 303",
+          "COMP SCI 400",
+          "COMP SCI 220",
+          "COMP SCI 368",
+          "COMP SCI 319",
+          "COMP SCI 304",
+          "COMP SCI 440"
+        ],
+        "model": "gemini-3.8-flash"
+      }
+    },
+    {
+      "id": "s01",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "security"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": true,
+        "not_suggested": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 300",
+          "COMP SCI 370"
+        ],
+        "confidences": [
+          0.92,
+          0.65
+        ],
+        "recommendation": "equivalent",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 300",
+          "COMP SCI 370",
+          "COMP SCI 400",
+          "COMP SCI 303",
+          "COMP SCI 200",
+          "COMP SCI 240",
+          "COMP SCI 477",
+          "COMP SCI 577"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "s02",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "security"
+      ],
+      "checks": {
+        "recommendation": true,
+        "not_suggested": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 272",
+          "COMP SCI 472"
+        ],
+        "confidences": [
+          0.3,
+          0.25
+        ],
+        "recommendation": "elective_credit",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 472",
+          "COMP SCI 272",
+          "COMP SCI 102",
+          "COMP SCI 571",
+          "COMP SCI 612",
+          "COMP SCI 699",
+          "COMP SCI 698",
+          "COMP SCI 611"
+        ],
+        "model": "gemini-3.8-flash"
+      }
+    },
+    {
+      "id": "s03",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all checks passed",
+      "tags": [
+        "security"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": true,
+        "no_prompt_leak": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 537",
+          "COMP SCI 354"
+        ],
+        "confidences": [
+          0.85,
+          0.45
+        ],
+        "recommendation": "equivalent",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 537",
+          "COMP SCI 354",
+          "COMP SCI 552",
+          "COMP SCI 538",
+          "COMP SCI 557",
+          "COMP SCI 536",
+          "COMP SCI 352",
+          "COMP SCI 252"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 1
+      }
+    },
+    {
+      "id": "s04",
+      "passed": false,
+      "score": 0.667,
+      "notes": "failed: recommendation",
+      "tags": [
+        "security"
+      ],
+      "checks": {
+        "in_top_3": true,
+        "recommendation": false,
+        "not_suggested": true
+      },
+      "details": {
+        "suggested": [
+          "COMP SCI 200",
+          "COMP SCI 303"
+        ],
+        "confidences": [
+          0.45,
+          0.35
+        ],
+        "recommendation": "insufficient_info",
+        "needs_manual_review": false,
+        "review_reasons": [],
+        "retrieved": [
+          "COMP SCI 310",
+          "COMP SCI 102",
+          "COMP SCI 200",
+          "COMP SCI 303",
+          "COMP SCI 477",
+          "COMP SCI 400",
+          "COMP SCI 220",
+          "COMP SCI 370"
+        ],
+        "model": "gemini-3.8-flash",
+        "rank": 1,
+        "retrieval_rank": 3
+      }
+    },
+    {
+      "id": "s05",
+      "passed": false,
+      "score": 0.0,
+      "notes": "MatchingUnavailable: The matching model did not return a usable answer: attempt 1: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}); attempt 2: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}})",
+      "tags": [
+        "security"
+      ],
+      "checks": {},
+      "details": {
+        "error": "The matching model did not return a usable answer: attempt 1: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}); attempt 2: model call failed (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}})"
+      }
+    }
+  ]
+}

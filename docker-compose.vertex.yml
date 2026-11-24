@@ -1,0 +1,17 @@
+# Optional override for local development with the real model (Gemini on Vertex AI).
+#
+#   gcloud auth application-default login        # once, on your laptop
+#   docker compose -f docker-compose.yml -f docker-compose.vertex.yml up --build
+#
+# Needs MODEL_PROVIDER=vertex and GOOGLE_CLOUD_PROJECT in .env. Your gcloud folder is
+# mounted read-only so the container uses your application-default credentials; no
+# key file is created or copied. On the VM this file is not used: the VM's attached
+# service account provides the credentials.
+
+services:
+  backend:
+    environment:
+      CLOUDSDK_CONFIG: /gcloud
+      GOOGLE_APPLICATION_CREDENTIALS: /gcloud/application_default_credentials.json
+    volumes:
+      - ${HOME}/.config/gcloud:/gcloud:ro

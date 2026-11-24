@@ -1,2 +1,6 @@
 pydantic>=2.7,<3
 google-genai>=1.0,<4
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+# for fastapi.testclient in the tests
+httpx>=0.27,<1

@@ -17,10 +17,15 @@ stages:
   - lint
   - test
   - secret-detection
+  - build
   - deploy
 
 variables:
   SECRET_DETECTION_ENABLED: 'true'
+  # Google Cloud project for the deploy (not secret). Printed by deploy/gcp-setup.sh;
+  # while they are empty the build and deploy jobs are skipped. See docs/deployment.md.
+  GCP_PROJECT_ID: ""
+  GCP_PROJECT_NUMBER: ""
 
 include:
   - template: Security/SAST.gitlab-ci.yml
@@ -72,21 +77,96 @@ backend-tests:
     - pip install --quiet pytest
     - pytest -q
 
-# --- deploy (add yours) ------------------------------------------------------
+# --- smoke test: the whole stack starts from a clean checkout ----------------
 #
-# deploy:             # sign in with no stored secret: see requirements.md, T6,
-#   stage: deploy      # and the P3 deployment guide (Workload Identity Federation)
-#   rules:
-#     - if: $CI_COMMIT_BRANCH == "main"
-#   id_tokens:
-#     GITLAB_OIDC_TOKEN:
-#       aud: https://git.doit.wisc.edu     # as in the P3 guide
-#   variables:         # not secret: project ID, WIF_PROVIDER, DEPLOY_SA
-#     ...
-#   script:
-#     - ...            # the Lecture 14 / P3 Compute Engine deploy
+# `docker compose up` with the model mocked and no .env file, as on a new machine,
+# then the health endpoint through nginx. (Extend with one real API call once the
+# request endpoints exist.)
+
+compose-smoke-test:
+  stage: test
+  # mirror.gcr.io: Google's Docker Hub mirror, avoids Docker Hub pull limits on the shared runner
+  image: mirror.gcr.io/library/docker:27.5-cli
+  services:
+    - name: mirror.gcr.io/library/docker:27.5-dind
+      alias: docker
+      command: ["--registry-mirror=https://mirror.gcr.io"]
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+  rules:
+    - exists:
+        - docker-compose.yml
+  script:
+    - docker compose up -d --build --wait --wait-timeout 300
+    - wget -qO- http://docker:8080/api/health | tee health.json
+    - grep -q '"status":"ok"' health.json
+  after_script:
+    - docker compose logs --no-color --tail=100 || true
+    - docker compose down -v || true
+
+# --- build and deploy from main (requirements T6, docs/deployment.md) ----------
 #
-# smoke-test:          # required instead of deploy for an approved local-run app
-#   stage: deploy
-#   ...                # docker compose up, wait, call /health and one real
-#                      # API call with the model mocked, docker compose down
+# The deploy job signs in to Google Cloud with no stored secret: GitLab gives it a
+# short-lived ID token, and Workload Identity Federation exchanges it for the
+# gitlab-deployer service account. The federation only accepts tokens from this
+# repository's protected `main` branch (deploy/gcp-setup.sh).
+
+build_and_push:
+  stage: build
+  image: mirror.gcr.io/library/docker:27.5-cli
+  services:
+    - name: mirror.gcr.io/library/docker:27.5-dind
+      alias: docker
+      command: ["--registry-mirror=https://mirror.gcr.io"]
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $GCP_PROJECT_ID
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+    - docker build -f nginx/Dockerfile -t "$CI_REGISTRY_IMAGE/nginx:$CI_COMMIT_SHORT_SHA" .
+    - docker push "$CI_REGISTRY_IMAGE/nginx:$CI_COMMIT_SHORT_SHA"
+    - docker build -t "$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA" ./backend
+    - docker push "$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
+
+deploy:
+  stage: deploy
+  image: gcr.io/google.com/cloudsdktool/google-cloud-cli:slim
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $GCP_PROJECT_ID
+  needs:
+    - build_and_push
+  # one deploy at a time, so two quick merges cannot race on the VM
+  resource_group: production
+  environment:
+    name: production
+  id_tokens:
+    GITLAB_OIDC_TOKEN:
+      aud: https://git.doit.wisc.edu
+  variables:
+    CLOUDSDK_CORE_PROJECT: $GCP_PROJECT_ID
+    WIF_PROVIDER: projects/$GCP_PROJECT_NUMBER/locations/global/workloadIdentityPools/gitlab/providers/gitlab
+    DEPLOY_SA: gitlab-deployer@$GCP_PROJECT_ID.iam.gserviceaccount.com
+    VM: creditbridge-vm
+    ZONE: us-central1-a
+  before_script:
+    - echo "$GITLAB_OIDC_TOKEN" > .oidc_token
+    - gcloud iam workload-identity-pools create-cred-config "$WIF_PROVIDER" --service-account="$DEPLOY_SA" --credential-source-file=.oidc_token --output-file=.gcp_creds.json
+    - gcloud auth login --cred-file=.gcp_creds.json
+  script:
+    - gcloud compute scp docker-compose.prod.yml "$VM":docker-compose.yml --zone "$ZONE" --tunnel-through-iap --quiet
+    # --wait makes the job fail if a container does not become healthy; the last
+    # line checks the app through nginx, as a user would reach it.
+    - >
+      echo "$CI_REGISTRY_PASSWORD" | gcloud compute ssh "$VM" --zone "$ZONE" --tunnel-through-iap --quiet --command "
+      sudo mv docker-compose.yml /srv/app/ &&
+      sudo docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin &&
+      sudo CI_REGISTRY_IMAGE=$CI_REGISTRY_IMAGE IMAGE_TAG=$CI_COMMIT_SHORT_SHA sh -c 'cd /srv/app && docker compose pull && docker compose up -d --remove-orphans --wait --wait-timeout 300' ;
+      status=\$? ;
+      sudo docker logout $CI_REGISTRY ;
+      sudo docker image prune -af >/dev/null ;
+      [ \$status -eq 0 ] && curl -fsS http://localhost/api/health"
+  after_script:
+    - rm -f .oidc_token .gcp_creds.json

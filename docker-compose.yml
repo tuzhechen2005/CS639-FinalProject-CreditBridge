@@ -1,0 +1,79 @@
+# Local development: `docker compose up --build`, then open http://localhost:8080
+#
+# Works on a new clone with no .env file: the model is mocked (MODEL_PROVIDER=mock)
+# and MySQL gets throwaway dev passwords. To use the real model, copy .env.template
+# to .env, set MODEL_PROVIDER=vertex and GOOGLE_CLOUD_PROJECT, and add the Vertex
+# override:  docker compose -f docker-compose.yml -f docker-compose.vertex.yml up --build
+#
+# Only nginx publishes a port (8080). The API docs are at http://localhost:8080/api/docs;
+# for a MySQL shell use `docker compose exec mysql mysql -u app_user -p creditbridge`.
+#
+# Production uses docker-compose.prod.yml (images built by CI, no source mounts).
+
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [app]
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: development
+      MODEL_PROVIDER: ${MODEL_PROVIDER:-mock}
+      MYSQL_HOST: mysql
+      MYSQL_DATABASE: creditbridge
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change_me_app}
+    volumes:
+      - ./backend:/app
+    command: ["uvicorn", "app.main:app", "--reload", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    networks: [app]
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change_me_root}
+      MYSQL_DATABASE: creditbridge
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change_me_app}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u app_user -p\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks: [app]
+
+volumes:
+  mysql_data:
+
+networks:
+  app:

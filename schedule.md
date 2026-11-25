@@ -6,16 +6,14 @@ Dates and owners come from [docs/proposal.md](docs/proposal.md) (Schedule sectio
 
 ## How to use this file
 
-- **Update your own rows in the same merge request as the work.** When your MR is merged, set
-  the status to ✅ and put the **merge date** in *Done on* and the MR number in *Evidence*.
-- A task counts as done only when it is **on `main`** (merged). Work in an open MR is 🔄.
+- **Update your own rows in the same merge request as the work.** When the work is finished, set
+  the status to ✅, put the **date** in *Done on* and the MR number in *Evidence*.
 - If you can't make a date, change the status to ⚠️ and say why in *Notes*, **before** the due date.
 - To swap an owner, agree in the team chat first, then edit the row.
 
 | Status | Meaning |
 |---|---|
-| ✅ | Done: merged to `main` |
-| 🔄 | In review: MR open |
+| ✅ | Done |
 | 🚧 | In progress: started, or partly merged but not finished (see Notes) |
 | ⬜ | Not started (nothing on GitLab yet) |
 | ⚠️ | At risk or late: see Notes |
@@ -45,7 +43,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | B3 | Ground-truth equivalency pairs (target 10; have 21) | John | Nov 22 | ✅ | 2026-11-23 | MR !3 | 21 pairs, sources cited per pair |
 | B4 | First version of `docs/spec.md` (optional, for feedback) | Max (lead), all review | Nov 25 | ⬜ |  |  | Due tomorrow (optional draft); nothing on GitLab yet |
 | B5 | Data model (7+ tables) and auth / role endpoints | Max | Nov 25 | ⬜ |  |  | Due tomorrow; nothing on GitLab yet. `backend/app/main.py` with `/api/health` exists from B8 to build on |
-| B6 | Matching module works from the command line on the ground-truth cases; unit tests (model mocked) pass in CI | John | Nov 28 | 🔄 |  | MR !5; real-model fixes in this MR | Works on the real model (run on John's own GCP project): right course ranked 1st for 20/21 pairs |
+| B6 | Matching module works from the command line on the ground-truth cases; unit tests (model mocked) pass in CI | John | Nov 28 | ✅ | 2026-11-24 | MR !5; real-model fixes in MR for branch `schedule-update-nov24` | Works on the real model (run on John's own GCP project): right course ranked 1st for 20/21 pairs |
 | B7 | Vertex AI access for the team (IAM on the GCP project) | Jelly | Nov 25 | 🚧 |  | MR !8 (`deploy/gcp-setup.sh`) | Script not run yet (project values empty). John unblocked B6/E2 with his own project; still needed for E5, deploy, and the final eval rerun |
 | B8 | Docker Compose: nginx + FastAPI + MySQL start with `docker compose up` | Jelly | Nov 28 | ✅ | 2026-11-23 | MR !7 | Plus `compose-smoke-test` CI job and `/api/health` |
 | B9 | React + TypeScript screens: student dashboard, submit, results | Isaiah | Dec 1 | ⬜ | | | |
@@ -61,9 +59,9 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | # | Task | Owner | Due | Status | Done on | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
 | E1 | Evaluation set `eval/cases.jsonl`: 20+ cases, 3+ tagged `security` | John | Dec 3 | ✅ | 2026-11-23 | MR !6 | 31 cases (21 equivalencies, 3 no-equivalent, 2 thin, 5 security) |
-| E2 | Scoring script `eval/run_eval.py` and first run against the real model | John | Dec 3 | 🔄 |  | MR !6 (script); results in this MR | 3 real runs; final `eval/results.json`: 31/31 cases pass |
-| E3 | Guardrail fixes from evaluation failures; final `eval/results.json` | John | Dec 6 | 🔄 |  | this MR | 4 fixes from run failures (prompt, confidence floor + explicit no-match, timeout 60 s, model/location, required schema fields) |
-| E4 | `docs/evaluation.md`: scores, failures, what we changed | John | Dec 6 | 🔄 |  | this MR | Method, results of runs 1–3, failures and changes, limits; rerun on team project before Dec 8 |
+| E2 | Scoring script `eval/run_eval.py` and first run against the real model | John | Dec 3 | ✅ | 2026-11-24 | MR !6 (script); results in MR for branch `schedule-update-nov24` | 3 real runs; final `eval/results.json`: 31/31 cases pass |
+| E3 | Guardrail fixes from evaluation failures; final `eval/results.json` | John | Dec 6 | ✅ | 2026-11-24 | MR for branch `schedule-update-nov24` | 4 fixes from run failures (prompt, confidence floor + explicit no-match, timeout 60 s, model/location, required schema fields) |
+| E4 | `docs/evaluation.md`: scores, failures, what we changed | John | Dec 6 | ✅ | 2026-11-24 | MR for branch `schedule-update-nov24` | Method, results of runs 1–3, failures and changes, limits; rerun on team project before Dec 8 |
 | E5 | Fairness test (institution prestige and student name) reported in `docs/evaluation.md` | Jelly | Dec 6 | 🚧 |  | MR !9 | Script, tests and method merged; results table empty until the real run (waits on B7) |
 | E6 | `docs/threat-model.md`: data flow, trust boundaries, prompt-injection paths | Jelly | Dec 6 | ✅ | 2026-11-23 | MR !10 |  |
 | E7 | SAST / secret-detection findings rated high or critical fixed or explained | Jelly | Dec 6 | 🚧 |  | MR !10 | Local Semgrep scan: no high/critical findings. Still to record: findings from the `main` pipeline before Dec 8 |

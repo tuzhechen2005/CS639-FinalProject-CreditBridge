@@ -227,3 +227,46 @@ def test_pipeline_flags_injected_answer_for_manual_review(index_and_embedder):
 
 def test_parse_model_output_accepts_a_json_code_fence():
     assert parse_model_output("```json\n" + json.dumps(GOOD_ANSWER) + "\n```").recommendation == "equivalent"
+
+
+# --- confidence floor and explicit "no match" ---------------------------------------
+
+
+def test_weak_candidates_below_the_floor_are_dropped():
+    answer = json.loads(json.dumps(GOOD_ANSWER))
+    weak = dict(answer["candidates"][0], uw_course_id="COMP SCI 537", confidence=0.15, matched_outcomes=[])
+    answer["candidates"].append(weak)
+    output, reasons = check_output(ModelOutput.model_validate(answer), SYLLABUS, ["COMP SCI 300", "COMP SCI 537"])
+    assert [c.uw_course_id for c in output.candidates] == ["COMP SCI 300"]
+    assert reasons == []  # dropping a weak suggestion is normal, not suspicious
+
+
+def test_no_match_returns_no_candidates_at_all():
+    answer = dict(GOOD_ANSWER, recommendation="no_match",
+                  candidates=[dict(GOOD_ANSWER["candidates"][0], confidence=0.35, matched_outcomes=[])])
+    output, reasons = check_output(ModelOutput.model_validate(answer), SYLLABUS, ["COMP SCI 300"])
+    assert output.candidates == [] and reasons == []
+
+
+def test_no_match_that_still_rates_a_strong_course_is_flagged():
+    answer = dict(GOOD_ANSWER, recommendation="no_match")  # keeps the 0.86 candidate
+    output, reasons = check_output(ModelOutput.model_validate(answer), SYLLABUS, ["COMP SCI 300"])
+    assert output.candidates == []
+    assert any("'no_match' but rated COMP SCI 300" in r for r in reasons)
+
+
+def test_prompt_states_the_floor_and_the_partial_match_rule():
+    from app.matching.prompt import SYSTEM_PROMPT
+    from app.matching.schema import MIN_CANDIDATE_CONFIDENCE
+
+    assert f"Do NOT list a course below {MIN_CANDIDATE_CONFIDENCE}" in SYSTEM_PROMPT
+    assert "A short catalog description is NOT a reason to refuse" in SYSTEM_PROMPT
+    assert '"candidates" MUST be an empty list' in SYSTEM_PROMPT
+
+
+def test_model_facing_schema_requires_every_field_in_reasoning_order():
+    from app.matching.llm import RESPONSE_SCHEMA
+
+    assert RESPONSE_SCHEMA["required"] == ["extracted_outcomes", "candidates", "recommendation", "missing_information"]
+    candidate = RESPONSE_SCHEMA["$defs"]["Candidate"]
+    assert set(candidate["required"]) == set(candidate["properties"])

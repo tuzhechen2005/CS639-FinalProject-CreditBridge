@@ -20,6 +20,10 @@ Recommendation = Literal["equivalent", "elective_credit", "no_match", "insuffici
 
 MAX_CANDIDATES = 3
 
+MIN_CANDIDATE_CONFIDENCE = 0.3
+"""Suggestions below this confidence are not shown: a weak, random-looking match misleads reviewers.
+With nothing above it, the answer is an explicit "no matching UW course"."""
+
 
 class Candidate(BaseModel):
     """One suggested UW–Madison equivalent for the outside course."""
@@ -72,4 +76,4 @@ class MatchResult(ModelOutput):
     retrieved_course_ids: list[str] = Field(
         default_factory=list, description="UW courses retrieval gave the model, best first (for the audit log)."
     )
-    model: str = Field(description="Model id that produced the result, e.g. 'gemini-2.5-flash' or 'mock'.")
+    model: str = Field(description="Model id that produced the result, e.g. 'gemini-3.8-flash' or 'mock'.")

@@ -5,6 +5,7 @@ src = ["../backend"]
 known-first-party = ["app"]
 
 [lint.per-file-ignores]
-# run_eval.py adds backend/ to sys.path before importing the matching module,
+# run_eval.py and fairness.py add backend/ to sys.path before importing the matching module,
 # so those imports cannot be at the top of the file.
 "run_eval.py" = ["E402"]
+"fairness.py" = ["E402"]

@@ -31,8 +31,8 @@ Open http://localhost:5173/styles for a live sample of every component, in both 
 | Path | What it is |
 |---|---|
 | `src/theme/` | Design tokens (`tokens.css`), element defaults (`base.css`), the Tailwind preset |
-| `src/components/ui/` | General primitives: `Button`, `Card`, `Badge`, `Notice`, form fields, `PageHeader`, `EmptyState`, `Loading`, `ThemeToggle` |
-| `src/components/match/` | CreditBridge pieces: `OutcomeBadge`, `StatusBadge`, `ConfidenceMeter`, `CourseCode`, `CoursePair` |
+| `src/components/ui/` | General primitives: `Button`, `Card`, `Badge`, `Notice`, form fields, `PageHeader`, `EmptyState`, `Loading`, `IconTile`, `ThemeToggle` |
+| `src/components/match/` | CreditBridge pieces: `OutcomeBadge`, `StatusBadge`, `ConfidenceMeter`, `CourseCode` / `CourseCodes` (UW code chips, cross-listings), `OutsideCode`, `CoursePair` |
 | `src/components/layout/` | `AppShell`: header, role links, page frame |
 | `src/pages/` | One file per screen (placeholders for now) and the `/styles` reference |
 | `src/routes.ts` | Screens grouped by role |

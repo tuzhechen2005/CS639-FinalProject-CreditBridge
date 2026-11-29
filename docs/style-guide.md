@@ -1,7 +1,7 @@
 # CreditBridge — Frontend Style Guide
 
 How the CreditBridge frontend looks and reads. Every screen in `frontend/` follows this guide.
-It combines three sources:
+It combines four sources:
 
 - **The theme from Isaiah's CS 639 P2 project, Buzzer Beater** (`buzzer-11`, `frontend/shared/theme/`): design
   tokens for light and dark, a Tailwind preset, base styles, the theme toggle, UI primitives and
@@ -11,6 +11,9 @@ It combines three sources:
 - **How existing transfer tools present courses**: Transferology (the tool UW–Madison uses),
   ASSIST (California), CollegeTransfer.Net and EdVisorly. See [What we take from other transfer
   tools](#what-we-take-from-other-transfer-tools).
+- **How UW students already see courses**: [Madgrades](https://madgrades.com), a student-built
+  UW–Madison grade site. It uses the same Badger Red (`#c5050c`). See
+  [What we take from Madgrades](#what-we-take-from-madgrades).
 
 Read [Principles](#principles) first. The rest is reference.
 
@@ -86,7 +89,9 @@ Red Hat fonts, from Buzzer (`@fontsource-variable/red-hat-*`).
 | Body | `text-sm text-fg` (forms and tables), `text-base` for longer reading |
 | Secondary text | `text-sm text-fg-muted` |
 | Table header | `text-xs font-semibold uppercase tracking-wide text-fg-muted` |
-| **Course code** | `font-mono font-semibold` (`COMP SCI 400`, `CSC 211`). Exact codes matter: an equivalency for MTH 101 does not apply to MATH 101 |
+| **UW course code** | A grey chip in the normal font: `rounded-md bg-surface-3 px-1.5 py-0.5 text-xs font-bold text-fg-muted` (`CourseCode`). UW subject codes contain spaces (`E C E 539`, `L I S 102`), which monospace spreads apart. Cross-listed courses show one chip per code |
+| **Outside course code** | `font-mono font-semibold`, exactly as the student typed it (`OutsideCode`). Exact characters matter: an equivalency for MTH 101 does not apply to MATH 101 |
+| **UW course title** | `font-semibold text-fg`, above its code chip(s), as on Madgrades |
 | Syllabus text | `font-mono text-[13px]`, `whitespace-pre-wrap` |
 | Big numbers (stat tiles) | `font-display text-3xl font-bold` |
 
@@ -105,7 +110,8 @@ Red Hat fonts, from Buzzer (`@fontsource-variable/red-hat-*`).
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐  ← 4px accent stripe
-│ [■] CreditBridge   My requests · Submit        Signed in as Student ◐ │  ← header on surface
+│ [■] CreditBridge   My requests   Submit        Signed in as Student ◐ │  ← header on surface
+│                                  ‾‾‾‾‾‾  ← red underline on the active link
 ├──────────────────────────────────────────────────────────────────────┤
 │                                                                      │
 │   Page title                                         [Primary action]│
@@ -114,12 +120,20 @@ Red Hat fonts, from Buzzer (`@fontsource-variable/red-hat-*`).
 │   ┌ Card ──────────────────────┐  ┌ Card ──────────────────────┐     │
 │   │                            │  │                            │     │
 │   └────────────────────────────┘  └────────────────────────────┘     │
+│                                                                      │
+├──────────────────────────────────────────────────────────────────────┤
+│ CreditBridge  A student project for CS 639. Not affiliated with      │  ← footer
+│ UW–Madison.  Every result is an estimate until staff decide.         │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
 - **Header:** `bg-surface`, bottom `border-line`, a 4px `bg-accent` stripe on top. Left: brand
-  mark and wordmark. Middle: links for the signed-in role only. Right: a role pill
+  mark and wordmark. Middle: links for the signed-in role only; the **active link has a 2px
+  `border-accent` underline** (as on Madgrades), others are `text-fg-muted`. Right: a role pill
   ("Signed in as Staff") and the theme toggle. (See [Open decisions](#open-decisions).)
+- **Footer:** on every screen, `bg-surface` with a top `border-line`, `text-xs text-fg-muted`.
+  It says the app is a student project, not affiliated with UW–Madison. We use Badger Red and UW
+  course data, so the app must never look like an official UW tool.
 - **Content:** centered, `max-w-6xl`, `px-4` side gutters, `py-6`.
 - **Page header:** Buzzer's `PageHeader`: title and description on the left, actions on the
   right. Wraps on narrow screens.
@@ -218,8 +232,10 @@ original shape, not the UW crest or Bucky.
 |---|---|---|
 | `OutcomeBadge` | What a course counts as | From the table above. `variant="ai"` gives the dashed AI-estimate style |
 | `StatusBadge` | Where a request is | From the table above |
-| `CourseCode` | `COMP SCI 400` | Monospace, `whitespace-nowrap` |
-| `CoursePair` | `CSC 211 · Data Structures in Java` → `COMP SCI 400 · Programming III` | Outside left, UW right, `ArrowRight` between; stacks with a down arrow on phones. Allows two UW courses joined by "+" with "both required" |
+| `CourseCode` | `COMP SCI 400` as a grey chip | Normal font, `whitespace-nowrap`. `CourseCodes` shows all codes of a cross-listed course |
+| `OutsideCode` | `CSC 211` as typed | Monospace |
+| `CoursePair` | `CSC 211 · Data Structures in Java` → **Programming III** `COMP SCI 400` | Outside left (code first, as the student knows it); UW right (title first, code chips under it, cross-listings included); `ArrowRight` between; stacks with a down arrow on phones. Allows two UW courses joined by "+" with "All listed courses required" |
+| `IconTile` | An icon on a rounded tile | `accent` (red on `accent-soft`, as on Madgrades) or `neutral`. Used by `EmptyState`, and for stat tiles |
 | `ConfidenceMeter` | Bar plus "High · 0.86" | From the bands above |
 | `MatchCard` | One AI suggestion | Course pair, outcome badge (AI style), confidence, matched outcomes, missing outcomes, rationale. The top suggestion gets `border-success` and a "Best match" badge |
 | `OutcomeList` | Matched (`CircleCheck`, success) and missing (`CircleMinus`, fg-muted) outcomes | Matched items show the syllabus quote ↔ the UW outcome |
@@ -260,12 +276,15 @@ Use these exact strings, so the whole app speaks with one voice.
 | No match | No UW course in this department matches this syllabus. You can still send it for review. |
 | Needs info | We need a bit more to compare this course: *(list from `missing_information`)* |
 | Review note label | Note for the student (required) |
+| Footer | **CreditBridge** A student project for CS 639. Not affiliated with UW–Madison. Every result is an estimate until staff decide. |
 
 Formats:
 
 - **UW–Madison** with an en dash.
-- UW course codes as the Guide writes them: `COMP SCI 400`. Outside codes as the student typed
-  them.
+- UW course codes as the Guide writes them, spaces included: `COMP SCI 400`, `E C E 539`. Outside
+  codes as the student typed them.
+- UW grades use UW's scale: A, AB, B, BC, C, D, F. Use it if a screen ever shows a grade
+  requirement ("with a grade of C or better").
 - Course pair: `CSC 211 · Data Structures in Java`. Credits as `4 cr`.
 - Dates: `Nov 17` in tables, `Nov 17, 2026 · 14:02` in the audit log.
 - Fake student IDs as `S-20931`. No real names or data anywhere (requirements.md).
@@ -304,6 +323,22 @@ Formats:
 | EdVisorly | AI suggests equivalents; new cases go to a faculty reviewer | Our core flow, with the AI vs. human distinction made visible |
 
 We do **not** copy any tool's look, logo or colours.
+
+### What we take from Madgrades
+
+Madgrades shows how UW students already see UW courses. We borrow its UW-specific patterns, not
+its look (it uses Lato and a dark header; we keep Red Hat and our own header).
+
+| Madgrades | What we do |
+|---|---|
+| Badger Red `#c5050c` as the only accent | Same value in our `accent` token (`197 5 12`), so CreditBridge feels at home next to other UW student tools |
+| Course codes as small grey chips under a large course title | `CourseCode` chips; UW titles first in `CoursePair` |
+| Cross-listed courses as several chips (`COMP SCI 539` `E C E 539` `M E 539`) | `CourseCodes`, and `crossListed` on UW courses |
+| UW subject codes with spaces (`E C E`, `L I S`, `M E`) | Normal font for UW codes, not monospace |
+| Red underline under the active header tab | Same on our header links |
+| Red icons on pale red rounded tiles | `IconTile` |
+| Footer: "Madgrades is unaffiliated with UW Madison." | Our footer: "Not affiliated with UW–Madison." |
+| UW grade scale with AB and BC | Used if a screen shows grades |
 
 ---
 

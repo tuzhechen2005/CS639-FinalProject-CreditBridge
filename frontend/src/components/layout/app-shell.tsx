@@ -28,14 +28,17 @@ export function AppShell() {
               {ROLES[role].screens
                 .filter((s) => !s.hidden)
                 .map((s) => (
+                  // The active link gets a red underline, as on Madgrades.
                   <NavLink
                     key={s.path}
                     to={s.path}
                     end
                     className={({ isActive }) =>
                       cn(
-                        'rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors',
-                        isActive ? 'bg-accent-soft text-accent-text' : 'text-fg-muted hover:bg-surface-2 hover:text-fg',
+                        'rounded-t-md border-b-2 px-3 py-1.5 text-sm font-semibold transition-colors',
+                        isActive
+                          ? 'border-accent text-fg'
+                          : 'border-transparent text-fg-muted hover:border-line-strong hover:text-fg',
                       )
                     }
                   >
@@ -72,6 +75,15 @@ export function AppShell() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
         <Outlet />
       </main>
+
+      {/* We use Badger Red and UW course data, so say plainly that this is not an official UW tool. */}
+      <footer className="border-t border-line bg-surface">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 text-xs text-fg-muted">
+          <span className="font-semibold text-fg">CreditBridge</span>
+          <span>A student project for CS 639. Not affiliated with UW–Madison.</span>
+          <span>Every result is an estimate until staff decide.</span>
+        </div>
+      </footer>
     </div>
   );
 }

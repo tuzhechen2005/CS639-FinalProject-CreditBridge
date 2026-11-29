@@ -1,6 +1,7 @@
-import { Send } from 'lucide-react';
+import { ChartColumn, Database, Inbox, Send } from 'lucide-react';
+import { IconTile } from '../components/ui/icon-tile';
 import { ConfidenceMeter } from '../components/match/confidence';
-import { CourseCode, CoursePair } from '../components/match/course';
+import { CourseCode, CourseCodes, CoursePair, OutsideCode } from '../components/match/course';
 import { OUTCOMES, OutcomeBadge, STATUSES, StatusBadge } from '../components/match/status';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
@@ -66,10 +67,29 @@ export function StyleReference() {
                 { code: 'COMP SCI 300', title: 'Programming II' },
               ]}
             />
+            <CoursePair
+              outside={{ code: 'CIS 480', title: 'Neural Networks', school: 'Pinecrest University', credits: 3 }}
+              uw={[
+                {
+                  code: 'COMP SCI 539',
+                  crossListed: ['E C E 539', 'M E 539'],
+                  title: 'Introduction to Artificial Neural Network and Fuzzy Systems',
+                  credits: 3,
+                },
+              ]}
+            />
             <CoursePair outside={{ code: 'ART 105', title: 'Digital Photography', school: 'Riverbend CC' }} uw={[]} />
-            <p className="text-sm text-fg-muted">
-              Inline code: <CourseCode code="COMP SCI 540" />
-            </p>
+            <div className="space-y-1.5 text-sm text-fg-muted">
+              <p>
+                UW code chip: <CourseCode code="COMP SCI 540" />
+              </p>
+              <p>
+                Cross-listed: <CourseCodes codes={['COMP SCI 539', 'E C E 539', 'M E 539']} />
+              </p>
+              <p>
+                Outside code as typed: <OutsideCode code="MTH 101" />
+              </p>
+            </div>
           </CardContent>
         </Card>
 
@@ -82,6 +102,24 @@ export function StyleReference() {
             <ConfidenceMeter value={0.86} />
             <ConfidenceMeter value={0.61} />
             <ConfidenceMeter value={0.34} />
+          </CardContent>
+          <CardHeader className="pt-2">
+            <CardTitle>Icon tiles</CardTitle>
+            <CardDescription>For empty states and stat tiles.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex items-center gap-3">
+            <IconTile>
+              <Database size={20} />
+            </IconTile>
+            <IconTile>
+              <ChartColumn size={20} />
+            </IconTile>
+            <IconTile tone="neutral">
+              <Inbox size={20} />
+            </IconTile>
+            <IconTile size="sm">
+              <Inbox size={16} />
+            </IconTile>
           </CardContent>
         </Card>
 

@@ -1,4 +1,5 @@
 import { cn } from '../../lib/utils';
+import { IconTile } from './icon-tile';
 
 /** Title row for a management page: heading + optional description on the left, actions right. */
 export function PageHeader({
@@ -42,7 +43,7 @@ export function EmptyState({
         className,
       )}
     >
-      {icon && <div className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-surface-2 text-fg-muted">{icon}</div>}
+      {icon && <IconTile className="mb-1">{icon}</IconTile>}
       <p className="font-display text-base font-bold text-fg">{title}</p>
       {children && <div className="max-w-sm text-sm text-fg-muted">{children}</div>}
     </div>

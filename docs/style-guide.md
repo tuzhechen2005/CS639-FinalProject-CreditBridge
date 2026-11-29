@@ -3,7 +3,7 @@
 How the CreditBridge frontend looks and reads. Every screen in `frontend/` follows this guide.
 It combines three sources:
 
-- **The theme from our P2 project, Buzzer Beater** (`buzzer-11`, `frontend/shared/theme/`): design
+- **The theme from Isaiah's CS 639 P2 project, Buzzer Beater** (`buzzer-11`, `frontend/shared/theme/`): design
   tokens for light and dark, a Tailwind preset, base styles, the theme toggle, UI primitives and
   two checks (contrast, hard-coded colours). Credit it in `README.md` (requirements.md, T4).
 - **Our mock-ups** ([docs/mockups/html/index.html](mockups/html/index.html)): the layout and

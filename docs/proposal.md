@@ -39,13 +39,14 @@ information before merging. Do NOT invent the user interview.
   submit paper/PDF requests and wait. Staff search the Guide by keyword,
   rely on memory of past decisions, and forward unclear cases to faculty
   over email.
-- **Who did you talk to about it, and what did you learn?** **TODO (team):**
-  name the role (for example "a CS student who transferred from a
-  community college" or "an academic advisor in L&S"), and list 2–3
-  things they told you, in their words where possible.
-- **What did you change in your plan because of that conversation?**
-  **TODO (team):** list at least one concrete change (for example a new
-  field, a screen, a confidence threshold, or removing a feature).
+- **Who did you talk to about it, and what did you learn?** A transfer student wanted to understand how each course would count toward a major and why some courses received only elective credit.
+- **What did you change in your plan because of that conversation?** We
+  will design the frontend to make it very clear whether each course would
+  count toward the major or only as elective credit. On the AI match
+  results, the student dashboard and the final decision, each course is
+  labeled as either a UW equivalent that counts toward the major or
+  elective credit, so the student never has to infer it from a course
+  number.
 
 ## What the application does
 

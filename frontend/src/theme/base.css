@@ -1,0 +1,91 @@
+/*
+ * Element defaults, imported by src/index.css. Adapted from the Buzzer Beater theme (our P2
+ * project). Wrapped in Tailwind's base layer so it lands after Preflight's reset and before
+ * utilities, which therefore still win. See docs/style-guide.md.
+ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: rgb(var(--canvas));
+    color: rgb(var(--fg));
+    accent-color: rgb(var(--accent));
+    scrollbar-color: rgb(var(--line-strong)) transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: rgb(var(--canvas));
+    color: rgb(var(--fg));
+    font-family: 'Red Hat Text Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'ss01' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Red Hat Display Variable', 'Red Hat Text Variable', system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.22);
+    color: rgb(var(--fg));
+  }
+
+  /* Visible keyboard focus everywhere (WCAG 2.4.7), including hand-rolled buttons. Blue focus
+     never blends into the red brand, so it shows on primary buttons too. Components may add
+     their own ring, but nothing removes this one. */
+  :where(a, button, input, select, textarea, summary, canvas, [tabindex]):focus-visible {
+    outline: 3px solid rgb(var(--focus));
+    outline-offset: 2px;
+  }
+
+  :where(input, select, textarea):focus-visible {
+    outline-offset: 1px;
+  }
+
+  /* Native controls follow the token colours. */
+  select option {
+    background-color: rgb(var(--surface));
+    color: rgb(var(--fg));
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(var(--fg-subtle));
+    opacity: 1;
+  }
+
+  /* Theme switches cross-fade instead of flashing; the class is added for ~300 ms by the
+     theme toggle and never otherwise present, so normal interactions aren't slowed. */
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease,
+      fill 250ms ease, stroke 250ms ease !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

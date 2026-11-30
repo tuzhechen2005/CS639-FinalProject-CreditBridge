@@ -1,0 +1,13 @@
+# Keeps the nginx image's build context (the repo root) small and free of secrets.
+# The backend image uses ./backend as its context, so this file does not apply to it.
+.git
+.env
+.env.*
+.venv
+**/node_modules
+**/dist
+**/__pycache__
+ai_log
+eval
+docs
+mysql_data

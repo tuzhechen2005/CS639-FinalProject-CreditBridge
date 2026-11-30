@@ -1,0 +1,114 @@
+/*
+ * CreditBridge design tokens: the single source of truth for colour.
+ * Adapted from the Buzzer Beater theme (Isaiah's CS 639 P2 project); see docs/style-guide.md.
+ *
+ * Every value is a space-separated RGB triplet so Tailwind can apply opacity
+ * (`bg-accent/20` -> rgb(var(--accent) / 0.2)). tailwind-preset.js maps each token to a
+ * utility name; components use only those utilities, never raw palette classes or hex values.
+ *
+ * The active theme is chosen by `data-theme` on <html>, set before first paint by the inline
+ * script in index.html (stored choice, else prefers-color-scheme). Contrast for every
+ * text/background pair is checked by scripts/check-contrast.mjs.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces, back to front */
+  --canvas: 245 243 240;       /* page background — warm paper */
+  --surface: 255 255 255;      /* cards, panels, header */
+  --surface-2: 239 236 232;    /* inputs, nested panels, table headers, syllabus */
+  --surface-3: 226 222 217;    /* meter tracks, neutral badges, chips */
+
+  /* Lines */
+  --line: 219 214 208;         /* dividers, card borders */
+  --line-strong: 138 130 123;  /* input borders, outline buttons (3:1 on surface) */
+
+  /* Text: primary / secondary / tertiary — all three pass 4.5:1 on every surface */
+  --fg: 28 25 23;
+  --fg-muted: 82 76 71;
+  --fg-subtle: 104 97 91;
+
+  /* Brand — UW–Madison Badger Red */
+  --accent: 197 5 12;
+  --accent-hover: 160 4 10;
+  --accent-fg: 255 255 255;
+  --accent-soft: 252 232 232;
+  --accent-text: 172 4 10;
+
+  /* Status. success = counts toward major; info = elective credit; warning = student must
+     act; danger = not approved / guardrail flag. */
+  --success: 21 128 61;
+  --success-fg: 255 255 255;
+  --success-soft: 228 244 233;
+  --success-text: 21 101 52;
+
+  --warning: 180 83 9;
+  --warning-fg: 255 255 255;
+  --warning-soft: 252 240 219;
+  --warning-text: 140 62 12;
+
+  --danger: 185 28 28;
+  --danger-fg: 255 255 255;
+  --danger-soft: 252 233 233;
+  --danger-text: 160 24 24;
+
+  /* Info doubles as the focus ring: blue never collides with the red brand. */
+  --info: 3 105 147;
+  --info-fg: 255 255 255;
+  --info-soft: 226 241 248;
+  --info-text: 3 92 129;
+
+  --focus: 3 105 147;
+  --scrim: 28 25 23;
+  --shadow: 41 37 36;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --canvas: 17 15 15;          /* warm charcoal, not navy */
+  --surface: 28 25 25;
+  --surface-2: 38 34 34;
+  --surface-3: 52 47 47;
+
+  --line: 58 52 52;
+  --line-strong: 125 116 114;
+
+  --fg: 245 241 238;
+  --fg-muted: 207 199 194;
+  --fg-subtle: 170 161 156;
+
+  /* Brighter red so the button still reads against charcoal (3:1) with white text (4.5:1). */
+  --accent: 214 32 39;
+  --accent-hover: 184 22 28;
+  --accent-fg: 255 255 255;
+  --accent-soft: 62 24 26;
+  --accent-text: 255 133 128;
+
+  /* On dark, status fills are bright and carry dark text. */
+  --success: 52 190 110;
+  --success-fg: 6 26 14;
+  --success-soft: 18 48 31;
+  --success-text: 108 220 150;
+
+  --warning: 240 170 50;
+  --warning-fg: 33 20 0;
+  --warning-soft: 54 39 12;
+  --warning-text: 246 192 92;
+
+  --danger: 239 92 88;
+  --danger-fg: 30 5 5;
+  --danger-soft: 60 22 21;
+  --danger-text: 255 140 134;
+
+  --info: 76 182 228;
+  --info-fg: 3 22 31;
+  --info-soft: 14 42 56;
+  --info-text: 118 202 240;
+
+  --focus: 118 202 240;
+  --scrim: 0 0 0;
+  --shadow: 0 0 0;
+}

@@ -1,0 +1,7 @@
+/* Design tokens and element defaults (docs/style-guide.md). */
+@import './theme/tokens.css';
+@import './theme/base.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

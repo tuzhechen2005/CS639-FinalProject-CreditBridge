@@ -255,7 +255,7 @@ The layout of each screen follows its mock-up; this table names the pieces.
 | Screen | Main pieces |
 |---|---|
 | Sign-in | Centered card, brand, role picker for the demo accounts |
-| Student dashboard | `PageHeader` + "Submit a course"; 2 `StatTile`s (In review, Waiting for you); a list of requests with `CoursePair`, what it counts as (decision or AI estimate), `StatusBadge`, date, and a View / Finish / Add info button. Rows stack on phones |
+| Student dashboard | `PageHeader` + "Submit a course"; 2 `StatTile`s (In review, Waiting for you) that link to the list filtered to that group (`?show=review`, `?show=waiting`); clicking the active tile again shows everything; a list of requests with `CoursePair`, what it counts as (decision or AI estimate), `StatusBadge`, date, and a View / Finish / Add info button. Rows stack on phones |
 | Submit course | One `Card` form: school, code, credits, title, term, department, syllabus `Textarea`. Primary button "Get a preliminary match". While matching: `Loading` with "Comparing with UW courses… about 30 seconds" |
 | AI match results (the request page, `/student/requests/:id`) | Info `Notice` (not official) at the top; a dashed "Likely counts as" box with the AI `OutcomeBadge`; up to 3 `MatchCard`s; for `no_match` an `EmptyState`; for `insufficient_info` a warning `Notice` listing what to add; primary button "Send for official review". Once sent, the same page shows the progress, and then the staff decision (solid) above the AI suggestion (folded away) |
 | Staff review queue | `StatTile`s; filters (`Select`); `DataTable` sorted by confidence or age; flags in `danger` |

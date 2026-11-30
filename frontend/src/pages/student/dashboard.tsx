@@ -1,4 +1,5 @@
-import { CircleAlert, FileText, Hourglass, Plus } from 'lucide-react';
+import { CircleAlert, FileText, Hourglass, Plus, X } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../../api';
 import { RequestOutcome, RequestPair, RequestProgress } from '../../components/request/request-summary';
 import { ButtonLink } from '../../components/ui/button';
@@ -9,9 +10,30 @@ import { formatDate, outsideName } from '../../lib/format';
 import { useAsync } from '../../lib/use-async';
 import type { TransferRequest } from '../../types/request';
 
+/** The two counts at the top. Each tile opens the list filtered to its requests (`?show=`). */
+const FILTERS = {
+  review: {
+    label: 'In review',
+    Icon: Hourglass,
+    match: (r: TransferRequest) => ['ai_pending', 'in_staff_review', 'with_department'].includes(r.status),
+    empty: 'Nothing is in review. Requests you send for official review show up here.',
+  },
+  waiting: {
+    label: 'Waiting for you',
+    Icon: CircleAlert,
+    match: (r: TransferRequest) => r.status === 'needs_info' || r.status === 'draft',
+    empty: "You're all caught up. Requests you haven't sent yet, or that staff ask you about, show up here.",
+  },
+} as const;
+
+type Filter = keyof typeof FILTERS;
+
 /** Screen 1: the student's requests and what each one counts as. */
 export function StudentDashboard() {
   const { data, error, loading, reload } = useAsync(() => api.listMyRequests(), 'mine');
+  const [params] = useSearchParams();
+  const show = params.get('show');
+  const filter: Filter | null = show && show in FILTERS ? (show as Filter) : null;
 
   return (
     <>
@@ -47,24 +69,62 @@ export function StudentDashboard() {
         </EmptyState>
       ) : data ? (
         <>
-          <Stats requests={data} />
-          <RequestList requests={data} />
+          <Stats requests={data} filter={filter} />
+          {filter ? (
+            <FilteredList requests={data} filter={filter} />
+          ) : (
+            <RequestList requests={data} label="Your requests" />
+          )}
         </>
       ) : null}
     </>
   );
 }
 
-function Stats({ requests }: { requests: TransferRequest[] }) {
-  const count = (pred: (r: TransferRequest) => boolean) => requests.filter(pred).length;
-  const inReview = count((r) => ['ai_pending', 'in_staff_review', 'with_department'].includes(r.status));
-  const yourTurn = count((r) => r.status === 'needs_info' || r.status === 'draft');
-
+function Stats({ requests, filter }: { requests: TransferRequest[]; filter: Filter | null }) {
   return (
-    <div className="mb-6 grid grid-cols-2 gap-3 lg:max-w-xl">
-      <StatTile icon={<Hourglass size={20} />} value={inReview} label="In review" />
-      <StatTile icon={<CircleAlert size={20} />} value={yourTurn} label="Waiting for you" />
-    </div>
+    <nav aria-label="Filter your requests" className="mb-6 grid grid-cols-2 gap-3 lg:max-w-xl">
+      {(Object.keys(FILTERS) as Filter[]).map((key) => {
+        const { label, Icon, match } = FILTERS[key];
+        const active = filter === key;
+        return (
+          <StatTile
+            key={key}
+            // Clicking the active tile again shows everything.
+            to={active ? '/student' : `/student?show=${key}`}
+            active={active}
+            icon={<Icon size={20} />}
+            value={requests.filter(match).length}
+            label={label}
+          />
+        );
+      })}
+    </nav>
+  );
+}
+
+function FilteredList({ requests, filter }: { requests: TransferRequest[]; filter: Filter }) {
+  const { label, Icon, match, empty } = FILTERS[filter];
+  const shown = requests.filter(match);
+  return (
+    <>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-lg font-bold text-fg">
+          {label} <span className="font-normal text-fg-muted">· {shown.length}</span>
+        </h2>
+        <Link to="/student" className="inline-flex items-center gap-1 text-sm font-semibold text-fg-muted hover:text-fg">
+          <X aria-hidden size={16} />
+          Show all requests
+        </Link>
+      </div>
+      {shown.length === 0 ? (
+        <EmptyState icon={<Icon size={20} />} title={`Nothing ${label.toLowerCase()}`}>
+          {empty}
+        </EmptyState>
+      ) : (
+        <RequestList requests={shown} label={label} />
+      )}
+    </>
   );
 }
 
@@ -73,12 +133,9 @@ const ACTION: Partial<Record<TransferRequest['status'], string>> = {
   needs_info: 'Add info',
 };
 
-function RequestList({ requests }: { requests: TransferRequest[] }) {
+function RequestList({ requests, label }: { requests: TransferRequest[]; label: string }) {
   return (
-    <section aria-labelledby="requests-heading" className="overflow-hidden rounded-xl border border-line bg-surface shadow-card">
-      <h2 id="requests-heading" className="sr-only">
-        Your requests
-      </h2>
+    <section aria-label={label} className="overflow-hidden rounded-xl border border-line bg-surface shadow-card">
       {/* Column labels on wide screens; on phones each row stacks. */}
       <div
         aria-hidden

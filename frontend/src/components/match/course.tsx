@@ -80,10 +80,13 @@ function UwLabel({ course }: { course: CourseRef }) {
 export function CoursePair({
   outside,
   uw,
+  emptyLabel = 'No UW equivalent',
   className,
 }: {
   outside: CourseRef;
   uw: CourseRef[];
+  /** What the right side says when there is no UW course (e.g. "COMP SCI elective"). */
+  emptyLabel?: React.ReactNode;
   className?: string;
 }) {
   return (
@@ -94,7 +97,7 @@ export function CoursePair({
         <ArrowRight aria-hidden size={16} className="hidden sm:block" />
       </span>
       {uw.length === 0 ? (
-        <span className="text-fg-muted">No UW equivalent</span>
+        <span className="text-fg-muted">{emptyLabel}</span>
       ) : (
         <span className="flex min-w-0 flex-col gap-2">
           {uw.map((course, i) => (

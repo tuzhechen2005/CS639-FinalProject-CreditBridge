@@ -17,7 +17,8 @@ export const ROLES: Record<Role, { label: string; home: string; screens: Screen[
     screens: [
       { path: '/student', label: 'My requests' },
       { path: '/student/submit', label: 'Submit a course' },
-      { path: '/student/results', label: 'Match results', hidden: true },
+      { path: '/student/requests/:id', label: 'Request', hidden: true },
+      { path: '/student/requests/:id/edit', label: 'Edit request', hidden: true },
     ],
   },
   staff: {

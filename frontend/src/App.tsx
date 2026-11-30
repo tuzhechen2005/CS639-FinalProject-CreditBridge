@@ -1,6 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/app-shell';
 import { Placeholder } from './pages/placeholder';
+import { StudentDashboard } from './pages/student/dashboard';
+import { RequestPage } from './pages/student/request';
+import { SubmitCourse } from './pages/student/submit';
 import { StyleReference } from './pages/style-reference';
 
 export default function App() {
@@ -11,18 +14,10 @@ export default function App() {
           {/* No sign-in yet: start on the student dashboard. */}
           <Route index element={<Navigate to="/student" replace />} />
 
-          <Route
-            path="student"
-            element={<Placeholder title="My transfer requests" description="See which of your earlier courses count at UW–Madison." mockup="student-dashboard" />}
-          />
-          <Route
-            path="student/submit"
-            element={<Placeholder title="Submit a course" description="Tell us about a course you took at another school." mockup="submit" />}
-          />
-          <Route
-            path="student/results"
-            element={<Placeholder title="Preliminary matches" description="Suggested UW equivalents for your course." mockup="results" />}
-          />
+          <Route path="student" element={<StudentDashboard />} />
+          <Route path="student/submit" element={<SubmitCourse />} />
+          <Route path="student/requests/:id" element={<RequestPage />} />
+          <Route path="student/requests/:id/edit" element={<SubmitCourse />} />
 
           <Route
             path="staff"

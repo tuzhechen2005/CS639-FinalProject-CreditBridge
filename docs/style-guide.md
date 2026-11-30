@@ -173,6 +173,7 @@ satisfy major requirements."
 
 | Status | Badge text | Tone | Icon |
 |---|---|---|---|
+| Not sent yet (`draft`) | **Not sent yet** | neutral | `FilePen` |
 | Needs info | **Needs info from you** | `warning` | `CircleAlert` |
 | AI pending | **Saved · matching busy** | neutral | `Clock` |
 | In staff review | **In staff review** | neutral | `Hourglass` |
@@ -254,9 +255,9 @@ The layout of each screen follows its mock-up; this table names the pieces.
 | Screen | Main pieces |
 |---|---|
 | Sign-in | Centered card, brand, role picker for the demo accounts |
-| Student dashboard | `PageHeader` + "Submit a course"; 3 `StatTile`s (Approved, In review, Needs info); `DataTable` of requests with `CoursePair`, `StatusBadge` / `OutcomeBadge`, date |
+| Student dashboard | `PageHeader` + "Submit a course"; 2 `StatTile`s (In review, Waiting for you); a list of requests with `CoursePair`, what it counts as (decision or AI estimate), `StatusBadge`, date, and a View / Finish / Add info button. Rows stack on phones |
 | Submit course | One `Card` form: school, code, credits, title, term, department, syllabus `Textarea`. Primary button "Get a preliminary match". While matching: `Loading` with "Comparing with UW courses… about 30 seconds" |
-| AI match results | Info `Notice` (not official) at the top; up to 3 `MatchCard`s; for `no_match` an `EmptyState`; for `insufficient_info` a warning `Notice` listing what to add; primary button "Send for official review" |
+| AI match results (the request page, `/student/requests/:id`) | Info `Notice` (not official) at the top; a dashed "Likely counts as" box with the AI `OutcomeBadge`; up to 3 `MatchCard`s; for `no_match` an `EmptyState`; for `insufficient_info` a warning `Notice` listing what to add; primary button "Send for official review". Once sent, the same page shows the progress, and then the staff decision (solid) above the AI suggestion (folded away) |
 | Staff review queue | `StatTile`s; filters (`Select`); `DataTable` sorted by confidence or age; flags in `danger` |
 | Staff review detail | Two columns: `SyllabusPanel` left, UW course right; AI recommendation strip with `CheckList`; decision buttons (Approve · Change match · Elective credit · Reject · Forward), required note `Textarea` |
 | Department approvals | `DataTable` with the staff note; decision buttons per row; "Save for future students" `Checkbox` |

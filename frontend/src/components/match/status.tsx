@@ -6,6 +6,7 @@ import {
   CircleMinus,
   CircleX,
   Clock,
+  FilePen,
   Hourglass,
   Sparkles,
   type LucideIcon,
@@ -53,6 +54,7 @@ export const OUTCOMES: Record<Outcome, BadgeSpec> = {
 };
 
 export const STATUSES: Record<Exclude<RequestStatus, 'decided'>, BadgeSpec> = {
+  draft: { label: 'Not sent yet', tone: 'neutral', Icon: FilePen },
   needs_info: { label: 'Needs info from you', tone: 'warning', Icon: CircleAlert },
   ai_pending: { label: 'Saved · matching busy', tone: 'neutral', Icon: Clock },
   in_staff_review: { label: 'In staff review', tone: 'neutral', Icon: Hourglass },

@@ -11,23 +11,29 @@ import { OutcomeBadge, StatusBadge } from '../match/status';
 export { aiOutcome };
 
 /** The UW side of the course pair: the decision's courses, else the AI's best match. */
-function uwSide(req: TransferRequest): { uw: CourseRef[]; emptyLabel: string; problem?: boolean } {
+/**
+ * The UW side of the course pair: the decision's courses, else the AI's best match. Without a UW
+ * course, `emptyLabel` says what happens instead: `kind: 'target'` when it is still what the course
+ * transfers as (elective credit, shown like a course), `'problem'` when the student must act.
+ */
+function uwSide(req: TransferRequest): { uw: CourseRef[]; emptyLabel: string; kind?: 'target' | 'problem' } {
   const elective = `${req.department} elective`;
   if (req.decision) {
     const { outcome, uw_course_ids } = req.decision;
     return {
       uw: uw_course_ids.map((id) => uwRef(id, req.uw_courses)),
       emptyLabel: outcome === 'elective_credit' ? elective : outcome === 'not_approved' ? 'Does not transfer' : 'No UW equivalent',
+      kind: outcome === 'elective_credit' ? 'target' : undefined,
     };
   }
   const outcome = aiOutcome(req.match);
   const top = req.match?.candidates[0];
   if (outcome === 'equivalent' && top) return { uw: [uwRef(top.uw_course_id, req.uw_courses)], emptyLabel: '' };
-  if (outcome === 'elective_credit') return { uw: [], emptyLabel: elective };
+  if (outcome === 'elective_credit') return { uw: [], emptyLabel: elective, kind: 'target' };
   if (outcome === 'no_match') return { uw: [], emptyLabel: 'No UW equivalent' };
   if (req.match?.recommendation === 'insufficient_info' && !req.match.needs_manual_review) {
     // What's missing is on the request page; the list only flags the problem, in red.
-    return { uw: [], emptyLabel: 'Requires More Info', problem: true };
+    return { uw: [], emptyLabel: 'Requires More Info', kind: 'problem' };
   }
   return { uw: [], emptyLabel: 'Staff will match it by hand' };
 }
@@ -49,11 +55,23 @@ export function OutsideLine({ req }: { req: TransferRequest }) {
 
 /** The UW side on one line: `COMP SCI 300 Programming II`, or what it transfers as instead. */
 export function UwLine({ req }: { req: TransferRequest }) {
-  const { uw, emptyLabel, problem } = uwSide(req);
+  const { uw, emptyLabel, kind } = uwSide(req);
+  if (kind === 'target') {
+    // Elective credit reads like a course: the subject in bold, like a code, then "elective" like a title.
+    return (
+      <span className="block min-w-0 truncate text-sm text-fg" title={emptyLabel}>
+        <span className="font-semibold">{req.department}</span>
+        <span className="ml-2 text-fg-muted">elective</span>
+      </span>
+    );
+  }
   if (uw.length === 0) {
     return (
       <span
-        className={cn('block min-w-0 truncate text-sm', problem ? 'font-semibold text-danger-text' : 'text-fg-muted')}
+        className={cn(
+          'block min-w-0 truncate text-sm',
+          kind === 'problem' ? 'font-semibold text-danger-text' : 'text-fg-muted',
+        )}
         title={emptyLabel}
       >
         {emptyLabel}

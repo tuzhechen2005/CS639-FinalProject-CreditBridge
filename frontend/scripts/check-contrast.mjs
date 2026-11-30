@@ -84,6 +84,8 @@ const pairs = [
   // A student-must-act row on the dashboard is tinted warning-soft; its text sits on it.
   ['fg', 'warning-soft', TEXT],
   ['fg-muted', 'warning-soft', TEXT],
+  // "Requires More Info" in red on that amber row.
+  ['danger-text', 'warning-soft', TEXT],
 ];
 
 let failures = 0;

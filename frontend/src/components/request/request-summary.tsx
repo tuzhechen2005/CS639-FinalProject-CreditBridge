@@ -2,6 +2,7 @@ import type { Outcome } from '../../types/match';
 import type { MatchResult } from '../../types/match';
 import type { TransferRequest } from '../../types/request';
 import { outsideRef, uwRef } from '../../lib/format';
+import { cn } from '../../lib/utils';
 import { CoursePair, type CourseRef } from '../match/course';
 import { OutcomeBadge, StatusBadge } from '../match/status';
 
@@ -24,7 +25,7 @@ export function aiOutcome(match: MatchResult | null): Outcome | null {
 }
 
 /** The UW side of the course pair: the decision's courses, else the AI's best match. */
-function uwSide(req: TransferRequest): { uw: CourseRef[]; emptyLabel: string } {
+function uwSide(req: TransferRequest): { uw: CourseRef[]; emptyLabel: string; problem?: boolean } {
   const elective = `${req.department} elective`;
   if (req.decision) {
     const { outcome, uw_course_ids } = req.decision;
@@ -39,7 +40,8 @@ function uwSide(req: TransferRequest): { uw: CourseRef[]; emptyLabel: string } {
   if (outcome === 'elective_credit') return { uw: [], emptyLabel: elective };
   if (outcome === 'no_match') return { uw: [], emptyLabel: 'No UW equivalent' };
   if (req.match?.recommendation === 'insufficient_info' && !req.match.needs_manual_review) {
-    return { uw: [], emptyLabel: 'Needs more detail to match' };
+    // What's missing is on the request page; the list only flags the problem, in red.
+    return { uw: [], emptyLabel: 'Requires More Info', problem: true };
   }
   return { uw: [], emptyLabel: 'Staff will match it by hand' };
 }
@@ -61,8 +63,17 @@ export function OutsideLine({ req }: { req: TransferRequest }) {
 
 /** The UW side on one line: `COMP SCI 300 Programming II`, or what it transfers as instead. */
 export function UwLine({ req }: { req: TransferRequest }) {
-  const { uw, emptyLabel } = uwSide(req);
-  if (uw.length === 0) return <span className="block min-w-0 truncate text-sm text-fg-muted">{emptyLabel}</span>;
+  const { uw, emptyLabel, problem } = uwSide(req);
+  if (uw.length === 0) {
+    return (
+      <span
+        className={cn('block min-w-0 truncate text-sm', problem ? 'font-semibold text-danger-text' : 'text-fg-muted')}
+        title={emptyLabel}
+      >
+        {emptyLabel}
+      </span>
+    );
+  }
   const codes = uw.map((c) => c.code).join(' + ');
   const title = uw.length === 1 ? uw[0].title : undefined;
   return (

@@ -255,7 +255,7 @@ function AiResults({ req }: { req: TransferRequest }) {
     <section aria-labelledby="ai-heading" className="space-y-3">
       <div className="rounded-xl border border-dashed border-line-strong bg-surface p-4">
         <h2 id="ai-heading" className="text-sm font-bold text-fg-muted">
-          AI estimate: likely counts as
+          AI estimate
         </h2>
         <div className="mt-1.5 flex flex-wrap items-center gap-2">
           <OutcomeBadge outcome={outcome} ai className="text-sm" />

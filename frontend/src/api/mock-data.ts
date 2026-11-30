@@ -79,6 +79,17 @@ Outcomes:
 3. Write small programs in MIPS assembly language.
 4. Explain the memory hierarchy and how caches affect performance.
 Weekly topics: data representation, C, MIPS, pipelining, caches.`,
+  cs230: `CS 230 Computer Organization (3 cr)
+Outcomes:
+1. Represent numbers in binary and two's complement.
+2. Write short programs in x86 assembly.
+3. Explain how a cache works.
+Weekly topics: logic gates, data representation, assembly, memory.`,
+  cse110: `CSE 110 Python Programming (3 cr)
+Outcomes:
+1. Write Python programs with variables, loops and functions.
+2. Read and write files.
+3. Use lists and dictionaries to organize data.`,
   cs340: `CS 340 Introduction to Artificial Intelligence (3 cr)
 Outcomes:
 1. Implement uninformed and heuristic search (A*).
@@ -202,6 +213,31 @@ export function seedRequests(): TransferRequest[] {
       updated_at: daysAgo(3),
       submitted_at: daysAgo(5),
     }),
+    request({
+      id: 1039,
+      student_id: 'S-28114',
+      status: 'in_staff_review',
+      outside: { school: 'Northfield College', code: 'CS 230', title: 'Computer Organization', credits: 3, term: 'Spring 2026' },
+      syllabus_text: SYLLABI.cs230,
+      created_at: daysAgo(2),
+      updated_at: daysAgo(2),
+      submitted_at: daysAgo(2),
+    }),
+    {
+      // Matching was down when this was submitted: staff review it by hand.
+      ...request({
+        id: 1031,
+        student_id: 'S-47730',
+        status: 'ai_pending',
+        outside: { school: 'Riverbend Community College', code: 'CSE 110', title: 'Python Programming', credits: 3, term: 'Fall 2025' },
+        syllabus_text: SYLLABI.cse110,
+        created_at: daysAgo(5),
+        updated_at: daysAgo(5),
+        submitted_at: daysAgo(5),
+      }),
+      match: null,
+      uw_courses: {},
+    },
     request({
       id: 1037,
       student_id: 'S-52690',

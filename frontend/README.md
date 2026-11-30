@@ -42,12 +42,13 @@ Open http://localhost:5173/styles for a live sample of every component, in both 
 | `src/theme/` | Design tokens (`tokens.css`), element defaults (`base.css`), the Tailwind preset |
 | `src/components/ui/` | General primitives: `Button` / `ButtonLink`, `Card`, `Badge`, `Notice`, form fields, `PageHeader`, `EmptyState`, `Loading`, `IconTile`, `StatTile`, `DetailsDisclosure`, `ThemeToggle` |
 | `src/components/match/` | CreditBridge pieces: `OutcomeBadge`, `StatusBadge`, `ConfidenceMeter`, `CourseCode` / `CourseCodes` (UW code chips, cross-listings), `OutsideCode`, `CoursePair`, `MatchCard`, `OutcomeList`, `SyllabusPanel` |
-| `src/components/request/` | How a request reads in a list: `RequestPair`, `RequestOutcome` (decision or AI estimate), `RequestProgress` |
+| `src/components/request/` | How a request reads in a list (`RequestPair`, `OutsideLine`, `UwLine`, `RequestOutcome`, `RequestProgress`) and on a review page (`CaseEvidence`, `OptionCard`, `DecisionSummary`) |
 | `src/components/layout/` | `AppShell`: header, role links, page frame |
 | `src/pages/student/` | Student screens: `dashboard.tsx` (My requests), `submit.tsx` (submit or edit), `request.tsx` (AI results, progress, decision) |
+| `src/pages/staff/` | `queue.tsx` (waiting requests, filters, sort) and `review.tsx` (evidence, then decide, forward or ask the student) |
 | `src/pages/department/` | `queue.tsx` (forwarded cases) and `decide.tsx` (syllabus beside the AI suggestion, then the decision form) |
 | `src/pages/admin/` | `admin.tsx`: catalog, guardrail flags, saved decisions, audit log |
-| `src/pages/` | Placeholders for the staff screens, and the `/styles` reference |
+| `src/pages/` | The `/styles` reference |
 | `src/api/` | What the screens ask the backend (`types.ts`), the real client (`http.ts`), the mock (`mock.ts`, `mock-data.ts`, `mock-matching.ts`) |
 | `src/routes.ts` | Screens grouped by role |
 | `src/types/match.ts` | `MatchResult` and friends, mirroring `backend/app/matching/schema.py` |
@@ -68,6 +69,9 @@ a list of them; the admin endpoints return the types named below, from the same 
 | GET | `/api/requests/{id}` | One request, with `uw_courses` (catalog title and credits for every UW id in it) | Owner student |
 | PUT | `/api/requests/{id}` | Change a `draft` or `needs_info` request and match again; `409` otherwise | Owner student |
 | POST | `/api/requests/{id}/submit` | Send a `draft` or `needs_info` request for official review (`in_staff_review`) | Owner student |
+| GET | `/api/staff/requests` | Requests waiting for staff (`in_staff_review`, `ai_pending`), oldest first | Staff |
+| POST | `/api/requests/{id}/forward` | `{note}`: send to the department with a question (`with_department`) | Staff |
+| POST | `/api/requests/{id}/request-info` | `{message}`: send back to the student (`needs_info`); the student sees the message | Staff |
 | GET | `/api/department/requests` | Requests forwarded to the approver's department (`with_department`), oldest first | Department |
 | POST | `/api/requests/{id}/decision` | Decide: `{outcome, uw_course_ids, note, save_rule}`. Sets `decided`, writes the audit log, and with `save_rule` saves the decision for 5 years. `422` for a missing note or unknown UW course | Department (`with_department`), staff |
 | GET | `/api/admin/catalog` | Each UW department's catalog: course count, scraped and indexed dates | Admin |

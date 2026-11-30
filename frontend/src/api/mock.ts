@@ -30,7 +30,7 @@ import { ApiError, type Api } from './types';
 // - a course with a saved decision (e.g. Riverbend Community College, CS 101) is decided at once.
 // To start over, run localStorage.clear() in the browser console.
 
-const STORAGE_KEY = 'creditbridge-mock-v2';
+const STORAGE_KEY = 'creditbridge-mock-v3';
 const MATCH_DELAY_MS = 1800;
 const CALL_DELAY_MS = 250;
 const RULE_YEARS = 5;
@@ -218,6 +218,43 @@ export const mockApi: Api = {
     const req: TransferRequest = { ...old, status: 'in_staff_review', info_request: null, submitted_at: at, updated_at: at };
     put(req);
     log(req, { actor: 'student', action: 'submitted', decision: null, note: null });
+    return clone(req);
+  },
+
+  // --- Staff
+
+  async listStaffQueue() {
+    await wait(CALL_DELAY_MS);
+    return clone(
+      load()
+        .requests.filter((r) => r.status === 'in_staff_review' || r.status === 'ai_pending')
+        .sort((a, b) => (a.submitted_at ?? a.updated_at).localeCompare(b.submitted_at ?? b.updated_at)),
+    );
+  },
+
+  async forwardRequest(id, question) {
+    await wait(CALL_DELAY_MS * 2);
+    const old = find(id);
+    if (old.status !== 'in_staff_review' && old.status !== 'ai_pending') {
+      throw new ApiError('Only a request waiting for staff can be forwarded.', 409);
+    }
+    if (!question.trim()) throw new ApiError('Add a question for the department.', 422);
+    const req: TransferRequest = { ...old, status: 'with_department', forward_note: question.trim(), updated_at: now() };
+    put(req);
+    log(req, { actor: 'staff', action: 'forwarded', decision: null, note: question.trim() });
+    return clone(req);
+  },
+
+  async requestInfo(id, message) {
+    await wait(CALL_DELAY_MS * 2);
+    const old = find(id);
+    if (old.status !== 'in_staff_review' && old.status !== 'ai_pending') {
+      throw new ApiError('Only a request waiting for staff can go back to the student.', 409);
+    }
+    if (!message.trim()) throw new ApiError('Say what the student should add.', 422);
+    const req: TransferRequest = { ...old, status: 'needs_info', info_request: message.trim(), updated_at: now() };
+    put(req);
+    log(req, { actor: 'staff', action: 'info_requested', decision: null, note: message.trim() });
     return clone(req);
   },
 

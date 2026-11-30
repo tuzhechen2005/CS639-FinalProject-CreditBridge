@@ -46,6 +46,10 @@ export const httpApi: Api = {
   updateRequest: (id, input) => call<TransferRequest>('PUT', `/requests/${id}`, input),
   sendForReview: (id) => call<TransferRequest>('POST', `/requests/${id}/submit`),
 
+  listStaffQueue: () => call<TransferRequest[]>('GET', '/staff/requests'),
+  forwardRequest: (id, question) => call<TransferRequest>('POST', `/requests/${id}/forward`, { note: question }),
+  requestInfo: (id, message) => call<TransferRequest>('POST', `/requests/${id}/request-info`, { message }),
+
   listDepartmentQueue: () => call<TransferRequest[]>('GET', '/department/requests'),
   decideRequest: (id, input: DecisionInput) => call<TransferRequest>('POST', `/requests/${id}/decision`, input),
 

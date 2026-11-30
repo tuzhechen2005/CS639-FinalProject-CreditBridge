@@ -1,20 +1,17 @@
-import { ArrowLeft, ShieldAlert } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../../api';
-import { MatchCard } from '../../components/match/match-card';
-import { OUTCOMES, OutcomeBadge, StatusBadge } from '../../components/match/status';
-import { SyllabusPanel } from '../../components/match/syllabus-panel';
-import { RequestPair } from '../../components/request/request-summary';
+import { OUTCOMES, StatusBadge } from '../../components/match/status';
+import { CaseEvidence, caseMeta, DecisionSummary, OptionCard } from '../../components/request/case-review';
 import { Button, ButtonLink } from '../../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
 import { Checkbox, Hint, Input, Label, Textarea } from '../../components/ui/input';
 import { Notice } from '../../components/ui/notice';
 import { Loading, PageHeader } from '../../components/ui/page';
 import { aiOutcome } from '../../lib/ai';
-import { formatDate, outsideName } from '../../lib/format';
+import { outsideName } from '../../lib/format';
 import { useAsync } from '../../lib/use-async';
-import { cn } from '../../lib/utils';
 import type { Outcome } from '../../types/match';
 import type { TransferRequest } from '../../types/request';
 
@@ -44,19 +41,13 @@ export function DepartmentDecide() {
     );
   }
 
-  const m = req.match;
-  const top = m?.candidates[0];
-  const outcome = aiOutcome(m);
-  const meta = [req.outside.school, `${req.outside.credits} cr`, req.outside.term, `Student ${req.student_id}`]
-    .filter(Boolean)
-    .join(' · ');
 
   return (
     <>
       <BackLink />
       <PageHeader
         title={outsideName(req.outside)}
-        description={meta}
+        description={caseMeta(req)}
         actions={req.status !== 'decided' && <StatusBadge status={req.status} />}
       />
 
@@ -67,63 +58,7 @@ export function DepartmentDecide() {
           </Notice>
         )}
 
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Card>
-            <CardHeader>
-              <CardTitle>Syllabus</CardTitle>
-              <CardDescription>
-                As the student pasted it. Green: text the AI matched. Red: text that tries to instruct the AI.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <SyllabusPanel text={req.syllabus_text} quotes={top?.matched_outcomes} className="max-h-[520px]" />
-            </CardContent>
-          </Card>
-
-          <section aria-labelledby="ai-heading" className="space-y-3">
-            <div className="rounded-xl border border-dashed border-line-strong bg-surface p-4">
-              <h2 id="ai-heading" className="text-sm font-bold text-fg-muted">
-                AI estimate
-              </h2>
-              {m?.needs_manual_review ? (
-                <div className="mt-2 flex items-start gap-2 text-sm text-danger-text">
-                  <ShieldAlert aria-hidden size={16} className="mt-0.5 shrink-0" />
-                  <div>
-                    <strong>The AI output failed a check and was not used.</strong>
-                    <ul className="mt-1 list-disc pl-5">
-                      {m.review_reasons.map((r) => (
-                        <li key={r}>{r}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ) : outcome ? (
-                <>
-                  <div className="mt-1.5">
-                    <OutcomeBadge outcome={outcome} ai />
-                  </div>
-                  <p className="mt-1.5 text-sm text-fg-muted">
-                    Confidence sorts the queue. It never decides anything: you do.
-                  </p>
-                </>
-              ) : (
-                <p className="mt-1.5 text-sm text-fg-muted">
-                  {m ? 'The AI had too little information to suggest a course.' : 'Matching was unavailable for this request.'}
-                </p>
-              )}
-            </div>
-            {!m?.needs_manual_review &&
-              m?.candidates.map((c, i) => (
-                <MatchCard
-                  key={c.uw_course_id}
-                  candidate={c}
-                  courses={req.uw_courses}
-                  best={i === 0 && outcome === 'equivalent'}
-                  audience="reviewer"
-                />
-              ))}
-          </section>
-        </div>
+        <CaseEvidence req={req} />
 
         {req.status === 'with_department' ? <DecisionForm req={req} /> : <AlreadyDecided req={req} />}
       </div>
@@ -141,25 +76,7 @@ function BackLink() {
 }
 
 function AlreadyDecided({ req }: { req: TransferRequest }) {
-  if (!req.decision) {
-    return <Notice tone="info">This case is not waiting for the department.</Notice>;
-  }
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Decision</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <OutcomeBadge outcome={req.decision.outcome} />
-        <RequestPair req={req} />
-        <p className="text-sm text-fg">{req.decision.note}</p>
-        <p className="text-[13px] text-fg-muted">
-          Decided by {req.decision.decided_by === 'staff' ? 'registrar staff' : 'the department'} on{' '}
-          {formatDate(req.decision.decided_at)}
-        </p>
-      </CardContent>
-    </Card>
-  );
+  return req.decision ? <DecisionSummary req={req} /> : <Notice tone="info">This case is not waiting for the department.</Notice>;
 }
 
 function DecisionForm({ req }: { req: TransferRequest }) {
@@ -207,37 +124,19 @@ function DecisionForm({ req }: { req: TransferRequest }) {
           <fieldset>
             <legend className="mb-2 text-sm font-semibold text-fg-muted">What does this course count as?</legend>
             <div className="grid gap-2 sm:grid-cols-3">
-              {CHOICES.map((o) => {
-                const { label, Icon, help } = OUTCOMES[o];
-                const checked = outcome === o;
-                return (
-                  <label
-                    key={o}
-                    className={cn(
-                      'flex cursor-pointer items-start gap-2.5 rounded-lg border p-3 transition-colors',
-                      checked ? CHOSEN[o] : 'border-line-strong hover:bg-surface-2',
-                    )}
-                  >
-                    <input
-                      type="radio"
-                      name={`${ids}-outcome`}
-                      value={o}
-                      checked={checked}
-                      onChange={() => setOutcome(o)}
-                      className="mt-1 h-4 w-4 shrink-0 accent-accent"
-                    />
-                    <span>
-                      <span className="flex items-center gap-1.5 text-sm font-bold text-fg">
-                        <Icon aria-hidden size={16} />
-                        {label}
-                      </span>
-                      <span className="mt-0.5 block text-[13px] text-fg-muted">
-                        {o === 'not_approved' ? 'Does not transfer. Explain why in the note.' : help}
-                      </span>
-                    </span>
-                  </label>
-                );
-              })}
+              {CHOICES.map((o) => (
+                <OptionCard
+                  key={o}
+                  name={`${ids}-outcome`}
+                  value={o}
+                  checked={outcome === o}
+                  onChange={() => setOutcome(o)}
+                  Icon={OUTCOMES[o].Icon}
+                  label={OUTCOMES[o].label}
+                  help={o === 'not_approved' ? 'Does not transfer. Explain why in the note.' : (OUTCOMES[o].help ?? '')}
+                  chosenClass={CHOSEN[o] ?? ''}
+                />
+              ))}
             </div>
           </fieldset>
 

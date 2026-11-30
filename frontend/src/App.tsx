@@ -3,7 +3,8 @@ import { AppShell } from './components/layout/app-shell';
 import { AdminPage } from './pages/admin/admin';
 import { DepartmentDecide } from './pages/department/decide';
 import { DepartmentQueue } from './pages/department/queue';
-import { Placeholder } from './pages/placeholder';
+import { StaffQueue } from './pages/staff/queue';
+import { StaffReview } from './pages/staff/review';
 import { StudentDashboard } from './pages/student/dashboard';
 import { RequestPage } from './pages/student/request';
 import { SubmitCourse } from './pages/student/submit';
@@ -22,14 +23,8 @@ export default function App() {
           <Route path="student/requests/:id" element={<RequestPage />} />
           <Route path="student/requests/:id/edit" element={<SubmitCourse />} />
 
-          <Route
-            path="staff"
-            element={<Placeholder title="Review queue" description="Pending transfer requests for Computer Sciences." mockup="queue" />}
-          />
-          <Route
-            path="staff/review"
-            element={<Placeholder title="Review request" description="Compare the syllabus with the suggested UW course." mockup="review" />}
-          />
+          <Route path="staff" element={<StaffQueue />} />
+          <Route path="staff/requests/:id" element={<StaffReview />} />
 
           <Route path="department" element={<DepartmentQueue />} />
           <Route path="department/requests/:id" element={<DepartmentDecide />} />

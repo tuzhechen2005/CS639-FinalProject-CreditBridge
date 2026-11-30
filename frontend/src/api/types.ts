@@ -21,6 +21,16 @@ export interface StudentApi {
   sendForReview(id: number): Promise<TransferRequest>;
 }
 
+/** What the registrar staff screens ask the backend. */
+export interface StaffApi {
+  /** Requests waiting for staff (`in_staff_review`, `ai_pending`), oldest first. */
+  listStaffQueue(): Promise<TransferRequest[]>;
+  /** Send a request to the department with a question (`with_department`). */
+  forwardRequest(id: number, question: string): Promise<TransferRequest>;
+  /** Ask the student for more information (`needs_info`). */
+  requestInfo(id: number, message: string): Promise<TransferRequest>;
+}
+
 /** What the department approver screens ask the backend. */
 export interface DepartmentApi {
   /** Requests staff forwarded to the approver's department (`with_department`), oldest first. */
@@ -42,7 +52,7 @@ export interface AdminApi {
   listAudit(): Promise<AuditEvent[]>;
 }
 
-export type Api = StudentApi & DepartmentApi & AdminApi;
+export type Api = StudentApi & StaffApi & DepartmentApi & AdminApi;
 
 /** A failed call. `message` is safe to show the user. */
 export class ApiError extends Error {

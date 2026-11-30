@@ -11,7 +11,7 @@ export function IconTile({
   className,
 }: {
   children: React.ReactNode;
-  tone?: 'accent' | 'neutral' | 'warning';
+  tone?: 'accent' | 'neutral' | 'warning' | 'danger';
   size?: 'sm' | 'md';
   className?: string;
 }) {
@@ -23,6 +23,7 @@ export function IconTile({
         tone === 'accent' && 'bg-accent-soft text-accent-text',
         tone === 'neutral' && 'bg-surface-2 text-fg-muted',
         tone === 'warning' && 'bg-warning text-warning-fg',
+        tone === 'danger' && 'bg-danger text-danger-fg',
         size === 'md' ? 'h-11 w-11' : 'h-8 w-8 rounded-lg',
         className,
       )}

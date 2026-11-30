@@ -26,7 +26,7 @@ export const ROLES: Record<Role, { label: string; home: string; screens: Screen[
     home: '/staff',
     screens: [
       { path: '/staff', label: 'Review queue' },
-      { path: '/staff/review', label: 'Review request', hidden: true },
+      { path: '/staff/requests/:id', label: 'Review request', hidden: true },
     ],
   },
   department: {

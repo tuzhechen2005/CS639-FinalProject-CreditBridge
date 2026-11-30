@@ -1,7 +1,7 @@
 import { Link, type LinkProps } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 
-type Variant = 'default' | 'success' | 'outline' | 'ghost' | 'destructive' | 'soft';
+type Variant = 'default' | 'success' | 'warning' | 'outline' | 'ghost' | 'destructive' | 'soft';
 type Size = 'sm' | 'md' | 'lg' | 'xl' | 'icon';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -21,6 +21,7 @@ export function buttonClasses({
     'disabled:pointer-events-none disabled:opacity-45',
     variant === 'default' && 'bg-accent text-accent-fg shadow-card hover:bg-accent-hover',
     variant === 'success' && 'bg-success text-success-fg shadow-card hover:bg-success/90',
+    variant === 'warning' && 'bg-warning text-warning-fg shadow-card hover:bg-warning/90',
     variant === 'outline' && 'border border-line-strong bg-surface text-fg hover:bg-surface-2',
     variant === 'ghost' && 'text-fg-muted hover:bg-surface-2 hover:text-fg',
     variant === 'soft' && 'bg-accent-soft text-accent-text hover:bg-accent/15',

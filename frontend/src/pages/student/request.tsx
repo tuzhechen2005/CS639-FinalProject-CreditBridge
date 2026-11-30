@@ -193,19 +193,17 @@ function DecisionCard({ req }: { req: TransferRequest }) {
         <CardTitle>Decision</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col items-start gap-1">
           <RequestOutcome req={req} />
           {help && <p className="text-sm text-fg-muted">{help}</p>}
+          <p className="text-xs text-fg-muted">
+            Decided by {d.decided_by === 'staff' ? 'registrar staff' : 'the Computer Sciences department'} on{' '}
+            {formatDate(d.decided_at)}
+            {d.reused && ' · an earlier decision for this course was reused'}
+          </p>
         </div>
         <RequestPair req={req} />
-        {d.note && (
-          <blockquote className="border-l-4 border-line-strong pl-3 text-sm text-fg">
-            {d.note}
-            <footer className="mt-1 text-xs text-fg-muted">
-              {d.decided_by === 'staff' ? 'Registrar staff' : 'Computer Sciences department'} · {formatDate(d.decided_at)}
-            </footer>
-          </blockquote>
-        )}
+        {d.note && <blockquote className="border-l-4 border-line-strong pl-3 text-sm text-fg">{d.note}</blockquote>}
       </CardContent>
     </Card>
   );
@@ -257,7 +255,7 @@ function AiResults({ req }: { req: TransferRequest }) {
     <section aria-labelledby="ai-heading" className="space-y-3">
       <div className="rounded-xl border border-dashed border-line-strong bg-surface p-4">
         <h2 id="ai-heading" className="text-sm font-bold text-fg-muted">
-          Likely counts as
+          AI estimate: likely counts as
         </h2>
         <div className="mt-1.5 flex flex-wrap items-center gap-2">
           <OutcomeBadge outcome={outcome} ai className="text-sm" />

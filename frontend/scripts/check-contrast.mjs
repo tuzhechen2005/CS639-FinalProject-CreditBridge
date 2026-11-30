@@ -79,6 +79,11 @@ const pairs = [
   ['danger', 'surface-3', UI],
   // Meter fills on their track (success, warning, danger are above).
   ['info', 'surface-3', UI],
+  // Square badges: the tone border must show against the badge's own tint.
+  ...['accent', 'success', 'warning', 'danger', 'info'].map((tone) => [tone, `${tone}-soft`, UI]),
+  // A student-must-act row on the dashboard is tinted warning-soft; its text sits on it.
+  ['fg', 'warning-soft', TEXT],
+  ['fg-muted', 'warning-soft', TEXT],
 ];
 
 let failures = 0;

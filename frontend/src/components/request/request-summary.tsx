@@ -1,7 +1,7 @@
 import type { Outcome } from '../../types/match';
 import type { MatchResult } from '../../types/match';
 import type { TransferRequest } from '../../types/request';
-import { formatDate, outsideRef, uwRef } from '../../lib/format';
+import { outsideRef, uwRef } from '../../lib/format';
 import { CoursePair, type CourseRef } from '../match/course';
 import { OutcomeBadge, StatusBadge } from '../match/status';
 
@@ -49,21 +49,36 @@ export function RequestPair({ req, className }: { req: TransferRequest; classNam
   return <CoursePair outside={outsideRef(req.outside)} uw={uw} emptyLabel={emptyLabel} className={className} />;
 }
 
-/** What the course counts as: the decision (solid, with who and when) or the AI estimate (dashed). */
+/** The outside course on one line: `CSC 211 Data Structures in Java`. */
+export function OutsideLine({ req }: { req: TransferRequest }) {
+  return (
+    <span className="block min-w-0 truncate text-sm text-fg" title={`${req.outside.code} · ${req.outside.title}`}>
+      <span className="font-mono font-semibold">{req.outside.code}</span>
+      <span className="ml-2">{req.outside.title}</span>
+    </span>
+  );
+}
+
+/** The UW side on one line: `COMP SCI 300 Programming II`, or what it transfers as instead. */
+export function UwLine({ req }: { req: TransferRequest }) {
+  const { uw, emptyLabel } = uwSide(req);
+  if (uw.length === 0) return <span className="block min-w-0 truncate text-sm text-fg-muted">{emptyLabel}</span>;
+  const codes = uw.map((c) => c.code).join(' + ');
+  const title = uw.length === 1 ? uw[0].title : undefined;
+  return (
+    <span className="block min-w-0 truncate text-sm text-fg" title={title ? `${codes} · ${title}` : codes}>
+      <span className="font-semibold">{codes}</span>
+      {title && <span className="ml-2 text-fg-muted">{title}</span>}
+    </span>
+  );
+}
+
+/** What the course counts as: the decision (solid) or the AI estimate (dashed, sparkles). Who
+ * decided and when is on the request page, not here. */
 export function RequestOutcome({ req }: { req: TransferRequest }) {
-  if (req.decision) {
-    const { outcome, decided_by, decided_at, reused } = req.decision;
-    return (
-      <span className="flex flex-col items-start gap-0.5">
-        <OutcomeBadge outcome={outcome} />
-        <span className="text-xs text-fg-muted">
-          {reused ? 'Past decision reused' : `by ${decided_by === 'staff' ? 'Staff' : 'Department'}`} · {formatDate(decided_at)}
-        </span>
-      </span>
-    );
-  }
+  if (req.decision) return <OutcomeBadge outcome={req.decision.outcome} />;
   const outcome = aiOutcome(req.match);
-  return outcome ? <OutcomeBadge outcome={outcome} ai /> : <span className="hidden text-sm text-fg-subtle lg:inline">—</span>;
+  return outcome ? <OutcomeBadge outcome={outcome} ai /> : null;
 }
 
 /** Where the request is, or nothing once it's decided (the outcome says it all). */

@@ -11,7 +11,7 @@ export function IconTile({
   className,
 }: {
   children: React.ReactNode;
-  tone?: 'accent' | 'neutral';
+  tone?: 'accent' | 'neutral' | 'warning';
   size?: 'sm' | 'md';
   className?: string;
 }) {
@@ -20,7 +20,9 @@ export function IconTile({
       aria-hidden
       className={cn(
         'inline-flex shrink-0 items-center justify-center rounded-xl',
-        tone === 'accent' ? 'bg-accent-soft text-accent-text' : 'bg-surface-2 text-fg-muted',
+        tone === 'accent' && 'bg-accent-soft text-accent-text',
+        tone === 'neutral' && 'bg-surface-2 text-fg-muted',
+        tone === 'warning' && 'bg-warning text-warning-fg',
         size === 'md' ? 'h-11 w-11' : 'h-8 w-8 rounded-lg',
         className,
       )}

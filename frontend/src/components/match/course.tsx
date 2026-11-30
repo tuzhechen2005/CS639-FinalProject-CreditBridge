@@ -9,7 +9,7 @@ export function CourseCode({ code, className }: { code: string; className?: stri
   return (
     <span
       className={cn(
-        'inline-flex items-center whitespace-nowrap rounded-md bg-surface-3 px-1.5 py-0.5 text-xs font-bold text-fg-muted',
+        'inline-flex items-center whitespace-nowrap rounded-sm bg-surface-3 px-1.5 py-0.5 text-[13px] font-semibold text-fg-muted',
         className,
       )}
     >
@@ -55,7 +55,7 @@ function OutsideLabel({ course }: { course: CourseRef }) {
     <span className="min-w-0">
       <OutsideCode code={course.code} />
       {course.title && <span className="text-fg"> · {course.title}</span>}
-      {meta(course) && <span className="block text-xs text-fg-muted">{meta(course)}</span>}
+      {meta(course) && <span className="block text-[13px] text-fg-muted">{meta(course)}</span>}
     </span>
   );
 }
@@ -67,7 +67,7 @@ function UwLabel({ course }: { course: CourseRef }) {
       {course.title && <span className="font-semibold text-fg">{course.title}</span>}
       <span className="flex flex-wrap items-center gap-1.5">
         <CourseCodes codes={[course.code, ...(course.crossListed ?? [])]} />
-        {meta(course) && <span className="text-xs text-fg-muted">{meta(course)}</span>}
+        {meta(course) && <span className="text-[13px] text-fg-muted">{meta(course)}</span>}
       </span>
     </span>
   );
@@ -106,7 +106,7 @@ export function CoursePair({
               <UwLabel course={course} />
             </span>
           ))}
-          {uw.length > 1 && <span className="text-xs font-semibold text-fg-muted">All listed courses required</span>}
+          {uw.length > 1 && <span className="text-[13px] font-semibold text-fg-muted">All listed courses required</span>}
         </span>
       )}
     </div>

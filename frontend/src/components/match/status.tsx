@@ -25,6 +25,8 @@ interface BadgeSpec {
   Icon: LucideIcon;
   /** One line under the badge, where there's room. */
   help?: string;
+  /** Filled badge: something is wrong or the student must act now. */
+  solid?: boolean;
 }
 
 export const OUTCOMES: Record<Outcome, BadgeSpec> = {
@@ -50,61 +52,47 @@ export const OUTCOMES: Record<Outcome, BadgeSpec> = {
     label: 'Not approved',
     tone: 'danger',
     Icon: CircleX,
+    solid: true,
   },
 };
 
 export const STATUSES: Record<Exclude<RequestStatus, 'decided'>, BadgeSpec> = {
   draft: { label: 'Not sent yet', tone: 'neutral', Icon: FilePen },
-  needs_info: { label: 'Needs info from you', tone: 'warning', Icon: CircleAlert },
+  needs_info: { label: 'Needs info from you', tone: 'warning', Icon: CircleAlert, solid: true },
   ai_pending: { label: 'Saved · matching busy', tone: 'neutral', Icon: Clock },
   in_staff_review: { label: 'In staff review', tone: 'neutral', Icon: Hourglass },
   with_department: { label: 'With department', tone: 'neutral', Icon: Building2 },
 };
 
-// Dashed outline per tone, for AI estimates (a decision is the solid soft badge).
-const aiBorder: Record<Tone, string> = {
-  neutral: 'border-line-strong',
-  accent: 'border-accent/60',
-  success: 'border-success/60',
-  warning: 'border-warning/60',
-  danger: 'border-danger/60',
-  info: 'border-info/60',
-};
-
 /**
- * What a course counts as. `ai` marks it as an AI estimate (dashed outline + sparkles), so a
- * suggestion never looks like a staff decision.
+ * What a course counts as. `ai` marks it as an AI estimate: the sparkles icon replaces the
+ * outcome icon and the border is dashed, so a suggestion never looks like a staff decision.
+ * Screen readers hear "AI estimate" too.
  */
-export function OutcomeBadge({
-  outcome,
-  ai = false,
-  className,
-}: {
-  outcome: Outcome;
-  ai?: boolean;
-  className?: string;
-}) {
-  const { label, tone, Icon } = OUTCOMES[outcome];
+export function OutcomeBadge({ outcome, ai = false, className }: { outcome: Outcome; ai?: boolean; className?: string }) {
+  const { label, tone, Icon, solid } = OUTCOMES[outcome];
+  const Shown = ai ? Sparkles : Icon;
+  // An estimate is never filled, even for "not approved": only a person's decision is.
   return (
-    <Badge tone={tone} className={cn(ai && ['border border-dashed', aiBorder[tone]], className)}>
-      <Icon aria-hidden size={13} strokeWidth={2.5} />
+    <Badge
+      tone={tone}
+      solid={solid && !ai}
+      title={ai ? 'AI estimate, not an official decision' : undefined}
+      className={cn(ai && 'border-dashed', className)}
+    >
+      <Shown aria-hidden size={14} strokeWidth={2.25} />
+      {ai && <span className="sr-only">AI estimate: </span>}
       {label}
-      {ai && (
-        <span className="ml-0.5 inline-flex items-center gap-0.5 font-medium opacity-90">
-          <Sparkles aria-hidden size={11} />
-          AI estimate
-        </span>
-      )}
     </Badge>
   );
 }
 
 /** Where a request is. For a decided request, show its `OutcomeBadge` instead. */
 export function StatusBadge({ status, className }: { status: Exclude<RequestStatus, 'decided'>; className?: string }) {
-  const { label, tone, Icon } = STATUSES[status];
+  const { label, tone, Icon, solid } = STATUSES[status];
   return (
-    <Badge tone={tone} className={className}>
-      <Icon aria-hidden size={13} strokeWidth={2.5} />
+    <Badge tone={tone} solid={solid} className={className}>
+      <Icon aria-hidden size={14} strokeWidth={2.25} />
       {label}
     </Badge>
   );

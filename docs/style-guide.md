@@ -185,8 +185,16 @@ satisfy major requirements."
 
 | | Looks like |
 |---|---|
-| **AI estimate** | Same tone as the outcome, but `border border-dashed` on the `-soft` background, with a small `Sparkles` icon and the label "AI estimate" |
-| **Decision** | Solid `-soft` badge, no dashed border, followed by "by Staff · Nov 17" |
+| **AI estimate** | One badge: same tone and text as the outcome, but a dashed border and the `Sparkles` icon in place of the outcome icon. Screen readers hear "AI estimate". Never filled |
+| **Decision** | Solid border and the outcome icon. Who decided and when is on the request page, not in lists |
+
+**Badge shape.** Badges are square-cornered (`rounded-sm`), 13px semibold in normal case, with a
+1px border in the tone colour on the `-soft` tint, so they read like a stamp, not a soft pill.
+Nothing in a list is smaller than 13px. Two states are
+**filled** with the tone colour, because something is wrong or the student must act now:
+**Needs info from you** (warning) and **Not approved** (danger). On the dashboard a row that needs
+info also gets a warning-soft background, a 4px warning edge and a filled "Add info" button, and
+the "Waiting for you" tile turns amber while its count is above zero.
 
 Staff screens always show both side by side, so a reviewer sees where they agree or differ. The
 audit log has an **Agree?** column with Yes/No in words.
@@ -231,7 +239,7 @@ original shape, not the UW crest or Bucky.
 
 | Component | What it shows | Notes |
 |---|---|---|
-| `OutcomeBadge` | What a course counts as | From the table above. `variant="ai"` gives the dashed AI-estimate style |
+| `OutcomeBadge` | What a course counts as | From the table above. `ai` gives the dashed AI-estimate style with the sparkles icon |
 | `StatusBadge` | Where a request is | From the table above |
 | `CourseCode` | `COMP SCI 400` as a grey chip | Normal font, `whitespace-nowrap`. `CourseCodes` shows all codes of a cross-listed course |
 | `OutsideCode` | `CSC 211` as typed | Monospace |
@@ -255,7 +263,7 @@ The layout of each screen follows its mock-up; this table names the pieces.
 | Screen | Main pieces |
 |---|---|
 | Sign-in | Centered card, brand, role picker for the demo accounts |
-| Student dashboard | `PageHeader` + "Submit a course"; 2 `StatTile`s (In review, Waiting for you) that link to the list filtered to that group (`?show=review`, `?show=waiting`); clicking the active tile again shows everything; a list of requests with `CoursePair`, what it counts as (decision or AI estimate), `StatusBadge`, date, and a View / Finish / Add info button. Rows stack on phones |
+| Student dashboard | `PageHeader` + "Submit a course"; 2 `StatTile`s (In review, Waiting for you) that link to the list filtered to that group (`?show=review`, `?show=waiting`); clicking the active tile again shows everything; a list with one row per request: the course pair as two lines, your course (code + title) and under it `↳` the UW course (code + title, cut off with … when long), so the transfer reads top to bottom; what it counts as (decision or AI estimate, one badge), `StatusBadge`, and a View / Finish / Add info button. No school, credits, dates or captions in the list: those are on the request page. On phones the labels go on a third line, with the button on the right |
 | Submit course | One `Card` form: school, code, credits, title, term, department, syllabus `Textarea`. Primary button "Get a preliminary match". While matching: `Loading` with "Comparing with UW courses… about 30 seconds" |
 | AI match results (the request page, `/student/requests/:id`) | Info `Notice` (not official) at the top; a dashed "Likely counts as" box with the AI `OutcomeBadge`; up to 3 `MatchCard`s; for `no_match` an `EmptyState`; for `insufficient_info` a warning `Notice` listing what to add; primary button "Send for official review". Once sent, the same page shows the progress, and then the staff decision (solid) above the AI suggestion (folded away) |
 | Staff review queue | `StatTile`s; filters (`Select`); `DataTable` sorted by confidence or age; flags in `danger` |

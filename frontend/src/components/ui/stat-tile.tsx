@@ -36,7 +36,7 @@ export function StatTile({
       !active &&
       (tone === 'default'
         ? 'transition-colors hover:border-line-strong hover:bg-surface-2'
-        : cn('transition-shadow hover:ring-1', tone === 'warning' ? 'hover:ring-warning' : 'hover:ring-danger')),
+        : 'transition-[filter] hover:brightness-95'),
     className,
   );
   const body = (

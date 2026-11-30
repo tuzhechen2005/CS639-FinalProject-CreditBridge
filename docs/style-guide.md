@@ -194,7 +194,7 @@ Nothing in a list is smaller than 13px. Two states are
 **filled** with the tone colour, because something is wrong or the student must act now:
 **Needs info from you** (warning) and **Not approved** (danger). On the dashboard a row that needs
 info also gets a warning-soft background, a 4px warning edge and a filled "Add info" button, and
-the "Waiting for you" tile turns amber while its count is above zero.
+the "Waiting for you" tile turns amber while its count is above zero. Clickable tiles darken on hover.
 
 Staff screens always show both side by side, so a reviewer sees where they agree or differ. The
 audit log has an **Agree?** column with Yes/No in words.
@@ -263,7 +263,7 @@ The layout of each screen follows its mock-up; this table names the pieces.
 | Screen | Main pieces |
 |---|---|
 | Sign-in | Centered card, brand, role picker for the demo accounts |
-| Student dashboard | `PageHeader` + "Submit a course"; 2 `StatTile`s (In review, Waiting for you) that link to the list filtered to that group (`?show=review`, `?show=waiting`); clicking the active tile again shows everything; a list with one row per request: the course pair as two lines, your course (code + title) and under it `↳` the UW course (code + title, cut off with … when long), so the transfer reads top to bottom; what it counts as (decision or AI estimate, one badge), `StatusBadge`, and a View / Finish / Add info button. No school, credits, dates or captions in the list: those are on the request page. On phones the labels go on a third line, with the button on the right |
+| Student dashboard | `PageHeader` + "Submit a course"; 2 `StatTile`s (In review, Waiting for you) that link to the list filtered to that group (`?show=review`, `?show=waiting`); clicking the active tile again shows everything; a list with one row per request: the course pair as two lines, your course (code + title) and under it `↳` the UW course (code + title, cut off with … when long), so the transfer reads top to bottom; what it counts as (decision or AI estimate, one badge), `StatusBadge`. Each request is its own card, 10px apart, and the whole card is the link: it darkens on hover, and shows a `ChevronRight`, or an "Add info" / "Finish" pill when the student must act. No school, credits, dates or captions in the list: those are on the request page. On phones the labels go on a third line, with the button on the right |
 | Submit course | One `Card` form: school, code, credits, title, term, department, syllabus `Textarea`. Primary button "Get a preliminary match". While matching: `Loading` with "Comparing with UW courses… about 30 seconds" |
 | AI match results (the request page, `/student/requests/:id`) | Info `Notice` (not official) at the top; a dashed "AI estimate" box with the AI `OutcomeBadge` and one sentence on what it would mean; up to 3 `MatchCard`s; for `no_match` an `EmptyState`; for `insufficient_info` a warning `Notice` listing what to add; primary button "Send for official review". Once sent, the same page shows the progress, and then the staff decision (solid) above the AI suggestion (folded away) |
 | Staff review queue (`/staff`) | Three `StatTile`s that filter the list (Waiting, Flagged in red when above 0, No AI suggestion); a Sort `Select` (oldest, lowest or highest confidence); rows like the student dashboard: the course with `↳` the AI suggestion (or "Flagged: AI output not used" in red, or "No AI suggestion"), the AI estimate, `ConfidenceMeter`, waiting time, "Review". Flagged rows get a danger-soft tint and a red edge |
@@ -307,8 +307,9 @@ Formats:
   `npm run check:theme` after changing a token.
 - **Focus:** the global blue `:focus-visible` ring from Buzzer's `base.css` stays on everything.
   Never remove it.
-- **Keyboard:** every action is a real `<button>` or `<a>`. Table rows have a visible button, not
-  only a row click.
+- **Keyboard:** every action is a real `<button>` or `<a>`. A list row is either a link itself
+  (the student's request cards) or has a visible button (the staff and department queues), never
+  only a click handler on a `<div>`.
 - **No hover-only content.** Details open on click or focus.
 - **Status messages:** errors use `role="alert"`, other notices `role="status"` (Buzzer's
   `Notice` does this).

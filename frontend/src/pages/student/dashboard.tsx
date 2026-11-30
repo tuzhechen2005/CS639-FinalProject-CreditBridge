@@ -1,12 +1,11 @@
-import { CircleAlert, CornerDownRight, FileText, Hourglass, Plus, X } from 'lucide-react';
+import { ChevronRight, CircleAlert, CornerDownRight, FileText, Hourglass, Plus, X } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../../api';
 import { OutsideLine, RequestOutcome, RequestProgress, UwLine } from '../../components/request/request-summary';
-import { ButtonLink } from '../../components/ui/button';
+import { buttonClasses, ButtonLink } from '../../components/ui/button';
 import { Notice } from '../../components/ui/notice';
 import { EmptyState, Loading, PageHeader } from '../../components/ui/page';
 import { StatTile } from '../../components/ui/stat-tile';
-import { outsideName } from '../../lib/format';
 import { cn } from '../../lib/utils';
 import { useAsync } from '../../lib/use-async';
 import type { TransferRequest } from '../../types/request';
@@ -132,6 +131,7 @@ function FilteredList({ requests, filter }: { requests: TransferRequest[]; filte
   );
 }
 
+/** Requests that need the student get a visible action; the rest just open on click. */
 const ACTION: Partial<Record<TransferRequest['status'], { label: string; variant: 'warning' | 'soft' }>> = {
   draft: { label: 'Finish', variant: 'soft' },
   needs_info: { label: 'Add info', variant: 'warning' },
@@ -139,65 +139,66 @@ const ACTION: Partial<Record<TransferRequest['status'], { label: string; variant
 
 // Course pair | counts as | status | action. The pair is two lines: your course, then ↳ the UW
 // course right under it, so the transfer reads top to bottom.
-const COLUMNS = 'lg:grid-cols-[minmax(0,1fr)_12rem_12rem_4.5rem]';
+const COLUMNS = 'lg:grid-cols-[minmax(0,1fr)_12rem_12rem_5.5rem]';
 
+/** One card per request, a little apart; the whole card opens the request. */
 function RequestList({ requests, label }: { requests: TransferRequest[]; label: string }) {
   return (
-    <section aria-label={label} className="overflow-hidden rounded-xl border border-line bg-surface shadow-card">
-      {/* Column labels on wide screens; on phones each row stacks. */}
-      <div
-        aria-hidden
-        className={cn(
-          'hidden gap-x-4 border-b border-line bg-surface-2 px-5 py-2.5 text-[13px] font-semibold text-fg-muted lg:grid',
-          COLUMNS,
-        )}
-      >
+    <section aria-label={label}>
+      {/* Column labels on wide screens; on phones each card stacks. */}
+      <div aria-hidden className={cn('hidden gap-x-4 px-5 pb-2 text-[13px] font-semibold text-fg-muted lg:grid', COLUMNS)}>
         <span>Your course → UW course</span>
         <span>Counts as</span>
         <span>Status</span>
         <span />
       </div>
-      <ul className="divide-y divide-line">
-        {requests.map((r) => (
-          <li
-            key={r.id}
-            className={cn(
-              'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 px-5 py-3',
-              COLUMNS,
-              // A problem the student has to fix: impossible to miss in the list.
-              r.status === 'needs_info' &&
-                'relative bg-warning-soft before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-warning',
-            )}
-          >
-            <div className="min-w-0">
-              <OutsideLine req={r} />
-              <div className="mt-1 flex min-w-0 items-center gap-1.5">
-                <CornerDownRight aria-hidden size={16} className="shrink-0 text-fg-subtle" />
-                <span className="sr-only">transfers as </span>
-                <UwLine req={r} />
-              </div>
-            </div>
-            {/* Badges share a line on phones; two columns on wide screens. */}
-            <div className="col-start-1 flex flex-wrap gap-2 lg:contents">
-              {/* An empty cell takes no room on phones but keeps its column on wide screens. */}
-              <span className="flex empty:hidden lg:empty:flex">
-                <RequestOutcome req={r} />
-              </span>
-              <span className="flex empty:hidden lg:empty:flex">
-                <RequestProgress req={r} />
-              </span>
-            </div>
-            <ButtonLink
-              to={`/student/requests/${r.id}`}
-              variant={ACTION[r.status]?.variant ?? 'outline'}
-              size="sm"
-              aria-label={`${ACTION[r.status]?.label ?? 'View'} ${outsideName(r.outside)}`}
-              className="col-start-2 row-span-2 row-start-1 justify-self-end lg:col-start-auto lg:row-span-1 lg:row-start-auto"
-            >
-              {ACTION[r.status]?.label ?? 'View'}
-            </ButtonLink>
-          </li>
-        ))}
+      <ul className="space-y-2.5">
+        {requests.map((r) => {
+          const action = ACTION[r.status];
+          const needsInfo = r.status === 'needs_info';
+          return (
+            <li key={r.id}>
+              <Link
+                to={`/student/requests/${r.id}`}
+                className={cn(
+                  'group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 overflow-hidden rounded-xl border px-5 py-3.5 shadow-card transition-[background-color,border-color,filter]',
+                  COLUMNS,
+                  needsInfo
+                    ? // A problem the student has to fix: impossible to miss in the list.
+                      'border-warning bg-warning-soft before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-warning hover:brightness-95'
+                    : 'border-line bg-surface hover:border-line-strong hover:bg-surface-2',
+                )}
+              >
+                <div className="min-w-0">
+                  <OutsideLine req={r} />
+                  <div className="mt-1 flex min-w-0 items-center gap-1.5">
+                    <CornerDownRight aria-hidden size={16} className="shrink-0 text-fg-subtle" />
+                    <span className="sr-only">transfers as </span>
+                    <UwLine req={r} />
+                  </div>
+                </div>
+                {/* Badges share a line on phones; two columns on wide screens. */}
+                <div className="col-start-1 flex flex-wrap gap-2 lg:contents">
+                  {/* An empty cell takes no room on phones but keeps its column on wide screens. */}
+                  <span className="flex empty:hidden lg:empty:flex">
+                    <RequestOutcome req={r} />
+                  </span>
+                  <span className="flex empty:hidden lg:empty:flex">
+                    <RequestProgress req={r} />
+                  </span>
+                </div>
+                <span className="col-start-2 row-span-2 row-start-1 justify-self-end lg:col-start-auto lg:row-span-1 lg:row-start-auto">
+                  {action ? (
+                    // Looks like a button; the whole card is the link.
+                    <span className={buttonClasses({ variant: action.variant, size: 'sm' })}>{action.label}</span>
+                  ) : (
+                    <ChevronRight aria-hidden size={20} className="text-fg-subtle transition-colors group-hover:text-fg" />
+                  )}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

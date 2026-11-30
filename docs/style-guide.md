@@ -268,8 +268,9 @@ The layout of each screen follows its mock-up; this table names the pieces.
 | AI match results (the request page, `/student/requests/:id`) | Info `Notice` (not official) at the top; a dashed "Likely counts as" box with the AI `OutcomeBadge`; up to 3 `MatchCard`s; for `no_match` an `EmptyState`; for `insufficient_info` a warning `Notice` listing what to add; primary button "Send for official review". Once sent, the same page shows the progress, and then the staff decision (solid) above the AI suggestion (folded away) |
 | Staff review queue | `StatTile`s; filters (`Select`); `DataTable` sorted by confidence or age; flags in `danger` |
 | Staff review detail | Two columns: `SyllabusPanel` left, UW course right; AI recommendation strip with `CheckList`; decision buttons (Approve · Change match · Elective credit · Reject · Forward), required note `Textarea` |
-| Department approvals | `DataTable` with the staff note; decision buttons per row; "Save for future students" `Checkbox` |
-| Catalog and audit | Catalog `DataTable`, upload `Card`, guardrail flags, audit log `DataTable` with AI vs. human columns |
+| Department approvals (`/department`) | Same row style as the student dashboard: the course with `↳` the AI's suggestion under it and the staff question on a third line; the AI estimate badge; how long it has waited; a red "Decide" button. `EmptyState` when nothing is waiting. After a decision, a success `Notice` at the top |
+| Department decision (`/department/requests/:id`) | Staff's question in an info `Notice`; `SyllabusPanel` (matched quotes green, injection-like text red) beside the AI estimate and `MatchCard`s (reviewer wording); then the form: three outcome options as radio cards tinted in the outcome's colour when chosen, the UW course (for "counts toward major"), the required note, and "Save for future students" (5 years) |
+| Catalog and audit (`/admin`) | Four cards: UW catalog (table, Re-index), Guardrail flags (red-bordered items with the reasons and the syllabus folded away), Saved decisions (table, two-step Remove), Audit log (table with a filter; the AI's suggestion and the decision only on decision rows, "Yes" / "No · override" in words). In tight table cells, "counts toward major" with a course shows just the course in the badge (`✓ COMP SCI 577`) |
 
 ---
 

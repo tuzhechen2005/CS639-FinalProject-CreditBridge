@@ -1,5 +1,4 @@
-import type { Outcome } from '../../types/match';
-import type { MatchResult } from '../../types/match';
+import { aiOutcome } from '../../lib/ai';
 import type { TransferRequest } from '../../types/request';
 import { outsideRef, uwRef } from '../../lib/format';
 import { cn } from '../../lib/utils';
@@ -9,20 +8,7 @@ import { OutcomeBadge, StatusBadge } from '../match/status';
 // How a request reads in a list or a page header: what it counts as, and where it is. A staff
 // decision always wins over the AI estimate, and the two never look the same.
 
-/** The AI's estimate as an outcome, or null when it has none to show. */
-export function aiOutcome(match: MatchResult | null): Outcome | null {
-  if (!match || match.needs_manual_review) return null;
-  switch (match.recommendation) {
-    case 'equivalent':
-      return 'equivalent';
-    case 'elective_credit':
-      return 'elective_credit';
-    case 'no_match':
-      return 'no_match';
-    default:
-      return null;
-  }
-}
+export { aiOutcome };
 
 /** The UW side of the course pair: the decision's courses, else the AI's best match. */
 function uwSide(req: TransferRequest): { uw: CourseRef[]; emptyLabel: string; problem?: boolean } {

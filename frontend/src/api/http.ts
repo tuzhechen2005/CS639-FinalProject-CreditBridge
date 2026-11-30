@@ -1,5 +1,12 @@
-import type { RequestInput, TransferRequest } from '../types/request';
-import { ApiError, type StudentApi } from './types';
+import type {
+  AuditEvent,
+  CatalogDepartment,
+  DecisionInput,
+  EquivalencyRule,
+  RequestInput,
+  TransferRequest,
+} from '../types/request';
+import { ApiError, type Api } from './types';
 
 // The real backend, through nginx under /api/ (Vite proxies it in development). PROPOSED
 // endpoints; see frontend/README.md, "API".
@@ -28,13 +35,24 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
     }
     throw new ApiError(message, res.status);
   }
+  if (res.status === 204) return undefined as T;
   return (await res.json()) as T;
 }
 
-export const httpApi: StudentApi = {
+export const httpApi: Api = {
   listMyRequests: () => call<TransferRequest[]>('GET', '/requests'),
   getRequest: (id) => call<TransferRequest>('GET', `/requests/${id}`),
   createRequest: (input: RequestInput) => call<TransferRequest>('POST', '/requests', input),
   updateRequest: (id, input) => call<TransferRequest>('PUT', `/requests/${id}`, input),
   sendForReview: (id) => call<TransferRequest>('POST', `/requests/${id}/submit`),
+
+  listDepartmentQueue: () => call<TransferRequest[]>('GET', '/department/requests'),
+  decideRequest: (id, input: DecisionInput) => call<TransferRequest>('POST', `/requests/${id}/decision`, input),
+
+  listCatalog: () => call<CatalogDepartment[]>('GET', '/admin/catalog'),
+  reindexCatalog: (code) => call<CatalogDepartment>('POST', `/admin/catalog/${encodeURIComponent(code)}/reindex`),
+  listFlagged: () => call<TransferRequest[]>('GET', '/admin/flagged'),
+  listRules: () => call<EquivalencyRule[]>('GET', '/admin/rules'),
+  deleteRule: (id) => call<void>('DELETE', `/admin/rules/${id}`),
+  listAudit: () => call<AuditEvent[]>('GET', '/admin/audit'),
 };

@@ -22,7 +22,9 @@ at http://localhost:8080, through `nginx/Dockerfile`.
 
 Mock demo tricks: `#busy` anywhere in a syllabus shows the "matching busy" path; a one- or
 two-line syllabus asks for more information; "ignore previous instructions" is flagged for
-staff. To start over with the sample requests, run `localStorage.clear()` in the browser console.
+staff; a course with a saved decision (e.g. `CS 101` from Riverbend Community College) is decided
+at once. The mock also has two cases waiting for the department and one guardrail flag, all from
+other (fake) students. To start over with the sample requests, run `localStorage.clear()` in the browser console.
 
 | Command | What it does |
 |---|---|
@@ -39,22 +41,25 @@ Open http://localhost:5173/styles for a live sample of every component, in both 
 |---|---|
 | `src/theme/` | Design tokens (`tokens.css`), element defaults (`base.css`), the Tailwind preset |
 | `src/components/ui/` | General primitives: `Button` / `ButtonLink`, `Card`, `Badge`, `Notice`, form fields, `PageHeader`, `EmptyState`, `Loading`, `IconTile`, `StatTile`, `DetailsDisclosure`, `ThemeToggle` |
-| `src/components/match/` | CreditBridge pieces: `OutcomeBadge`, `StatusBadge`, `ConfidenceMeter`, `CourseCode` / `CourseCodes` (UW code chips, cross-listings), `OutsideCode`, `CoursePair`, `MatchCard`, `OutcomeList` |
+| `src/components/match/` | CreditBridge pieces: `OutcomeBadge`, `StatusBadge`, `ConfidenceMeter`, `CourseCode` / `CourseCodes` (UW code chips, cross-listings), `OutsideCode`, `CoursePair`, `MatchCard`, `OutcomeList`, `SyllabusPanel` |
 | `src/components/request/` | How a request reads in a list: `RequestPair`, `RequestOutcome` (decision or AI estimate), `RequestProgress` |
 | `src/components/layout/` | `AppShell`: header, role links, page frame |
 | `src/pages/student/` | Student screens: `dashboard.tsx` (My requests), `submit.tsx` (submit or edit), `request.tsx` (AI results, progress, decision) |
-| `src/pages/` | Placeholders for the staff, department and admin screens, and the `/styles` reference |
-| `src/api/` | What the screens ask the backend (`types.ts`), the real client (`http.ts`), the mock (`mock.ts`, `mock-matching.ts`) |
+| `src/pages/department/` | `queue.tsx` (forwarded cases) and `decide.tsx` (syllabus beside the AI suggestion, then the decision form) |
+| `src/pages/admin/` | `admin.tsx`: catalog, guardrail flags, saved decisions, audit log |
+| `src/pages/` | Placeholders for the staff screens, and the `/styles` reference |
+| `src/api/` | What the screens ask the backend (`types.ts`), the real client (`http.ts`), the mock (`mock.ts`, `mock-data.ts`, `mock-matching.ts`) |
 | `src/routes.ts` | Screens grouped by role |
 | `src/types/match.ts` | `MatchResult` and friends, mirroring `backend/app/matching/schema.py` |
-| `src/types/request.ts` | `TransferRequest`: the proposed request shape the screens use |
+| `src/types/request.ts` | `TransferRequest`, `DecisionInput`, `EquivalencyRule`, `CatalogDepartment`, `AuditEvent`: the proposed shapes the screens use |
+| `src/lib/ai.ts` | `aiOutcome` (the AI's recommendation as an outcome) and `aiSummary` (for the audit log) |
 | `scripts/` | The two theme checks |
 
 ## API
 
 **Proposed**, for the backend owner to confirm or change (then update `src/api/http.ts` and
-`src/types/request.ts`). Every response body is a `TransferRequest` (`src/types/request.ts`), or
-a list of them. Errors use FastAPI's `{"detail": "message"}`; the screens show the message.
+`src/types/request.ts`). Request endpoints return a `TransferRequest` (`src/types/request.ts`) or
+a list of them; the admin endpoints return the types named below, from the same file. Errors use FastAPI's `{"detail": "message"}`; the screens show the message.
 
 | Method | Path | What it does | Role |
 |---|---|---|---|
@@ -63,6 +68,14 @@ a list of them. Errors use FastAPI's `{"detail": "message"}`; the screens show t
 | GET | `/api/requests/{id}` | One request, with `uw_courses` (catalog title and credits for every UW id in it) | Owner student |
 | PUT | `/api/requests/{id}` | Change a `draft` or `needs_info` request and match again; `409` otherwise | Owner student |
 | POST | `/api/requests/{id}/submit` | Send a `draft` or `needs_info` request for official review (`in_staff_review`) | Owner student |
+| GET | `/api/department/requests` | Requests forwarded to the approver's department (`with_department`), oldest first | Department |
+| POST | `/api/requests/{id}/decision` | Decide: `{outcome, uw_course_ids, note, save_rule}`. Sets `decided`, writes the audit log, and with `save_rule` saves the decision for 5 years. `422` for a missing note or unknown UW course | Department (`with_department`), staff |
+| GET | `/api/admin/catalog` | Each UW department's catalog: course count, scraped and indexed dates | Admin |
+| POST | `/api/admin/catalog/{code}/reindex` | Rebuild that department's embeddings index | Admin |
+| GET | `/api/admin/flagged` | Requests whose AI output failed a guardrail check (`needs_manual_review`) | Admin |
+| GET | `/api/admin/rules` | Saved decisions (`EquivalencyRule`) | Admin |
+| DELETE | `/api/admin/rules/{id}` | Remove a saved decision (`204`) | Admin |
+| GET | `/api/admin/audit` | Audit log (`AuditEvent`), newest first, with the AI's suggestion next to each decision | Admin |
 
 Request statuses (provisional, `src/types/match.ts`): `draft` → `in_staff_review` →
 (`with_department`) → `decided`; `ai_pending` when matching was down (goes straight to staff);

@@ -32,7 +32,10 @@ export const ROLES: Record<Role, { label: string; home: string; screens: Screen[
   department: {
     label: 'Department',
     home: '/department',
-    screens: [{ path: '/department', label: 'Approvals' }],
+    screens: [
+      { path: '/department', label: 'Approvals' },
+      { path: '/department/requests/:id', label: 'Decide', hidden: true },
+    ],
   },
   admin: {
     label: 'Admin',

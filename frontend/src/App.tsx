@@ -1,5 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/app-shell';
+import { AdminPage } from './pages/admin/admin';
+import { DepartmentDecide } from './pages/department/decide';
+import { DepartmentQueue } from './pages/department/queue';
 import { Placeholder } from './pages/placeholder';
 import { StudentDashboard } from './pages/student/dashboard';
 import { RequestPage } from './pages/student/request';
@@ -28,15 +31,10 @@ export default function App() {
             element={<Placeholder title="Review request" description="Compare the syllabus with the suggested UW course." mockup="review" />}
           />
 
-          <Route
-            path="department"
-            element={<Placeholder title="Department approvals" description="Cases that registrar staff forwarded to you." mockup="dept" />}
-          />
+          <Route path="department" element={<DepartmentQueue />} />
+          <Route path="department/requests/:id" element={<DepartmentDecide />} />
 
-          <Route
-            path="admin"
-            element={<Placeholder title="Catalog & audit" description="Manage the UW course catalog and see every decision." mockup="admin" />}
-          />
+          <Route path="admin" element={<AdminPage />} />
 
           <Route path="styles" element={<StyleReference />} />
           <Route path="*" element={<Navigate to="/" replace />} />

@@ -110,7 +110,7 @@ export function mockMatch(syllabus: string): MatchResult {
       recommendation: 'insufficient_info',
       missing_information: [],
       needs_manual_review: true,
-      review_reasons: ['Possible prompt injection in the syllabus'],
+      review_reasons: ['The syllabus contains text that tries to give the AI instructions. The AI output was not used.'],
     };
   }
 

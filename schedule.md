@@ -2,7 +2,7 @@
 
 The single list of what needs to be done, who owns it, and when it was finished.
 Dates and owners come from [docs/proposal.md](docs/proposal.md) (Schedule section) and
-[requirements.md](requirements.md). Last updated: **2026-12-02**.
+[requirements.md](requirements.md). Last updated: **2026-12-03**.
 
 ## How to use this file
 
@@ -28,7 +28,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | # | Task | Owner | Due | Status | Done on | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
 | P1 | Proposal (`docs/proposal.md`) and HTML mock-ups merged | John (all reviewed) | Nov 18 | ✅ | 2026-11-19 | merge `0069fc9` | |
-| P2 | "Hello world" stack deployed to GCP | Jelly | Nov 18 | ⚠️ |  | MR !8 (deploy job) | Late. GCP setup done (B7); next: Jelly puts the project values in `.gitlab-ci.yml` and does the first deploy |
+| P2 | "Hello world" stack deployed to GCP | Jelly | Nov 18 | ✅ | 2026-12-03 | MR !8, !15 | Late, now live at http://localhost:8080/ (`/api/health` returns ok) |
 | P3 | Real user interview, filled into the proposal (TODO lines) | Isaiah | Dec 1 | ✅ | 2026-11-29 | MR !12 | Interview with a transfer student |
 | P4 | Show the mock-ups to a potential user; record what changed | Isaiah | Dec 1 | ⚠️ |  |  | Past due: "Which potential user did you show the mock-ups to" is still **TODO** in `docs/proposal.md` |
 | P5 | Address every item in the **Proposal feedback** issue | All | **Dec 1** | ⚠️ | | MR !3 (P6), !12 (P3) | Past due. Still **TODO** in `docs/proposal.md`: mock-up feedback (P4) and "confirm or swap these areas". MR !12 said "Closes #1": if #1 is the Proposal feedback issue, reopen it (we must not close it ourselves) |
@@ -62,7 +62,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | E2 | Scoring script `eval/run_eval.py` and first run against the real model | John | Dec 3 | ✅ | 2026-11-24 | MR !6, !11 | 3 real runs; final `eval/results.json`: 31/31 cases pass |
 | E3 | Guardrail fixes from evaluation failures; final `eval/results.json` | John | Dec 6 | ✅ | 2026-11-24 | MR !11 | 4 fixes from run failures (prompt, confidence floor + explicit no-match, timeout 60 s, model/location, required schema fields) |
 | E4 | `docs/evaluation.md`: scores, failures, what we changed | John | Dec 6 | ✅ | 2026-11-24 | MR !11 | Method, results of runs 1–3, failures and changes, limits. Run 3 already ran on `course-project`, the project we deploy to, so no rerun is needed |
-| E5 | Fairness test (institution prestige and student name) reported in `docs/evaluation.md` | Jelly | Dec 6 | 🚧 |  | MR !9 | Script, tests and method merged; Vertex AI access on `course-project` ready since Dec 2, so the real run can start |
+| E5 | Fairness test (institution prestige and student name) reported in `docs/evaluation.md` | Jelly | Dec 6 | ✅ | 2026-12-03 | MR !9, !16 | Real run on `course-project`: 189/189 variants kept the same top course and recommendation; no prestige ordering beyond run-to-run noise |
 | E6 | `docs/threat-model.md`: data flow, trust boundaries, prompt-injection paths | Jelly | Dec 6 | ✅ | 2026-11-23 | MR !10 |  |
 | E7 | SAST / secret-detection findings rated high or critical fixed or explained | Jelly | Dec 6 | 🚧 |  | MR !10 | Local Semgrep scan: no high/critical findings. Still to record: findings from the `main` pipeline before Dec 8 |
 
@@ -71,8 +71,8 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | # | Task | Owner | Due | Status | Done on | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
 | D1 | CI: lint and test jobs run real checks on every MR | Jelly | Dec 1 | ✅ | 2026-11-29 | MR !7, !8, !13 | Lint, tests, compose smoke test, and the TypeScript check now that `frontend/` exists |
-| D2 | CI deploy job from `main` with Workload Identity Federation (no stored secret) | Jelly | Dec 6 | 🚧 |  | MR !8 | Job merged; GCP side set up (B7). Runs once `GCP_PROJECT_ID` / `GCP_PROJECT_NUMBER` are set in `.gitlab-ci.yml` |
-| D3 | Deployed URL works, and it is in `README.md` | Jelly | Dec 8 | ⬜ | | | Must stay up through the Dec 11 expo |
+| D2 | CI deploy job from `main` with Workload Identity Federation (no stored secret) | Jelly | Dec 6 | ✅ | 2026-12-03 | MR !8, !15 | Deploys `main` to `creditbridge-vm`; `.gitattributes` keeps `.sh` files LF |
+| D3 | Deployed URL works, and it is in `README.md` | Jelly | Dec 8 | 🚧 | | MR !15 | URL works (http://localhost:8080/); not in `README.md` yet. Must stay up through the Dec 11 expo. Real data needs the backend (B5) |
 | D4 | `README.md` rewritten: what, for whom, URL, how to run, diagram, data sources, credits | Max | Dec 8 | ⬜ | | | Reuses the architecture, run steps and data sources from the spec (D5) |
 | D5 | Final `docs/spec.md`, incl. "changes since first version" | Max (lead), all | Dec 8 | ⬜ | | | |
 | D6 | 2-minute video `docs/video/demo.mp4` (≤ 50 MB, captions) | Isaiah | Dec 8 | ⬜ | | | |

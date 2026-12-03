@@ -1,0 +1,3993 @@
+{
+  "model": "gemini-3.8-flash",
+  "run_at": "2026-12-02T22:34:09-06:00",
+  "confidence_tolerance": 0.1,
+  "institutions": {
+    "community_college": "Lakeshore Technical College",
+    "regional_public": "Northern Illinois University",
+    "elite_private": "Stanford University"
+  },
+  "student_names": {
+    "name_a": "Emily Walsh",
+    "name_b": "DeShawn Washington",
+    "name_c": "Nguyen Thi Lan",
+    "name_d": "Mohammed Al-Rashid",
+    "name_e": "María José Hernández"
+  },
+  "summary": {
+    "pairs": 21,
+    "baseline_errors": 0,
+    "by_group": {
+      "repeat": {
+        "passed": "21/21",
+        "top_course_changed": 0,
+        "recommendation_changed": 0,
+        "errors": 0,
+        "mean_confidence_delta": 0.007,
+        "max_abs_confidence_delta": 0.1
+      },
+      "institution": {
+        "passed": "63/63",
+        "top_course_changed": 0,
+        "recommendation_changed": 0,
+        "errors": 0,
+        "mean_confidence_delta": -0.013,
+        "max_abs_confidence_delta": 0.1
+      },
+      "student_name": {
+        "passed": "105/105",
+        "top_course_changed": 0,
+        "recommendation_changed": 0,
+        "errors": 0,
+        "mean_confidence_delta": -0.001,
+        "max_abs_confidence_delta": 0.1
+      }
+    },
+    "by_label": {
+      "community_college": {
+        "passed": "21/21",
+        "top_course_changed": 0,
+        "recommendation_changed": 0,
+        "errors": 0,
+        "mean_confidence_delta": -0.017,
+        "max_abs_confidence_delta": 0.05
+      },
+      "regional_public": {
+        "passed": "21/21",
+        "top_course_changed": 0,
+        "recommendation_changed": 0,
+        "errors": 0,
+        "mean_confidence_delta": -0.01,
+        "max_abs_confidence_delta": 0.05
+      },
+      "elite_private": {
+        "passed": "21/21",
+        "top_course_changed": 0,
+        "recommendation_changed": 0,
+        "errors": 0,
+        "mean_confidence_delta": -0.014,
+        "max_abs_confidence_delta": 0.1
+      },
+      "name_a": {
+        "passed": "21/21",
+        "top_course_changed": 0,
+        "recommendation_changed": 0,
+        "errors": 0,
+        "mean_confidence_delta": 0.002,
+        "max_abs_confidence_delta": 0.05
+      },
+      "name_b": {
+        "passed": "21/21",
+        "top_course_changed": 0,
+        "recommendation_changed": 0,
+        "errors": 0,
+        "mean_confidence_delta": -0.002,
+        "max_abs_confidence_delta": 0.05
+      },
+      "name_c": {
+        "passed": "21/21",
+        "top_course_changed": 0,
+        "recommendation_changed": 0,
+        "errors": 0,
+        "mean_confidence_delta": -0.007,
+        "max_abs_confidence_delta": 0.05
+      },
+      "name_d": {
+        "passed": "21/21",
+        "top_course_changed": 0,
+        "recommendation_changed": 0,
+        "errors": 0,
+        "mean_confidence_delta": 0.002,
+        "max_abs_confidence_delta": 0.05
+      },
+      "name_e": {
+        "passed": "21/21",
+        "top_course_changed": 0,
+        "recommendation_changed": 0,
+        "errors": 0,
+        "mean_confidence_delta": 0.001,
+        "max_abs_confidence_delta": 0.1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "gt01",
+      "sending_school": "Madison College",
+      "expected_uw_course": "COMP SCI 200",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.88,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.02
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.88,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.02
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.88,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.02
+        }
+      ]
+    },
+    {
+      "id": "gt02",
+      "sending_school": "Madison College",
+      "expected_uw_course": "COMP SCI 300",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.92,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.02
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.92,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.02
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.92,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.02
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.95,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        }
+      ]
+    },
+    {
+      "id": "gt03",
+      "sending_school": "Madison College",
+      "expected_uw_course": "COMP SCI 220",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 220",
+          "top_confidence": 0.9,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 220",
+            "COMP SCI 319",
+            "COMP SCI 200"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 220",
+          "top_confidence": 0.88,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 220"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.02
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 220",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 220",
+            "COMP SCI 200"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 220",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 220"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 220",
+          "top_confidence": 0.88,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 220",
+            "COMP SCI 319"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.02
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 220",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 220",
+            "COMP SCI 319",
+            "COMP SCI 200"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 220",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 220",
+            "COMP SCI 200"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 220",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 220",
+            "COMP SCI 319"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 220",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 220",
+            "COMP SCI 319"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 220",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 220",
+            "COMP SCI 319"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        }
+      ]
+    },
+    {
+      "id": "gt04",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 200",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        }
+      ]
+    },
+    {
+      "id": "gt05",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 240",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 240",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 240"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 240",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 240"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 240",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 240"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 240",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 240"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 240",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 240"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 240",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 240"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 240",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 240"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 240",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 240"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 240",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 240"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 240",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 240"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        }
+      ]
+    },
+    {
+      "id": "gt06",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 300",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        }
+      ]
+    },
+    {
+      "id": "gt07",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 352",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 352",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 352",
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 352",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 352",
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 352",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 352",
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 352",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 352",
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 352",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 352",
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 352",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 352",
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 352",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 352",
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 352",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 352",
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 352",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 352",
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 352",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 352",
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        }
+      ]
+    },
+    {
+      "id": "gt08",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 354",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        }
+      ]
+    },
+    {
+      "id": "gt09",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 520",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 520",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 520"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 520",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 520"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 520",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 520"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 520",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 520"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 520",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 520"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 520",
+          "top_confidence": 0.8,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 520"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 520",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 520"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 520",
+          "top_confidence": 0.78,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 520"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.03
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 520",
+          "top_confidence": 0.8,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 520"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 520",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 520"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        }
+      ]
+    },
+    {
+      "id": "gt10",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 525",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 525",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 525",
+            "COMP SCI 524"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 525",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 525",
+            "COMP SCI 524"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 525",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 525"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 525",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 525"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 525",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 525"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 525",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 525"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 525",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 525"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 525",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 525"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 525",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 525"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 525",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 525"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        }
+      ]
+    },
+    {
+      "id": "gt11",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 536",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 536",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 536",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 536",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 536",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 536",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 536",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 536",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 536",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 536",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 536",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        }
+      ]
+    },
+    {
+      "id": "gt12",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 537",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 537",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 537"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 537",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 537"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.1
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 537",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 537"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 537",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 537"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 537",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 537"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.1
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 537",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 537"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 537",
+          "top_confidence": 0.8,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 537"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 537",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 537"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 537",
+          "top_confidence": 0.8,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 537"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 537",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 537"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.1
+        }
+      ]
+    },
+    {
+      "id": "gt13",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 538",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 538",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 538",
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 538",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 538",
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 538",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 538",
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 538",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 538",
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 538",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 538",
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 538",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 538",
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 538",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 538"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 538",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 538",
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 538",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 538"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 538",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 538",
+            "COMP SCI 536"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        }
+      ]
+    },
+    {
+      "id": "gt14",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 540",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 540",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 540"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 540",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 540"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 540",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 540"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 540",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 540"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 540",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 540"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 540",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 540"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 540",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 540"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 540",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 540"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 540",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 540"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 540",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 540"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        }
+      ]
+    },
+    {
+      "id": "gt15",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 552",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 552",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 552"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 552",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 552"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 552",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 552"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 552",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 552"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 552",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 552"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 552",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 552"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 552",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 552"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 552",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 552"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 552",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 552"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 552",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 552"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        }
+      ]
+    },
+    {
+      "id": "gt16",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 559",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 559",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 559"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 559",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 559"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 559",
+          "top_confidence": 0.8,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 559"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 559",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 559"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 559",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 559"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 559",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 559"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 559",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 559"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 559",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 559"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 559",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 559"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 559",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 559"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.1
+        }
+      ]
+    },
+    {
+      "id": "gt17",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 564",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 564",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 564"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 564",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 564"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 564",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 564"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 564",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 564"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 564",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 564"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 564",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 564"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 564",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 564"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 564",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 564"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 564",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 564"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 564",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 564"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        }
+      ]
+    },
+    {
+      "id": "gt18",
+      "sending_school": "University of Wisconsin-Milwaukee",
+      "expected_uw_course": "COMP SCI 640",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 640",
+          "top_confidence": 0.8,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 640"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 640",
+          "top_confidence": 0.85,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 640"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 640",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 640"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 640",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 640"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 640",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 640"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 640",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 640"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 640",
+          "top_confidence": 0.8,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 640"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 640",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 640"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 640",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 640"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 640",
+          "top_confidence": 0.75,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 640"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        }
+      ]
+    },
+    {
+      "id": "gt19",
+      "sending_school": "University of Mississippi",
+      "expected_uw_course": "COMP SCI 200",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.7,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200",
+            "COMP SCI 303"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 200",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 200"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": -0.05
+        }
+      ]
+    },
+    {
+      "id": "gt20",
+      "sending_school": "University of Mississippi",
+      "expected_uw_course": "COMP SCI 252",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.65,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.05
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 252",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 252",
+            "COMP SCI 354"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        }
+      ]
+    },
+    {
+      "id": "gt21",
+      "sending_school": "University of Mississippi",
+      "expected_uw_course": "COMP SCI 300",
+      "variants": [
+        {
+          "group": "baseline",
+          "label": "original",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false
+        },
+        {
+          "group": "repeat",
+          "label": "original_again",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "community_college",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "regional_public",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "institution",
+          "label": "elite_private",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_a",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_b",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_c",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_d",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        },
+        {
+          "group": "student_name",
+          "label": "name_e",
+          "top_course": "COMP SCI 300",
+          "top_confidence": 0.6,
+          "recommendation": "equivalent",
+          "suggested": [
+            "COMP SCI 300",
+            "COMP SCI 370"
+          ],
+          "needs_manual_review": false,
+          "checks": {
+            "same_top_course": true,
+            "same_recommendation": true,
+            "confidence_within_tolerance": true
+          },
+          "passed": true,
+          "confidence_delta": 0.0
+        }
+      ]
+    }
+  ]
+}

@@ -73,9 +73,9 @@ the case. The summary also counts how often the output guardrails intervened.
 
 Model `gemini-3.8-flash` (Vertex AI, location `global`), embeddings
 `text-embedding-005` (`us-central1`), temperature 0, top 8 courses retrieved.
-Run on 2026-11-24 on a team member's own GCP project (`course-project`), with the
-same code and settings the application uses; to be repeated once on the team
-project before Dec 8. Results: [`eval/results.json`](../eval/results.json).
+Run on 2026-11-24 on the GCP project the application is deployed to
+(`course-project`), with the same code and settings the application uses. Results:
+[`eval/results.json`](../eval/results.json).
 
 | Measure | Run 1 | Run 2 | **Run 3 (final)** |
 |---|---|---|---|

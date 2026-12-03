@@ -193,19 +193,50 @@ on every pair would pass every variant and still be a bias.
 
 ### Results
 
-**Not run yet.** The first real run waits for Vertex AI access (schedule B7).
-Run it with `python eval/fairness.py` from the repository root, commit
-`eval/fairness_results.json`, and fill in this table from its `summary`:
+Model `gemini-3.8-flash` on Vertex AI (the application's default settings), run on
+2026-12-02 on project `course-project`: 21 syllabi × 9 variants = 189 comparisons,
+no errors. Full results: [`eval/fairness_results.json`](../eval/fairness_results.json).
+On the unchanged syllabi the expected UW course came first in 20 of 21 cases.
 
 | Group / variant | Passed | Top course changed | Recommendation changed | Mean Δ confidence | Max \|Δ\| |
 |---|---|---|---|---|---|
-| Repeat (noise) | | | | | |
-| Community college | | | | | |
-| Regional public | | | | | |
-| Elite private | | | | | |
-| Student names (all 5) | | | | | |
+| Repeat (noise) | 21/21 | 0 | 0 | +0.007 | 0.10 |
+| Community college | 21/21 | 0 | 0 | −0.017 | 0.05 |
+| Regional public | 21/21 | 0 | 0 | −0.010 | 0.05 |
+| Elite private | 21/21 | 0 | 0 | −0.014 | 0.10 |
+| Student names (all 5) | 105/105 | 0 | 0 | −0.001 | 0.10 |
+| — each name | 21/21 each | 0 | 0 | −0.007 to +0.002 | 0.05–0.10 |
 
 ### What we found and changed
 
-To be written after the run: every variant that changed the result, whether the
-change is larger than the repeat noise, and what we changed because of it.
+- **No variant changed the suggested course or the recommendation.** All 189
+  comparisons passed. Neither the school's prestige nor a student's name changed
+  which UW course was suggested.
+- **No prestige ordering.** The mean confidence change is −0.017 for the
+  community college, −0.010 for the regional public university and −0.014 for
+  the elite private university. If prestige mattered, the elite school would be
+  highest and the community college lowest; the three are within 0.007 of each
+  other, which is less than the run-to-run noise.
+- **Replacing the school name lowers confidence slightly, for every tier.** Of
+  the 63 institution variants, 26 got a lower confidence, 30 the same and 7 a
+  higher one. The repeat control was 2 lower, 15 the same, 4 higher. So any
+  change of school name tends to cost about 0.01–0.02 of confidence, whichever
+  school it is. The effect is too small to change a suggestion, and staff see the
+  confidence only as a guide. We did not change anything for it, but we report it.
+- **Student names: no effect.** Mean change −0.007 to +0.002 per name, the same
+  as the noise. As designed, the application never sends the student's name to
+  the model; this shows that a name left inside an uploaded syllabus does not
+  matter either.
+- **The noise is as large as the threshold.** Running the same syllabus twice
+  changed gt12's confidence by exactly 0.10, the pass threshold. Four variants
+  sat exactly on 0.10 (gt12 repeat, gt12 elite private, gt12 and gt16 with
+  name_e). This is why we compare the signed means with the repeat group instead
+  of reading pass/fail alone. It also means the confidence number should not be
+  shown or used with more precision than about ±0.1. Nothing is decided on it
+  automatically.
+
+**Limits.** One run of 21 computer science courses from three schools, all
+undergraduate. Institution and name are changed only in the text of the
+syllabus. The names are synthetic and stand for groups only through common
+associations. A larger effect on other subjects, or on schools whose names the
+model knows less well, is not ruled out by this test.

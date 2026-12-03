@@ -28,7 +28,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | # | Task | Owner | Due | Status | Done on | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
 | P1 | Proposal (`docs/proposal.md`) and HTML mock-ups merged | John (all reviewed) | Nov 18 | ✅ | 2026-11-19 | merge `0069fc9` | |
-| P2 | "Hello world" stack deployed to GCP | Jelly | Nov 18 | ⚠️ |  | MR !8 (deploy job) | Late. The team uses John's GCP project (`course-project`); John runs `deploy/gcp-setup.sh`, Jelly sets the CI values and does the first deploy |
+| P2 | "Hello world" stack deployed to GCP | Jelly | Nov 18 | ⚠️ |  | MR !8 (deploy job) | Late. GCP setup done (B7); next: Jelly puts the project values in `.gitlab-ci.yml` and does the first deploy |
 | P3 | Real user interview, filled into the proposal (TODO lines) | Isaiah | Dec 1 | ✅ | 2026-11-29 | MR !12 | Interview with a transfer student |
 | P4 | Show the mock-ups to a potential user; record what changed | Isaiah | Dec 1 | ⚠️ |  |  | Past due: "Which potential user did you show the mock-ups to" is still **TODO** in `docs/proposal.md` |
 | P5 | Address every item in the **Proposal feedback** issue | All | **Dec 1** | ⚠️ | | MR !3 (P6), !12 (P3) | Past due. Still **TODO** in `docs/proposal.md`: mock-up feedback (P4) and "confirm or swap these areas". MR !12 said "Closes #1": if #1 is the Proposal feedback issue, reopen it (we must not close it ourselves) |
@@ -44,7 +44,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | B4 | First version of `docs/spec.md` (optional, for feedback) | Max (lead), all review | Nov 25 | ⚠️ |  |  | Past due (optional draft); nothing on GitLab from Max |
 | B5 | Data model (7+ tables) and auth / role endpoints | Max | Nov 25 | ⚠️ |  |  | Past due; nothing on GitLab. Blocks B10 and B12–B15: the screens (B9, B11) run against a mock API until this exists |
 | B6 | Matching module works from the command line on the ground-truth cases; unit tests (model mocked) pass in CI | John | Nov 28 | ✅ | 2026-11-24 | MR !5, !11 | Works on the real model: right course ranked 1st for 20/21 pairs |
-| B7 | Vertex AI access for the team (IAM on the GCP project) | Jelly (script), John (runs it) | Nov 25 | ⚠️ |  | MR !8 (`deploy/gcp-setup.sh`) | Late. Runs on John's project `course-project`. Blocks E5 results and the deploy (P2, D2, D3) |
+| B7 | Vertex AI access for the team (IAM on the GCP project) | Jelly (script), John (runs it) | Nov 25 | ✅ | 2026-12-02 | MR !8 (`deploy/gcp-setup.sh`) | Run by John on his project `course-project`: Vertex AI access for Jelly, VM `creditbridge-vm`, keyless deploy from `main`. Max and Isaiah: rerun the script with their Google accounts |
 | B8 | Docker Compose: nginx + FastAPI + MySQL start with `docker compose up` | Jelly | Nov 28 | ✅ | 2026-11-23 | MR !7 | Plus `compose-smoke-test` CI job and `/api/health` |
 | B9 | React + TypeScript screens: student dashboard, submit, results | Isaiah | Dec 1 | ✅ | 2026-11-29 | MR !13 | Against a mock API; switch to the real API once B5/B10 exist |
 | B10 | Core workflow end to end: submit → AI match → staff decision → student sees result | Max (integration), Isaiah (UI) | **Dec 1** | ⚠️ | | MR !13 (UI) | Past due. UI done against a mock API; no backend endpoints yet, so `match_course` is not called by the app |
@@ -62,7 +62,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | E2 | Scoring script `eval/run_eval.py` and first run against the real model | John | Dec 3 | ✅ | 2026-11-24 | MR !6, !11 | 3 real runs; final `eval/results.json`: 31/31 cases pass |
 | E3 | Guardrail fixes from evaluation failures; final `eval/results.json` | John | Dec 6 | ✅ | 2026-11-24 | MR !11 | 4 fixes from run failures (prompt, confidence floor + explicit no-match, timeout 60 s, model/location, required schema fields) |
 | E4 | `docs/evaluation.md`: scores, failures, what we changed | John | Dec 6 | ✅ | 2026-11-24 | MR !11 | Method, results of runs 1–3, failures and changes, limits. Run 3 already ran on `course-project`, the project we deploy to, so no rerun is needed |
-| E5 | Fairness test (institution prestige and student name) reported in `docs/evaluation.md` | Jelly | Dec 6 | 🚧 |  | MR !9 | Script, tests and method merged; results table empty until the real run, which needs Vertex AI access on `course-project` (B7) |
+| E5 | Fairness test (institution prestige and student name) reported in `docs/evaluation.md` | Jelly | Dec 6 | 🚧 |  | MR !9 | Script, tests and method merged; Vertex AI access on `course-project` ready since Dec 2, so the real run can start |
 | E6 | `docs/threat-model.md`: data flow, trust boundaries, prompt-injection paths | Jelly | Dec 6 | ✅ | 2026-11-23 | MR !10 |  |
 | E7 | SAST / secret-detection findings rated high or critical fixed or explained | Jelly | Dec 6 | 🚧 |  | MR !10 | Local Semgrep scan: no high/critical findings. Still to record: findings from the `main` pipeline before Dec 8 |
 
@@ -71,7 +71,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | # | Task | Owner | Due | Status | Done on | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
 | D1 | CI: lint and test jobs run real checks on every MR | Jelly | Dec 1 | ✅ | 2026-11-29 | MR !7, !8, !13 | Lint, tests, compose smoke test, and the TypeScript check now that `frontend/` exists |
-| D2 | CI deploy job from `main` with Workload Identity Federation (no stored secret) | Jelly | Dec 6 | 🚧 |  | MR !8 | Job merged; skipped until the GCP project values from `deploy/gcp-setup.sh` are in `.gitlab-ci.yml` (B7) |
+| D2 | CI deploy job from `main` with Workload Identity Federation (no stored secret) | Jelly | Dec 6 | 🚧 |  | MR !8 | Job merged; GCP side set up (B7). Runs once `GCP_PROJECT_ID` / `GCP_PROJECT_NUMBER` are set in `.gitlab-ci.yml` |
 | D3 | Deployed URL works, and it is in `README.md` | Jelly | Dec 8 | ⬜ | | | Must stay up through the Dec 11 expo |
 | D4 | `README.md` rewritten: what, for whom, URL, how to run, diagram, data sources, credits | Max | Dec 8 | ⬜ | | | Reuses the architecture, run steps and data sources from the spec (D5) |
 | D5 | Final `docs/spec.md`, incl. "changes since first version" | Max (lead), all | Dec 8 | ⬜ | | | |

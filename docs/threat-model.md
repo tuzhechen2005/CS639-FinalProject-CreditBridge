@@ -138,24 +138,34 @@ and it gets the same tag stripping. **Planned: B12, Max.**
 
 ## Security scan findings (requirements T8.4)
 
-GitLab runs SAST and secret detection on every pipeline. **Before Dec 8, copy
-here every finding the `main` pipeline rates high or critical, and say whether
-it was fixed or why it is accepted.**
+GitLab runs SAST and secret detection on every pipeline. Every finding rated
+high or critical must be listed here, with whether it was fixed or why it is
+accepted.
 
-Local scan on 2026-11-23, using Semgrep (the scanner behind GitLab SAST for
-Python) with the Python, Dockerfile, docker-compose, nginx and secrets rule sets,
-over all code on `main` plus the open branches `docker-compose`,
-`deploy-pipeline` and `fairness-test`:
+**Code scan, 2026-12-06,** `main` at `80d851b`: Semgrep 1.187.0 (the scanner
+behind GitLab SAST) with the Python, JavaScript, TypeScript, React, Dockerfile,
+docker-compose, nginx and secrets rule sets, over 144 files: the backend, the
+new frontend, `eval/`, `deploy/`, nginx, the compose files and the CI file.
+(An earlier scan on 2026-11-23 covered the code before the frontend existed and
+found the same single warning.)
 
 | Severity | Rule | Where | Decision |
 |---|---|---|---|
 | *(none high or critical)* | | | |
 | Warning (medium) | `request-host-used`: nginx forwards the client's `Host` header | `nginx/nginx.conf`, `/api/` block | **Accepted.** The backend does not build URLs or make security decisions from `Host`. Revisit if password-reset or redirect links are ever generated from it |
 
-Not yet done: a gitleaks scan of the **full Git history** (schedule D8). GitLab
-secret detection scans new commits only; run the history scan once before the
-deadline with the command below and record the result here.
+The frontend (61 files) had no findings. Semgrep could not fully parse
+`backend/Dockerfile` in a Windows checkout (CRLF line endings); a rescan of the
+committed file with LF endings found nothing.
+
+**Secrets in the full Git history, 2026-12-06** (schedule D8): gitleaks 8.30.1
+over all branches, 174 commits: **no leaks found.** GitLab secret detection
+scans only new commits, so this covers what came before it. To repeat it:
 
 ```bash
 docker run --rm -v "$PWD":/repo:ro zricethezav/gitleaks:latest git /repo --log-opts="--all" --redact
 ```
+
+The pipeline's own SAST and secret-detection reports are on the `main`
+pipeline's **Security** tab in GitLab; check them there for any high or
+critical finding not listed above.

@@ -2,7 +2,7 @@
 
 The single list of what needs to be done, who owns it, and when it was finished.
 Dates and owners come from [docs/proposal.md](docs/proposal.md) (Schedule section) and
-[requirements.md](requirements.md). Last updated: **2026-12-06**.
+[requirements.md](requirements.md). Last updated: **2026-12-06** (backend landed).
 
 ## How to use this file
 
@@ -41,18 +41,18 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | B1 | `MatchResult` schema and `match_course` interface agreed and committed | John | Nov 22 | ✅ | 2026-11-23 | MR !5 (includes !2) |  |
 | B2 | COMP SCI catalog collected (138 courses) and scraper | John | Nov 22 | ✅ | 2026-11-23 | MR !3 | 138 courses |
 | B3 | Ground-truth equivalency pairs (target 10; have 21) | John | Nov 22 | ✅ | 2026-11-23 | MR !3 | 21 pairs, sources cited per pair |
-| B4 | First version of `docs/spec.md` (optional, for feedback) | Max (lead), all review | Nov 25 | ⚠️ |  |  | Past due (optional draft); nothing on GitLab from Max |
-| B5 | Data model (7+ tables) and auth / role endpoints | Max | Nov 25 | ⚠️ |  |  | Past due; nothing on GitLab. Blocks B10 and B12–B15: the screens (B9, B11) run against a mock API until this exists |
+| B4 | First version of `docs/spec.md` (optional, for feedback) | Max (lead), all review | Nov 25 | ✅ | 2026-12-06 | branch `backend-core` | Superseded by D5: the final `docs/spec.md` is written. No separate draft was merged, so the optional early-feedback points were not available. |
+| B5 | Data model (7+ tables) and auth / role endpoints | Max | Nov 25 | ✅ | 2026-12-06 | branch `backend-core` | 9 tables (`users`, `auth_sessions`, `transfer_requests`, `match_records`, `decisions`, `equivalency_rules`, `audit_events`, `catalog_departments`, `uw_courses`); session auth + 4 roles. Unblocks B10, B12-B15 |
 | B6 | Matching module works from the command line on the ground-truth cases; unit tests (model mocked) pass in CI | John | Nov 28 | ✅ | 2026-11-24 | MR !5, !11 | Works on the real model: right course ranked 1st for 20/21 pairs |
 | B7 | Vertex AI access for the team (IAM on the GCP project) | Jelly (script), John (runs it) | Nov 25 | ✅ | 2026-12-02 | MR !8 (`deploy/gcp-setup.sh`) | Run by John on his project `course-project`: Vertex AI access for Jelly, VM `creditbridge-vm`, keyless deploy from `main`. Max and Isaiah: rerun the script with their Google accounts |
 | B8 | Docker Compose: nginx + FastAPI + MySQL start with `docker compose up` | Jelly | Nov 28 | ✅ | 2026-11-23 | MR !7 | Plus `compose-smoke-test` CI job and `/api/health` |
 | B9 | React + TypeScript screens: student dashboard, submit, results | Isaiah | Dec 1 | ✅ | 2026-11-29 | MR !13 | Against a mock API; switch to the real API once B5/B10 exist |
-| B10 | Core workflow end to end: submit → AI match → staff decision → student sees result | Max (integration), Isaiah (UI) | **Dec 1** | ⚠️ | | MR !13 (UI) | Past due. UI done against a mock API; no backend endpoints yet, so `match_course` is not called by the app |
+| B10 | Core workflow end to end: submit → AI match → staff decision → student sees result | Max (integration), Isaiah (UI) | **Dec 1** | ✅ | 2026-12-06 | branch `backend-core` | Backend endpoints live; `match_course` is called on create and on every revision. Frontend switches with `VITE_USE_REAL_API=true` |
 | B11 | Staff review queue and review detail screens | Isaiah | Dec 1 | ✅ | 2026-11-29 | MR !13 | Against a mock API |
-| B12 | Department approval, audit log, admin catalog screen | Max, Isaiah | Dec 4 | ⚠️ | | MR !13 (screens) | Past due. Screens merged against a mock API; backend not started |
-| B13 | Access control on every endpoint (each role sees only its own data) | Max | Dec 4 | ⚠️ | | | Past due; nothing on GitLab |
-| B14 | 18+ working API endpoints (scope floor for a team of 4) | Max | Dec 4 | ⚠️ | | | Past due; only `/api/health` exists |
-| B15 | Graceful model failure: `ai_pending` status and "service busy" message | Max (backend), Isaiah (UI) | Dec 4 | ⚠️ | | MR !13 (UI state) | Past due. UI state exists; backend not started. Uses `MatchingUnavailable` from B1 |
+| B12 | Department approval, audit log, admin catalog screen | Max, Isaiah | Dec 4 | ✅ | 2026-12-06 | branch `backend-core` | Department decision endpoint, append-only `audit_events`, admin catalog/rules/audit endpoints |
+| B13 | Access control on every endpoint (each role sees only its own data) | Max | Dec 4 | ✅ | 2026-12-06 | branch `backend-core` | Two layers: role guards in `app/deps.py`, per-row checks in `app/services/access.py`. 404 not 403 on another user's row. 22 tests |
+| B14 | 18+ working API endpoints (scope floor for a team of 4) | Max | Dec 4 | ✅ | 2026-12-06 | branch `backend-core` | 20 endpoints (floor 18). Counted from the OpenAPI schema; listed in `docs/spec.md`, API |
+| B15 | Graceful model failure: `ai_pending` status and "service busy" message | Max (backend), Isaiah (UI) | Dec 4 | ✅ | 2026-12-06 | branch `backend-core` | `MatchingUnavailable` and any unexpected error save the request as `ai_pending` and route it to staff. 6 tests in `test_matching_failure.py` |
 
 ## Evaluation, security and responsible AI
 
@@ -73,8 +73,8 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | D1 | CI: lint and test jobs run real checks on every MR | Jelly | Dec 1 | ✅ | 2026-11-29 | MR !7, !8, !13 | Lint, tests, compose smoke test, and the TypeScript check now that `frontend/` exists |
 | D2 | CI deploy job from `main` with Workload Identity Federation (no stored secret) | Jelly | Dec 6 | ✅ | 2026-12-03 | MR !8, !15 | Deploys `main` to `creditbridge-vm`; `.gitattributes` keeps `.sh` files LF |
 | D3 | Deployed URL works, and it is in `README.md` | Jelly (John added the URL) | Dec 8 | ✅ | 2026-12-06 | MR !15; branch `e7-d3-security-readme` | http://localhost:8080/ at the top of `README.md`. Must stay up through the Dec 11 expo. Real data needs the backend (B5) |
-| D4 | `README.md` rewritten: what, for whom, URL, how to run, diagram, data sources, credits | Max | Dec 8 | ⚠️ | | | At risk: apart from the URL, `README.md` is still the course template. Nothing from Max |
-| D5 | Final `docs/spec.md`, incl. "changes since first version" | Max (lead), all | Dec 8 | ⚠️ | | MR !5, !11 (AI pipeline section) | At risk: only the AI pipeline section is filled in; stack, data model, API, screens, roles, acceptance criteria and scope are still "..." |
+| D4 | `README.md` rewritten: what, for whom, URL, how to run, diagram, data sources, credits | Max | Dec 8 | ✅ | 2026-12-06 | branch `backend-core` | What/for whom, live URL, local run, Mermaid architecture diagram, data sources, credits |
+| D5 | Final `docs/spec.md`, incl. "changes since first version" | Max (lead), all | Dec 8 | ✅ | 2026-12-06 | branch `backend-core` | Every section filled: stack, data model, API, screens, roles, acceptance criteria, scope counts, changes since the plan |
 | D6 | 2-minute video `docs/video/demo.mp4` (≤ 50 MB, captions) | Isaiah | Dec 8 | ⚠️ | | | At risk: not started. Must show the real app through the whole workflow, which needs the backend (B5, B10) |
 | D7 | Pipeline green on `main` at the deadline | All | Dec 8 | ⬜ | | | |
 | D8 | No secrets anywhere in the repo or its history | All | Dec 8 | ✅ | 2026-12-06 | branch `e7-d3-security-readme` | gitleaks over the full history (174 commits, all branches): no leaks. Keep `.env` out of every commit until the deadline |

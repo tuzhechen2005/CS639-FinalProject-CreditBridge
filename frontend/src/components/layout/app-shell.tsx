@@ -1,7 +1,10 @@
+import { LogOut } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ROLES, roleForPath, type Role } from '../../routes';
+import { useAuth } from '../../lib/auth';
 import { cn } from '../../lib/utils';
 import { Brand } from '../brand';
+import { Button } from '../ui/button';
 import { Select } from '../ui/input';
 import { ThemeToggle } from '../ui/theme-toggle';
 
@@ -12,7 +15,9 @@ import { ThemeToggle } from '../ui/theme-toggle';
 export function AppShell() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const role = roleForPath(pathname);
+  const auth = useAuth();
+  // Signed in: the account's own role. With the mock API: whichever role's screen is open.
+  const role = auth.enabled ? (auth.user?.role ?? null) : roleForPath(pathname);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -49,24 +54,43 @@ export function AppShell() {
           )}
 
           <div className="ml-auto flex items-center gap-3">
-            {/* TEMPORARY until sign-in exists: switch roles to reach every screen. Replace with
-                the signed-in user's role from the backend. */}
-            <label className="flex items-center gap-2 text-sm text-fg-muted">
-              <span className="hidden sm:inline">Viewing as</span>
-              <Select
-                aria-label="Role"
-                value={role ?? ''}
-                onChange={(e) => navigate(ROLES[e.target.value as Role].home)}
-                className="w-36"
-              >
-                {role === null && <option value="">Choose a role</option>}
-                {(Object.keys(ROLES) as Role[]).map((r) => (
-                  <option key={r} value={r}>
-                    {ROLES[r].label}
-                  </option>
-                ))}
-              </Select>
-            </label>
+            {auth.enabled ? (
+              auth.user && (
+                <>
+                  <span className="text-sm text-fg-muted">
+                    <span className="hidden font-semibold text-fg sm:inline">{auth.user.name}</span>
+                    <span className="hidden sm:inline"> · </span>
+                    {ROLES[auth.user.role].label}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => void auth.signOut().then(() => navigate('/login', { replace: true }))}
+                  >
+                    <LogOut aria-hidden size={16} />
+                    Sign out
+                  </Button>
+                </>
+              )
+            ) : (
+              // Mock API only (no backend): switch roles to reach every screen.
+              <label className="flex items-center gap-2 text-sm text-fg-muted">
+                <span className="hidden sm:inline">Viewing as</span>
+                <Select
+                  aria-label="Role"
+                  value={role ?? ''}
+                  onChange={(e) => navigate(ROLES[e.target.value as Role].home)}
+                  className="w-36"
+                >
+                  {role === null && <option value="">Choose a role</option>}
+                  {(Object.keys(ROLES) as Role[]).map((r) => (
+                    <option key={r} value={r}>
+                      {ROLES[r].label}
+                    </option>
+                  ))}
+                </Select>
+              </label>
+            )}
             <ThemeToggle size="sm" />
           </div>
         </div>

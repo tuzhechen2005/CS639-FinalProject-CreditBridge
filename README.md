@@ -1,3 +1,9 @@
+# CreditBridge: AI-Assisted Transfer Credit Evaluation
+
+**Live application: <http://localhost:8080/>**. Deployed from `main` by the GitLab
+CI `deploy` job to a Google Cloud VM (see [docs/deployment.md](docs/deployment.md)).
+It stays up through the Dec 11 expo.
+
 ## Your Team
 
 - John Aradan

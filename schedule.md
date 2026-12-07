@@ -2,7 +2,7 @@
 
 The single list of what needs to be done, who owns it, and when it was finished.
 Dates and owners come from [docs/proposal.md](docs/proposal.md) (Schedule section) and
-[requirements.md](requirements.md). Last updated: **2026-12-03**.
+[requirements.md](requirements.md). Last updated: **2026-12-06**.
 
 ## How to use this file
 
@@ -49,10 +49,10 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | B9 | React + TypeScript screens: student dashboard, submit, results | Isaiah | Dec 1 | ✅ | 2026-11-29 | MR !13 | Against a mock API; switch to the real API once B5/B10 exist |
 | B10 | Core workflow end to end: submit → AI match → staff decision → student sees result | Max (integration), Isaiah (UI) | **Dec 1** | ⚠️ | | MR !13 (UI) | Past due. UI done against a mock API; no backend endpoints yet, so `match_course` is not called by the app |
 | B11 | Staff review queue and review detail screens | Isaiah | Dec 1 | ✅ | 2026-11-29 | MR !13 | Against a mock API |
-| B12 | Department approval, audit log, admin catalog screen | Max, Isaiah | Dec 4 | 🚧 | | MR !13 (screens) | Screens merged against a mock API; backend not started |
-| B13 | Access control on every endpoint (each role sees only its own data) | Max | Dec 4 | ⬜ | | | |
-| B14 | 18+ working API endpoints (scope floor for a team of 4) | Max | Dec 4 | ⬜ | | | |
-| B15 | Graceful model failure: `ai_pending` status and "service busy" message | Max (backend), Isaiah (UI) | Dec 4 | ⬜ | | | Uses `MatchingUnavailable` from B1 |
+| B12 | Department approval, audit log, admin catalog screen | Max, Isaiah | Dec 4 | ⚠️ | | MR !13 (screens) | Past due. Screens merged against a mock API; backend not started |
+| B13 | Access control on every endpoint (each role sees only its own data) | Max | Dec 4 | ⚠️ | | | Past due; nothing on GitLab |
+| B14 | 18+ working API endpoints (scope floor for a team of 4) | Max | Dec 4 | ⚠️ | | | Past due; only `/api/health` exists |
+| B15 | Graceful model failure: `ai_pending` status and "service busy" message | Max (backend), Isaiah (UI) | Dec 4 | ⚠️ | | MR !13 (UI state) | Past due. UI state exists; backend not started. Uses `MatchingUnavailable` from B1 |
 
 ## Evaluation, security and responsible AI
 
@@ -64,7 +64,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | E4 | `docs/evaluation.md`: scores, failures, what we changed | John | Dec 6 | ✅ | 2026-11-24 | MR !11 | Method, results of runs 1–3, failures and changes, limits. Run 3 already ran on `course-project`, the project we deploy to, so no rerun is needed |
 | E5 | Fairness test (institution prestige and student name) reported in `docs/evaluation.md` | Jelly | Dec 6 | ✅ | 2026-12-03 | MR !9, !16 | Real run on `course-project`: 189/189 variants kept the same top course and recommendation; no prestige ordering beyond run-to-run noise |
 | E6 | `docs/threat-model.md`: data flow, trust boundaries, prompt-injection paths | Jelly | Dec 6 | ✅ | 2026-11-23 | MR !10 |  |
-| E7 | SAST / secret-detection findings rated high or critical fixed or explained | Jelly | Dec 6 | 🚧 |  | MR !10 | Local Semgrep scan: no high/critical findings. Still to record: findings from the `main` pipeline before Dec 8 |
+| E7 | SAST / secret-detection findings rated high or critical fixed or explained | Jelly (John recorded the final scan) | Dec 6 | ✅ | 2026-12-06 | MR !10; branch `e7-d3-security-readme` | Semgrep over `main` incl. the frontend: no high/critical findings (one medium warning, accepted). Check the GitLab pipeline's Security tab once more at the deadline |
 
 ## DevOps and final submission (Tue Dec 8, 11:59 PM, no slip days)
 
@@ -72,9 +72,9 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 |---|---|---|---|---|---|---|---|
 | D1 | CI: lint and test jobs run real checks on every MR | Jelly | Dec 1 | ✅ | 2026-11-29 | MR !7, !8, !13 | Lint, tests, compose smoke test, and the TypeScript check now that `frontend/` exists |
 | D2 | CI deploy job from `main` with Workload Identity Federation (no stored secret) | Jelly | Dec 6 | ✅ | 2026-12-03 | MR !8, !15 | Deploys `main` to `creditbridge-vm`; `.gitattributes` keeps `.sh` files LF |
-| D3 | Deployed URL works, and it is in `README.md` | Jelly | Dec 8 | 🚧 | | MR !15 | URL works (http://localhost:8080/); not in `README.md` yet. Must stay up through the Dec 11 expo. Real data needs the backend (B5) |
-| D4 | `README.md` rewritten: what, for whom, URL, how to run, diagram, data sources, credits | Max | Dec 8 | ⬜ | | | Reuses the architecture, run steps and data sources from the spec (D5) |
-| D5 | Final `docs/spec.md`, incl. "changes since first version" | Max (lead), all | Dec 8 | ⬜ | | | |
-| D6 | 2-minute video `docs/video/demo.mp4` (≤ 50 MB, captions) | Isaiah | Dec 8 | ⬜ | | | |
+| D3 | Deployed URL works, and it is in `README.md` | Jelly (John added the URL) | Dec 8 | ✅ | 2026-12-06 | MR !15; branch `e7-d3-security-readme` | http://localhost:8080/ at the top of `README.md`. Must stay up through the Dec 11 expo. Real data needs the backend (B5) |
+| D4 | `README.md` rewritten: what, for whom, URL, how to run, diagram, data sources, credits | Max | Dec 8 | ⚠️ | | | At risk: apart from the URL, `README.md` is still the course template. Nothing from Max |
+| D5 | Final `docs/spec.md`, incl. "changes since first version" | Max (lead), all | Dec 8 | ⚠️ | | MR !5, !11 (AI pipeline section) | At risk: only the AI pipeline section is filled in; stack, data model, API, screens, roles, acceptance criteria and scope are still "..." |
+| D6 | 2-minute video `docs/video/demo.mp4` (≤ 50 MB, captions) | Isaiah | Dec 8 | ⚠️ | | | At risk: not started. Must show the real app through the whole workflow, which needs the backend (B5, B10) |
 | D7 | Pipeline green on `main` at the deadline | All | Dec 8 | ⬜ | | | |
-| D8 | No secrets anywhere in the repo or its history | All | Dec 8 | ⬜ |  |  | Full-history gitleaks scan still to run (command in `docs/threat-model.md`) |
+| D8 | No secrets anywhere in the repo or its history | All | Dec 8 | ✅ | 2026-12-06 | branch `e7-d3-security-readme` | gitleaks over the full history (174 commits, all branches): no leaks. Keep `.env` out of every commit until the deadline |

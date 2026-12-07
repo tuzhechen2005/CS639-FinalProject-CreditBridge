@@ -8,6 +8,10 @@ WORKDIR /build
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
+# The screens call the real backend (sign-in, requests, matching). Build with
+# --build-arg VITE_USE_REAL_API=false for the in-browser mock with no backend.
+ARG VITE_USE_REAL_API=true
+ENV VITE_USE_REAL_API=$VITE_USE_REAL_API
 RUN npm run build
 
 FROM nginx:1.27-alpine

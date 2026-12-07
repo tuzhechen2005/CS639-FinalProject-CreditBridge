@@ -46,3 +46,6 @@ backend/app/matching/catalog/data/*.index.json
 .idea/
 .vscode/
 .claude/settings.local.json
+
+# Local development databases (the real one lives in the mysql container)
+*.sqlite3

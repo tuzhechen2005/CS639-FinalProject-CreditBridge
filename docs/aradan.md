@@ -1,5 +1,7 @@
 # John Aradan (aradan)
 
+> These notes refer to the original GitLab project. Merge request numbers and commit IDs are from that repository. Private session transcripts and deployment addresses are omitted here.
+
 ## What I built
 
 - **Proposal and mock-ups (MR !1):** the first version of [`docs/proposal.md`](proposal.md)

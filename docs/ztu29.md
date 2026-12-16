@@ -1,5 +1,7 @@
 # Jelly Tu (ztu29): member document
 
+> These notes refer to the original GitLab project. Merge request numbers and commit IDs are from that repository. Private session transcripts and deployment addresses are omitted here.
+
 My area: **DevOps and quality.** That covers containers, CI/CD, deployment to
 Google Cloud, the threat model, security scanning and the fairness test.
 
@@ -12,7 +14,7 @@ Google Cloud, the threat model, security scanning and the fairness test.
 | D1 | `compose-smoke-test` CI job: starts the whole stack from a clean checkout and calls the health endpoint through nginx | `.gitlab-ci.yml` | Merged (MR !8) |
 | D2 | `build_and_push` and `deploy` jobs: deploy from `main` with Workload Identity Federation, no stored secret; fails if a container is unhealthy | `.gitlab-ci.yml` | Merged (MR !8, !15); deploys `main` to `creditbridge-vm` |
 | B7, P2 | Idempotent Google Cloud setup script: teammates' Vertex AI access, the VM's own service account, WIF limited to this repo's protected `main`, a least-privilege deployer account, static IP, firewall (80 public, SSH only through IAP), the VM. VM startup script generates the MySQL passwords on the VM | `deploy/gcp-setup.sh`, `deploy/vm-startup.sh`, `docs/deployment.md` | Merged (MR !8). Run by John on his project `course-project` |
-| D3 | Deployed URL http://localhost:8080/ (`/api/health` returns ok) | `README.md` | Live since 2026-12-03 (MR !15; John added the URL to the README) |
+| D3 | Deployed URL [original deployment URL omitted] (`/api/health` returns ok) | `README.md` | Live since 2026-12-03 (MR !15; John added the URL to the README) |
 | E5 | Fairness test: the same syllabus under a community college / regional public / elite private school name, and with 5 synthetic student names, plus a repeat run as a noise control. Reports the mean signed confidence change per school tier, to catch a bias that every single variant would pass | `eval/fairness.py`, `backend/tests/test_fairness.py`, `docs/evaluation.md` (Fairness) | Merged (MR !9, !16). Real run: 189/189 variants kept the same top course and recommendation; no prestige ordering |
 | E6 | Threat model: assets, data flow with trust boundaries, every prompt-injection path to the model with its defenses, other threats with status and owner | `docs/threat-model.md` | Merged (MR !10) |
 | E7, D8 | Local SAST (Semgrep) over all code: no high or critical findings, one medium explained; full-history gitleaks scan: no leaks | `docs/threat-model.md` | Done (final scan and gitleaks recorded by John, branch `e7-d3-security-readme`) |
@@ -26,7 +28,7 @@ All sessions were with Claude Code in this repository; the logs are in `ai_log/`
 | `67ae0801` (Nov 23 – Dec 1) | `ai_log/2026-12-01_18-35-37_67ae0801.md` | Read the project and the P3 deployment guide; wrote B8, D1/D2, the GCP setup script, E5, E6/E7; diagnosed a failed CI job; planned the remaining work |
 
 
-<!-- TODO (Jelly): add any later sessions to this table. -->
+
 
 How I used the AI: I gave it the task list from `schedule.md`. It read
 `requirements.md`, the existing matching module and my P3 deployment guide, and
@@ -68,7 +70,7 @@ Problems the checks caught, which the first version got wrong:
    on a machine with anything else on that port. Fixed by publishing only
    nginx's port.
 3. **Wrong commit email.** The first commit used my GitHub no-reply address,
-   but the course credits work by `@wisc.edu` email. I set `ztu29@wisc.edu` for
+   but the course credits work by `@wisc.edu` email. I set my university email address for
    this repository and fixed the commit before pushing.
 4. **The catalog index is not in Git**, so a production image could never match
    courses. The backend entrypoint now builds it on startup when it is missing.
@@ -81,7 +83,7 @@ Problems the checks caught, which the first version got wrong:
 What I could not check with the AI alone, and checked or still have to check
 myself:
 
-- **The deploy** was checked from outside: `http://localhost:8080/api/health`
+- **The deploy** was checked from outside: `/api/health`
   returns `{"status":"ok"}` and the page loads.
 - **The fairness run.** Before the full run (about 50 minutes) I ran one
   syllabus and read every variant by hand. After the run I looked for more than

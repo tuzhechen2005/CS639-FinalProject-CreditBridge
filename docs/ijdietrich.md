@@ -1,5 +1,7 @@
 # Isaiah Dietrich (ijdietrich)
 
+> These notes refer to the original GitLab project. Merge request numbers and commit IDs are from that repository. Private session transcripts and deployment addresses are omitted here.
+
 ## What I built
 
 - **User interview (MR !12):** interviewed a student who transferred to UW–Madison and added

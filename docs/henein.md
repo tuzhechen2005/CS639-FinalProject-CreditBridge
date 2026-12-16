@@ -1,5 +1,7 @@
 # Individual Contribution and AI Usage Report
 
+> These notes refer to the original GitLab project. Merge request numbers and commit IDs are from that repository. Private session transcripts and deployment addresses are omitted here.
+
 **Max Henein** (`henein`)
 
 ## 1. What I Built

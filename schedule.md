@@ -28,7 +28,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 | # | Task | Owner | Due | Status | Done on | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
 | P1 | Proposal (`docs/proposal.md`) and HTML mock-ups merged | John (all reviewed) | Nov 18 | ✅ | 2026-11-19 | merge `0069fc9` | |
-| P2 | "Hello world" stack deployed to GCP | Jelly | Nov 18 | ✅ | 2026-12-03 | MR !8, !15 | Late, now live at http://localhost:8080/ (`/api/health` returns ok) |
+| P2 | "Hello world" stack deployed to GCP | Jelly | Nov 18 | ✅ | 2026-12-03 | MR !8, !15 | Late, now live at [original deployment URL omitted] (`/api/health` returns ok) |
 | P3 | Real user interview, filled into the proposal (TODO lines) | Isaiah | Dec 1 | ✅ | 2026-11-29 | MR !12 | Interview with a transfer student |
 | P4 | Show the mock-ups to a potential user; record what changed | Isaiah | Dec 1 | ⚠️ |  |  | Past due: "Which potential user did you show the mock-ups to" is still **TODO** in `docs/proposal.md` |
 | P5 | Address every item in the **Proposal feedback** issue | All | **Dec 1** | ⚠️ | | MR !3 (P6), !12 (P3) | Past due. Still **TODO** in `docs/proposal.md`: mock-up feedback (P4) and "confirm or swap these areas". MR !12 said "Closes #1": if #1 is the Proposal feedback issue, reopen it (we must not close it ourselves) |
@@ -72,7 +72,7 @@ Owners: **John** Aradan (AI matching, evaluation) · **Max** Henein (backend) ·
 |---|---|---|---|---|---|---|---|
 | D1 | CI: lint and test jobs run real checks on every MR | Jelly | Dec 1 | ✅ | 2026-11-29 | MR !7, !8, !13 | Lint, tests, compose smoke test, and the TypeScript check now that `frontend/` exists |
 | D2 | CI deploy job from `main` with Workload Identity Federation (no stored secret) | Jelly | Dec 6 | ✅ | 2026-12-03 | MR !8, !15 | Deploys `main` to `creditbridge-vm`; `.gitattributes` keeps `.sh` files LF |
-| D3 | Deployed URL works, and it is in `README.md` | Jelly (John added the URL) | Dec 8 | ✅ | 2026-12-06 | MR !15; branch `e7-d3-security-readme` | http://localhost:8080/ at the top of `README.md`. Must stay up through the Dec 11 expo. Real data needs the backend (B5) |
+| D3 | Deployed URL works, and it is in `README.md` | Jelly (John added the URL) | Dec 8 | ✅ | 2026-12-06 | MR !15; branch `e7-d3-security-readme` | [original deployment URL omitted] at the top of `README.md`. Must stay up through the Dec 11 expo. Real data needs the backend (B5) |
 | D4 | `README.md` rewritten: what, for whom, URL, how to run, diagram, data sources, credits | Max | Dec 8 | ✅ | 2026-12-06 | branch `backend-core` | What/for whom, live URL, local run, Mermaid architecture diagram, data sources, credits |
 | D5 | Final `docs/spec.md`, incl. "changes since first version" | Max (lead), all | Dec 8 | ✅ | 2026-12-06 | branch `backend-core` | Every section filled: stack, data model, API, screens, roles, acceptance criteria, scope counts, changes since the plan |
 | D6 | 2-minute video `docs/video/demo.mp4` (≤ 50 MB, captions) | Isaiah | Dec 8 | ⚠️ | | | At risk: not started. Must show the real app through the whole workflow, which needs the backend (B5, B10) |

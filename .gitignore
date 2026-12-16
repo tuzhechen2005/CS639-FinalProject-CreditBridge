@@ -49,3 +49,6 @@ backend/app/matching/catalog/data/*.index.json
 
 # Local development databases (the real one lives in the mysql container)
 *.sqlite3
+
+# Local AI conversation logs
+ai_log/

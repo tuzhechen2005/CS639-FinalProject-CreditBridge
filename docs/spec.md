@@ -10,7 +10,7 @@ CreditBridge — AI-assisted transfer credit evaluation. Final version, Dec 2026
 | Backend | Python 3.12, FastAPI, SQLAlchemy 2 (sync) | Served by uvicorn behind nginx; everything under `/api/`. |
 | Database | MySQL 8.4 | Schema created at startup by `app.db.create_all`. No MySQL-only types are used, so the test suite runs the same code on SQLite with no services. |
 | Model provider and model | Google Vertex AI — `gemini-3.8-flash` for generation, Vertex text embeddings for retrieval | `MODEL_PROVIDER=mock` swaps in a fixed fake result for CI and local development. |
-| Hosting | Google Compute Engine VM, deployed from `main` by GitLab CI with Workload Identity Federation (no stored secret) | <http://localhost:8080/> |
+| Hosting | Google Compute Engine VM, deployed from `main` by GitLab CI with Workload Identity Federation (no stored secret) | Course deployment (archived) |
 
 ## Data model
 

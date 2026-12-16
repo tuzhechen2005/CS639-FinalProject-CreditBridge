@@ -1,28 +1,21 @@
-# CreditBridge — AI-assisted transfer credit evaluation
+# CreditBridge
 
-**Live application: <http://localhost:8080/>**. Deployed from `main` by the GitLab
-CI `deploy` job to a Google Cloud VM (see [docs/deployment.md](docs/deployment.md)).
-It stays up through the Dec 11 expo.
+CreditBridge helps students and university staff compare transfer courses with the UW–Madison catalog. It highlights matching and missing learning outcomes, cites the syllabus, and records the recommendation alongside the department’s final decision.
 
-## What it does, and for whom
+**CS639 Final Project** · Team 57 · [John Aradan](docs/aradan.md), [Isaiah Dietrich](docs/ijdietrich.md), [Max Henein](docs/henein.md), and [Jelly Tu](docs/ztu29.md)
 
-A student transferring to UW–Madison has taken a course somewhere else and wants
-to know whether it counts here. Today that means emailing a syllabus to the
-registrar and waiting, often for weeks, while a person reads it against a course
-catalog by hand.
+[Watch the demo](docs/video/demo.mp4) · [Local setup](#running-it-locally) · [Evaluation results](docs/evaluation.md) · [Architecture](#architecture)
 
-CreditBridge does the reading first. A student pastes the syllabus of the course
-they took; the application pulls the learning outcomes out of it, retrieves the
-UW courses that look closest, and produces a short, cited comparison: which
-outcomes line up, which are missing, how confident it is, and what it recommends.
-That comparison then travels through the people who actually decide — registrar
-staff triage it, and a department approver accepts or rejects it.
+## My contributions
 
-**The AI never decides anything.** It produces a suggestion with its reasoning
-attached, and a person signs off. Every suggestion and every human decision is
-written to an audit log side by side, so an override is visible as an override.
+**Jelly Tu** · [@tuzhechen2005](https://github.com/tuzhechen2005) · [Commit history](https://github.com/tuzhechen2005/CS639-FinalProject-CreditBridge/commits/main/?author=tuzhechen2005) · [Engineering notes](docs/ztu29.md)
 
-Three kinds of user:
+- Built the [Docker Compose stack](docker-compose.yml) for nginx, FastAPI, and MySQL. Added a health endpoint and [tests](backend/tests/test_health.py) so the team could check that the stack was ready to serve requests.
+- Added smoke tests, image builds, and deployment jobs to the [GitLab CI pipeline](.gitlab-ci.yml). Wrote the [Google Cloud setup script](deploy/gcp-setup.sh) so deployments from `main` could use short-lived credentials.
+- Built a [fairness test](eval/fairness.py) that varied school and student names across 21 syllabi. All [189 comparisons](docs/evaluation.md) kept the same top course and recommendation. Confidence scores varied.
+- Wrote the [threat model](docs/threat-model.md), tracing how untrusted text could reach the model and documenting the security scan findings.
+
+## How the review works
 
 - **Students** submit a course, see the suggested match, and get an answer.
 - **Registrar staff** triage the queue: forward a request to the owning
@@ -61,8 +54,8 @@ You need Docker and Docker Compose. Nothing else — no Google Cloud account, no
 API key, no `.env` file.
 
 ```bash
-git clone https://git.doit.wisc.edu/cdis/cs/courses/aicoding/fa26/student-repos/final-project/project-57-final-project-1.git
-cd project-57-final-project-1
+git clone https://github.com/tuzhechen2005/CS639-FinalProject-CreditBridge.git
+cd CS639-FinalProject-CreditBridge
 docker compose up --build
 ```
 
@@ -95,10 +88,9 @@ no row in this application corresponds to a real person. The password is
 ### Tests and linting
 
 ```bash
-cd backend && pip install -r requirements.txt
-pytest tests/ -q          # 114 tests; model mocked, no MySQL needed
-ruff check backend        # from the repository root
-cd frontend && npm ci && npm run build
+(cd backend && pip install -r requirements.txt && pytest tests/ -q)
+ruff check backend
+(cd frontend && npm ci && npm run build)
 ```
 
 ## Data sources
@@ -129,9 +121,7 @@ Third-party software: [FastAPI](https://fastapi.tiangolo.com),
 [nginx](https://nginx.org), [MySQL](https://www.mysql.com), and Google
 [Vertex AI](https://cloud.google.com/vertex-ai) for embeddings and Gemini.
 
-AI assistance: every Claude Code session in this repository is logged under
-`ai_log/`, and each member's `docs/<netid>.md` describes what they
-used it for and how they checked its work.
+The team used Claude Code during development and documented how each member verified the results in the engineering notes linked above.
 
 ## Project documents
 
